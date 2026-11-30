@@ -26,7 +26,7 @@ export const organization = () => ({
   "@id": ORG,
   name: business.name,
   url: absolute("/"),
-  logo: absolute("/icon.svg"),
+  logo: absolute("/icon.png"),
   image: absolute("/opengraph-image.jpg"),
   description:
     "Empresa de software que cria sistemas web, aplicativos, sites e automações com inteligência artificial sob medida para empresas.",

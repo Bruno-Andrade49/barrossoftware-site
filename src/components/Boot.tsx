@@ -13,7 +13,7 @@ const LOG: { at: number; tag: string; text: string }[] = [
   { at: 78, tag: "sync", text: "projetos" },
   { at: 100, tag: "ready", text: "barrossoftware.com.br" },
 ];
-const WORD = ["barros", "software"] as const;
+const WORD = ["Barros", "Software"] as const;
 
 /** Espera fontes e página carregadas, com teto: ninguém fica preso na tela de carregamento. */
 const pageReady = (cap: number) =>

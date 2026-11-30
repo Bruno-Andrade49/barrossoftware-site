@@ -15,9 +15,9 @@ export default function LoginPage() {
       />
       <div className="w-full max-w-[400px]">
         <p className="flex items-center text-[22px] leading-none tracking-[-0.03em] [font-family:var(--font-display)]">
-          <span className="font-bold">barros</span>
+          <span className="font-bold">Barros</span>
           <span aria-hidden="true" className="logo-caret mx-[0.08em] inline-block h-[0.82em] w-[0.08em] bg-carmim" />
-          <span className="font-light">software</span>
+          <span className="font-light">Software</span>
         </p>
         <h1 className="mt-10 text-[40px] leading-[1] font-medium tracking-[-0.04em]">
           Painel<span className="text-carmim">.</span>

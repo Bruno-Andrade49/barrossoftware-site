@@ -21,9 +21,9 @@ export function PainelHeader({ children }: { children?: ReactNode }) {
       <div className="mx-auto flex h-14 max-w-[1180px] items-center justify-between gap-3 px-4 md:h-16 md:px-8">
         <Link href="/painel" className="flex min-w-0 items-center gap-3" aria-label="Painel, lista de projetos">
           <span className="flex items-center text-[17px] leading-none tracking-[-0.03em] [font-family:var(--font-display)] md:text-[18px]">
-            <span className="font-bold">barros</span>
+            <span className="font-bold">Barros</span>
             <span aria-hidden="true" className="mx-[0.08em] inline-block h-[0.82em] w-[0.08em] bg-carmim" />
-            <span className="font-light">software</span>
+            <span className="font-light">Software</span>
           </span>
           <span className="mono-label hidden rounded-full border border-white/15 px-2.5 py-1 text-ash sm:inline">Painel</span>
         </Link>
