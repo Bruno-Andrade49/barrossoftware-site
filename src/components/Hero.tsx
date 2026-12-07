@@ -215,7 +215,7 @@ export function Hero() {
           <span className="hidden md:block">Sistemas / Apps</span>
           <span className="hidden md:block">Sites / IA</span>
           <span className="text-right">
-            PB — <LocalClock /> BRT
+            Roliúde Nordestina — <LocalClock /> BRT
           </span>
         </div>
 

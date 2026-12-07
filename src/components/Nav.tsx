@@ -203,7 +203,7 @@ export function Nav() {
               {site.contact.email}
             </a>
             <span className="shrink-0">
-              PB <LocalClock />
+              Roliúde <LocalClock />
             </span>
           </div>
           <div className="mono-label flex gap-5 text-ash">

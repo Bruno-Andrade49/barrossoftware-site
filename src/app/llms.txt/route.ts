@@ -11,7 +11,7 @@ export async function GET() {
   const body = [
     `# ${business.name}`,
     "",
-    "> Empresa de software da Paraíba que cria sistemas web, apps, sites e automações com IA sob medida para empresas de todo o Brasil.",
+    "> Software sob medida feito na Roliúde Nordestina, Cabaceiras-PB: sistemas web, apps, sites e automações com IA para empresas de todo o Brasil.",
     "",
     "## Serviços",
     ...services.map((s) => `- **${s.title}**: ${s.text}`),

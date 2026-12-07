@@ -7,6 +7,7 @@
  */
 type Business = {
   name: string;
+  legalName: string;
   cnpj: string;
   domain: string;
   phone: string;
@@ -16,6 +17,8 @@ type Business = {
 
 export const business: Business = {
   name: "BarrosSoftware", // PREENCHER: nome exatamente como no Google
+  /** Nome empresarial exatamente como no Cartão CNPJ; aparece no rodapé e nas páginas legais quando preenchido. */
+  legalName: "55.342.833 Bruno Emanuel de Barros Andrade",
   cnpj: "55.342.833/0001-22", // aparece no rodapé e na política de privacidade
   /** Domínio oficial, sem barra no fim. Também é o destino do redirecionamento 301 do www. */
   domain: "https://barrossoftware.com.br", // PREENCHER
@@ -23,9 +26,9 @@ export const business: Business = {
   address: {
     street: "", // PREENCHER (deixe vazio se o perfil esconde o endereço)
     district: "",
-    city: "", // PREENCHER: ex.: "João Pessoa"
+    city: "Cabaceiras",
     region: "PB",
-    postalCode: "",
+    postalCode: "58480-000",
     country: "BR",
   },
   /** Link do perfil no Google Maps (fica no sameAs do JSON-LD). */
@@ -62,6 +65,7 @@ export const whatsappUrl = `https://wa.me/${site.contact.whatsapp}?text=${encode
 export const founder = {
   name: "Bruno Andrade",
   role: "Fundador · design e desenvolvimento",
+  education: "Bacharel em Sistemas de Informação · Unifacisa, 2024",
   photo: "/images/sobre/bruno.webp",
   quote: "Eu desenho e programo cada projeto. Você fala direto comigo, do primeiro rascunho ao suporte depois do lançamento.",
 };
@@ -144,7 +148,7 @@ export const faq = [
   },
   {
     q: "Vocês atendem fora da Paraíba?",
-    a: "Sim. A empresa fica na Paraíba e atende empresas de todo o Brasil, de forma remota.",
+    a: "Sim. Estamos em Cabaceiras-PB, a Roliúde Nordestina, onde O Auto da Compadecida foi filmado. Daqui atendemos empresas de todo o Brasil, de forma remota.",
   },
   {
     q: "Tem suporte depois do lançamento?",

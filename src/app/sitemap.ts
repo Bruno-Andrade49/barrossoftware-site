@@ -15,6 +15,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       images: [absolute("/opengraph-image.jpg")],
     },
     { url: absolute("/privacidade"), lastModified: now, changeFrequency: "yearly" as const, priority: 0.2 },
+    { url: absolute("/termos"), lastModified: now, changeFrequency: "yearly" as const, priority: 0.2 },
+    { url: absolute("/exclusao-de-dados"), lastModified: now, changeFrequency: "yearly" as const, priority: 0.2 },
     ...cases.map((c) => ({
       url: absolute(`/trabalhos/${c.slug}`),
       lastModified: now,
