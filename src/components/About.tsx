@@ -142,7 +142,7 @@ export function About() {
                 <figcaption className="mono-label mt-4 text-ash">
                   <span className="text-bone">{founder.name}</span>
                   <span className="block pt-1 text-carmim-light">{founder.role}</span>
-                  <span className="block pt-1">{founder.education}</span>
+                  <span className="block pt-1 text-mist">{founder.education}</span>
                 </figcaption>
               </div>
             </figure>

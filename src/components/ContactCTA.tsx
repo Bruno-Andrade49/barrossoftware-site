@@ -28,7 +28,7 @@ export function ContactCTA() {
     <section
       data-form="halo"
       id="contato"
-      className="relative flex min-h-[100svh] flex-col justify-center px-5 py-28 md:px-12 md:py-32"
+      className="relative flex min-h-[100svh] flex-col justify-center overflow-x-clip px-5 py-28 md:px-12 md:py-32"
       aria-labelledby="contato-titulo"
     >
       {/* Área do horizonte de partículas: faixa no pé da seção */}
