@@ -7,6 +7,7 @@
  */
 type Business = {
   name: string;
+  legalName: string;
   cnpj: string;
   domain: string;
   phone: string;
@@ -16,6 +17,8 @@ type Business = {
 
 export const business: Business = {
   name: "BarrosSoftware", // PREENCHER: nome exatamente como no Google
+  /** Nome empresarial exatamente como no Cartão CNPJ; aparece no rodapé e nas páginas legais quando preenchido. */
+  legalName: "",
   cnpj: "55.342.833/0001-22", // aparece no rodapé e na política de privacidade
   /** Domínio oficial, sem barra no fim. Também é o destino do redirecionamento 301 do www. */
   domain: "https://barrossoftware.com.br", // PREENCHER

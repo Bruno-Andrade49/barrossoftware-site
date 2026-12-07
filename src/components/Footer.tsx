@@ -6,7 +6,7 @@ export function Footer() {
   const a = business.address;
   // NAP igual ao do Perfil da Empresa no Google (mesmos dados do JSON-LD)
   const street = [a.street, a.district].filter(Boolean).join(", ");
-  const city = a.city ? `${a.city} — ${a.region}${a.postalCode ? `, ${a.postalCode}` : ""}` : "Paraíba, Brasil";
+  const city = `${a.city} — ${a.region}${a.postalCode ? `, ${a.postalCode}` : ""}`;
 
   return (
     <footer id="rodape" className="relative overflow-hidden border-t border-white/10 px-4 pt-16 pb-10 md:px-8">
@@ -14,8 +14,13 @@ export function Footer() {
         <address className="mono-label col-span-2 flex flex-col gap-2 text-ash not-italic md:col-span-1">
           <span className="text-bone">{business.name}</span>
           <span>Empresa de software</span>
-          {street && <span>{street}</span>}
-          <span>{city}</span>
+          {/* sem cidade preenchida, nada de endereço */}
+          {a.city && (
+            <>
+              {street && <span>{street}</span>}
+              <span>{city}</span>
+            </>
+          )}
           {business.phone && (
             <a href={`tel:${business.phone.replace(/[^\d+]/g, "")}`} className="transition-colors hover:text-bone">
               {business.phone}
@@ -61,11 +66,18 @@ export function Footer() {
       <div className="mono-label mt-16 flex flex-col justify-between gap-3 text-ash md:flex-row md:items-center">
         <span>
           © {year} {business.name}. Todos os direitos reservados.
+          {business.legalName && <> · {business.legalName}</>}
           {business.cnpj && <> · CNPJ {business.cnpj}</>}
         </span>
-        <span className="flex gap-6">
+        <span className="flex flex-wrap gap-x-6 gap-y-3">
           <Link href="/privacidade" className="transition-colors hover:text-bone">
             Política de privacidade
+          </Link>
+          <Link href="/termos" className="transition-colors hover:text-bone">
+            Termos de uso
+          </Link>
+          <Link href="/exclusao-de-dados" className="transition-colors hover:text-bone">
+            Exclusão de dados
           </Link>
           <span>Feito à mão, do zero.</span>
         </span>
