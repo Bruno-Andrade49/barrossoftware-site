@@ -58,24 +58,26 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mono-label mt-16 flex flex-col justify-between gap-3 text-ash md:flex-row md:items-center">
+      <div className="mono-label mt-16 flex flex-col gap-3 text-ash">
         <span>
           © {year} {business.name}. Todos os direitos reservados.
           {business.legalName && <> · {business.legalName}</>}
           {business.cnpj && <> · CNPJ {business.cnpj}</>}
         </span>
-        <span className="flex flex-wrap gap-x-6 gap-y-3">
-          <Link href="/privacidade" className="transition-colors hover:text-bone">
-            Política de privacidade
-          </Link>
-          <Link href="/termos" className="transition-colors hover:text-bone">
-            Termos de uso
-          </Link>
-          <Link href="/exclusao-de-dados" className="transition-colors hover:text-bone">
-            Exclusão de dados
-          </Link>
+        <div className="flex flex-wrap justify-between gap-x-6 gap-y-3">
+          <span className="flex flex-wrap gap-x-6 gap-y-3">
+            <Link href="/privacidade" className="transition-colors hover:text-bone">
+              Política de privacidade
+            </Link>
+            <Link href="/termos" className="transition-colors hover:text-bone">
+              Termos de uso
+            </Link>
+            <Link href="/exclusao-de-dados" className="transition-colors hover:text-bone">
+              Exclusão de dados
+            </Link>
+          </span>
           <span>Feito à mão, do zero.</span>
-        </span>
+        </div>
       </div>
 
       {/* Marca gigante em texto sólido (metálico, como os outros títulos grandes), com o cursor da marca */}

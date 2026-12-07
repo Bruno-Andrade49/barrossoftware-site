@@ -94,7 +94,7 @@ const sections: LegalSection[] = [
     title: "Por quanto tempo guardamos",
     body: (
       <p>
-        Pelo tempo necessário para responder ao seu pedido. Se o contato virar um projeto, durante a relação comercial e
+        No site, pelo tempo necessário para responder ao seu pedido. Se o contato virar um projeto, durante a relação comercial e
         pelo prazo exigido por lei. Depois disso, os dados são apagados.
       </p>
     ),

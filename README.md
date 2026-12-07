@@ -2,7 +2,7 @@
 
 # BarrosSoftware
 
-**Site institucional da BarrosSoftware, empresa de software da Paraíba, Brasil.**
+**Site institucional da BarrosSoftware, empresa de software de Cabaceiras-PB, Brasil.**
 Um campo de partículas em tempo real atravessa a página inteira e muda de forma a cada seção.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs)
