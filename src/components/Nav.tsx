@@ -101,7 +101,7 @@ export function Nav() {
         >
           <Logo />
 
-          <nav aria-label="Principal" className="hidden items-center gap-9 md:flex">
+          <nav aria-label="Principal" className="hidden items-center gap-9 lg:flex">
             {nav.map((item) => (
               <ScrambleLink
                 key={item.href}
@@ -116,7 +116,7 @@ export function Nav() {
             <ThemeToggle />
             <Link
               href="/#contato"
-              className="glass-chip mono-label hidden items-center gap-2 rounded-full px-4 py-2.5 text-bone transition-colors duration-300 hover:text-carmim-light md:inline-flex"
+              className="glass-chip mono-label hidden items-center gap-2 rounded-full px-4 py-2.5 text-bone transition-colors duration-300 hover:text-carmim-light lg:inline-flex"
             >
               <span className="relative flex size-1.5">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-carmim-light opacity-75" />
@@ -129,7 +129,7 @@ export function Nav() {
             <button
               ref={toggleBtn}
               type="button"
-              className="glass-chip mono-label flex h-10 items-center gap-3 rounded-full pr-3.5 pl-4 text-bone md:hidden"
+              className="glass-chip mono-label flex h-10 items-center gap-3 rounded-full pr-3.5 pl-4 text-bone lg:hidden"
               aria-expanded={open}
               aria-controls="menu-mobile"
               aria-label={open ? "Fechar menu" : "Abrir menu"}
@@ -158,7 +158,7 @@ export function Nav() {
         aria-modal="true"
         aria-label="Menu"
         aria-hidden={!open}
-        className="invisible fixed inset-0 z-40 flex flex-col justify-between bg-void px-6 pt-28 pb-[calc(28px+env(safe-area-inset-bottom))] md:hidden"
+        className="invisible fixed inset-0 z-40 flex flex-col justify-between bg-void px-6 pt-28 pb-[calc(28px+env(safe-area-inset-bottom))] lg:hidden"
       >
         {/* brilho carmim discreto no canto, para a gaveta não ser só um bloco chapado */}
         <div
