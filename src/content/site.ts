@@ -18,7 +18,7 @@ type Business = {
 export const business: Business = {
   name: "BarrosSoftware", // PREENCHER: nome exatamente como no Google
   /** Nome empresarial exatamente como no Cartão CNPJ; aparece no rodapé e nas páginas legais quando preenchido. */
-  legalName: "",
+  legalName: "55.342.833 Bruno Emanuel de Barros Andrade",
   cnpj: "55.342.833/0001-22", // aparece no rodapé e na política de privacidade
   /** Domínio oficial, sem barra no fim. Também é o destino do redirecionamento 301 do www. */
   domain: "https://barrossoftware.com.br", // PREENCHER
@@ -26,9 +26,9 @@ export const business: Business = {
   address: {
     street: "", // PREENCHER (deixe vazio se o perfil esconde o endereço)
     district: "",
-    city: "", // PREENCHER: ex.: "João Pessoa"
+    city: "Cabaceiras",
     region: "PB",
-    postalCode: "",
+    postalCode: "58480-000",
     country: "BR",
   },
   /** Link do perfil no Google Maps (fica no sameAs do JSON-LD). */

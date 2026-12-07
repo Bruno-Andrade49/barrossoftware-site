@@ -6,7 +6,7 @@ export function Footer() {
   const a = business.address;
   // NAP igual ao do Perfil da Empresa no Google (mesmos dados do JSON-LD)
   const street = [a.street, a.district].filter(Boolean).join(", ");
-  const city = a.city ? `${a.city} — ${a.region}${a.postalCode ? `, ${a.postalCode}` : ""}` : "Cabaceiras, PB · Roliúde Nordestina";
+  const city = a.city ? `${a.city} — ${a.region}${a.postalCode ? `, ${a.postalCode}` : ""} · Roliúde Nordestina` : "Cabaceiras, PB · Roliúde Nordestina";
 
   return (
     <footer id="rodape" className="relative overflow-hidden border-t border-white/10 px-4 pt-16 pb-10 md:px-8">
