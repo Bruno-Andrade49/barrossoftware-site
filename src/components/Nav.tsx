@@ -99,8 +99,11 @@ export function Nav() {
 
   return (
     <>
+      {/* com o menu aberto, o ::before pinta a faixa do topo até as bordas: o menu rola por trás dela */}
       <header
-        className="fixed inset-x-3 top-3 z-50 md:inset-x-6 md:top-4"
+        className={`fixed inset-x-3 top-3 z-50 md:inset-x-6 md:top-4 ${
+          open ? "max-lg:before:bg-void max-lg:before:absolute max-lg:before:-inset-x-3 max-lg:before:-top-3 max-lg:before:-bottom-3 max-lg:before:-z-10 md:max-lg:before:-inset-x-6 md:max-lg:before:-top-4" : ""
+        }`}
       >
         <div
           className={`mx-auto flex h-14 max-w-[1280px] items-center justify-between rounded-full pr-2 pl-5 transition-[background-color,box-shadow] duration-300 md:h-[60px] md:pl-6 ${
