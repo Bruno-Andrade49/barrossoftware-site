@@ -147,7 +147,7 @@ export const faq = [
   },
   {
     q: "Vocês atendem fora da Paraíba?",
-    a: "Sim. A empresa fica na Paraíba e atende empresas de todo o Brasil, de forma remota.",
+    a: "Sim. Estamos em Cabaceiras-PB, a Roliúde Nordestina, onde O Auto da Compadecida foi filmado. Daqui atendemos empresas de todo o Brasil, de forma remota.",
   },
   {
     q: "Tem suporte depois do lançamento?",

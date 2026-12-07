@@ -82,7 +82,7 @@ export function ContactCTA() {
             <dd className="mt-2 text-bone">Todo o Brasil, remoto</dd>
           </div>
           <div>
-            <dt>Agora na PB</dt>
+            <dt>Agora na Roliúde</dt>
             <dd className="mt-2 text-bone">
               <LocalClock /> BRT
             </dd>

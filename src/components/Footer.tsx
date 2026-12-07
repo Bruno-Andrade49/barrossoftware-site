@@ -6,7 +6,7 @@ export function Footer() {
   const a = business.address;
   // NAP igual ao do Perfil da Empresa no Google (mesmos dados do JSON-LD)
   const street = [a.street, a.district].filter(Boolean).join(", ");
-  const city = `${a.city} — ${a.region}${a.postalCode ? `, ${a.postalCode}` : ""}`;
+  const city = a.city ? `${a.city} — ${a.region}${a.postalCode ? `, ${a.postalCode}` : ""}` : "Cabaceiras, PB · Roliúde Nordestina";
 
   return (
     <footer id="rodape" className="relative overflow-hidden border-t border-white/10 px-4 pt-16 pb-10 md:px-8">
@@ -14,13 +14,8 @@ export function Footer() {
         <address className="mono-label col-span-2 flex flex-col gap-2 text-ash not-italic md:col-span-1">
           <span className="text-bone">{business.name}</span>
           <span>Empresa de software</span>
-          {/* sem cidade preenchida, nada de endereço */}
-          {a.city && (
-            <>
-              {street && <span>{street}</span>}
-              <span>{city}</span>
-            </>
-          )}
+          {street && <span>{street}</span>}
+          <span>{city}</span>
           {business.phone && (
             <a href={`tel:${business.phone.replace(/[^\d+]/g, "")}`} className="transition-colors hover:text-bone">
               {business.phone}

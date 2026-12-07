@@ -21,7 +21,7 @@ const sections: LegalSection[] = [
       <p>
         Este site pertence à {business.name}
         {business.legalName && ` (${business.legalName})`}
-        {business.cnpj && <>, inscrita no CNPJ {business.cnpj}</>}, empresa de software com sede na Paraíba. Somos a
+        {business.cnpj && <>, inscrita no CNPJ {business.cnpj}</>}, empresa de software sediada em Cabaceiras-PB, a Roliúde Nordestina. Somos a
         controladora dos dados enviados por aqui. Contato: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
       </p>
     ),

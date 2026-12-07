@@ -16,7 +16,7 @@ import { homeSchema } from "@/lib/schema";
 import { getProjects } from "@/lib/projects";
 
 const description =
-  "Empresa de software da Paraíba que cria sistemas web, apps, sites e automações com IA sob medida para empresas de todo o Brasil. Resposta em até 1 dia útil.";
+  "Direto da Roliúde Nordestina (Cabaceiras-PB), criamos sistemas web, apps, sites e automações com IA sob medida. Resposta em até 1 dia útil.";
 
 export const metadata: Metadata = {
   title: { absolute: "BarrosSoftware | Empresa de software sob medida" },
