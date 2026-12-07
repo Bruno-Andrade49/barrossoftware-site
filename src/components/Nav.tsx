@@ -52,6 +52,7 @@ export function Nav() {
     if (open) {
       fading.current?.kill(); // reabriu no meio do fechamento
       tl.current?.restart();
+      if (drawer.current) drawer.current.scrollTop = 0; // reabre sempre do topo
       root.dataset.menu = "open";
     } else {
       // fecha esmaecendo a camada inteira de uma vez (fundo e texto juntos, nada some antes)
@@ -89,7 +90,7 @@ export function Nav() {
 
   // de 1024px para cima o menu some (lg:hidden): fecha para a página não ficar travada e inerte
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 1024px)");
+    const desktop = window.matchMedia("(min-width: 64rem)");
     const onChange = (e: MediaQueryListEvent) => e.matches && setOpen(false);
     desktop.addEventListener("change", onChange);
     return () => desktop.removeEventListener("change", onChange);
@@ -170,7 +171,7 @@ export function Nav() {
         aria-label="Menu"
         aria-hidden={!open}
         data-lenis-prevent
-        className="invisible fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-void lg:hidden"
+        className="invisible fixed inset-0 z-40 overflow-y-auto overscroll-contain scroll-pt-24 bg-void lg:hidden"
       >
         {/* min-h-full: em tela alta o rodapé do menu fica no pé; em tela baixa o conteúdo rola */}
         <div className="relative flex min-h-full flex-col justify-between px-6 pt-28 pb-[calc(28px+env(safe-area-inset-bottom))]">
