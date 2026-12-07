@@ -52,6 +52,7 @@ export function Nav() {
     if (open) {
       fading.current?.kill(); // reabriu no meio do fechamento
       tl.current?.restart();
+      if (drawer.current) drawer.current.scrollTop = 0; // reabre sempre do topo
       root.dataset.menu = "open";
     } else {
       // fecha esmaecendo a camada inteira de uma vez (fundo e texto juntos, nada some antes)
@@ -87,12 +88,23 @@ export function Nav() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // de 1024px para cima o menu some (lg:hidden): fecha para a página não ficar travada e inerte
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const onChange = (e: MediaQueryListEvent) => e.matches && setOpen(false);
+    desktop.addEventListener("change", onChange);
+    return () => desktop.removeEventListener("change", onChange);
+  }, []);
+
   const close = () => setOpen(false);
 
   return (
     <>
+      {/* com o menu aberto, o ::before pinta a faixa do topo até as bordas: o menu rola por trás dela */}
       <header
-        className="fixed inset-x-3 top-3 z-50 md:inset-x-6 md:top-4"
+        className={`fixed inset-x-3 top-3 z-50 md:inset-x-6 md:top-4 ${
+          open ? "max-lg:before:bg-void max-lg:before:absolute max-lg:before:-inset-x-3 max-lg:before:-top-3 max-lg:before:-bottom-3 max-lg:before:-z-10 md:max-lg:before:-inset-x-6 md:max-lg:before:-top-4" : ""
+        }`}
       >
         <div
           className={`mx-auto flex h-14 max-w-[1280px] items-center justify-between rounded-full pr-2 pl-5 transition-[background-color,box-shadow] duration-300 md:h-[60px] md:pl-6 ${
@@ -101,7 +113,7 @@ export function Nav() {
         >
           <Logo />
 
-          <nav aria-label="Principal" className="hidden items-center gap-9 md:flex">
+          <nav aria-label="Principal" className="hidden items-center gap-9 lg:flex">
             {nav.map((item) => (
               <ScrambleLink
                 key={item.href}
@@ -116,7 +128,7 @@ export function Nav() {
             <ThemeToggle />
             <Link
               href="/#contato"
-              className="glass-chip mono-label hidden items-center gap-2 rounded-full px-4 py-2.5 text-bone transition-colors duration-300 hover:text-carmim-light md:inline-flex"
+              className="glass-chip mono-label hidden items-center gap-2 rounded-full px-4 py-2.5 text-bone transition-colors duration-300 hover:text-carmim-light lg:inline-flex"
             >
               <span className="relative flex size-1.5">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-carmim-light opacity-75" />
@@ -129,7 +141,7 @@ export function Nav() {
             <button
               ref={toggleBtn}
               type="button"
-              className="glass-chip mono-label flex h-10 items-center gap-3 rounded-full pr-3.5 pl-4 text-bone md:hidden"
+              className="glass-chip mono-label flex h-10 items-center gap-3 rounded-full pr-3.5 pl-4 text-bone lg:hidden"
               aria-expanded={open}
               aria-controls="menu-mobile"
               aria-label={open ? "Fechar menu" : "Abrir menu"}
@@ -158,60 +170,64 @@ export function Nav() {
         aria-modal="true"
         aria-label="Menu"
         aria-hidden={!open}
-        className="invisible fixed inset-0 z-40 flex flex-col justify-between bg-void px-6 pt-28 pb-[calc(28px+env(safe-area-inset-bottom))] md:hidden"
+        data-lenis-prevent
+        className="invisible fixed inset-0 z-40 overflow-y-auto overscroll-contain scroll-pt-24 bg-void lg:hidden"
       >
-        {/* brilho carmim discreto no canto, para a gaveta não ser só um bloco chapado */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_45%_at_100%_100%,rgb(200_16_46/0.2),transparent_70%),radial-gradient(60%_35%_at_0%_0%,rgb(200_16_46/0.08),transparent_70%)]"
-        />
-        <nav aria-label="Menu" className="relative flex flex-col">
-          {nav.map((item, i) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={close}
-              tabIndex={open ? 0 : -1}
-              className="group block overflow-hidden border-b border-white/10"
-            >
-              <span data-menu-item className="flex items-center gap-4 py-5">
-                <span className="mono-label w-6 text-carmim-light">0{i + 1}</span>
-                <span className="flex-1 text-[clamp(38px,11vw,52px)] leading-none font-medium tracking-[-0.045em] [font-family:var(--font-display)]">
-                  {item.label}
+        {/* min-h-full: em tela alta o rodapé do menu fica no pé; em tela baixa o conteúdo rola */}
+        <div className="relative flex min-h-full flex-col justify-between px-6 pt-28 pb-[calc(28px+env(safe-area-inset-bottom))]">
+          {/* brilho carmim discreto no canto, para a gaveta não ser só um bloco chapado */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_45%_at_100%_100%,rgb(200_16_46/0.2),transparent_70%),radial-gradient(60%_35%_at_0%_0%,rgb(200_16_46/0.08),transparent_70%)]"
+          />
+          <nav aria-label="Menu" className="relative flex flex-col">
+            {nav.map((item, i) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={close}
+                tabIndex={open ? 0 : -1}
+                className="group block overflow-hidden border-b border-white/10"
+              >
+                <span data-menu-item className="flex items-center gap-4 py-5">
+                  <span className="mono-label w-6 text-carmim-light">0{i + 1}</span>
+                  <span className="flex-1 text-[clamp(38px,11vw,52px)] leading-none font-medium tracking-[-0.045em] [font-family:var(--font-display)]">
+                    {item.label}
+                  </span>
+                  <span aria-hidden="true" className="text-ash transition-transform duration-300 group-active:translate-x-1">
+                    →
+                  </span>
                 </span>
-                <span aria-hidden="true" className="text-ash transition-transform duration-300 group-active:translate-x-1">
-                  →
-                </span>
-              </span>
-            </Link>
-          ))}
-        </nav>
-
-        <div data-menu-foot className="relative flex flex-col gap-5">
-          <p className="mono-label text-ash">Tem um projeto em mente?</p>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            tabIndex={open ? 0 : -1}
-            className="btn-glow justify-center py-[18px]"
-          >
-            Chamar no WhatsApp <span aria-hidden="true">→</span>
-          </a>
-          <div className="mono-label flex items-center justify-between gap-3 border-t border-white/10 pt-5 text-ash">
-            <a href={`mailto:${site.contact.email}`} tabIndex={open ? 0 : -1} className="truncate text-bone">
-              {site.contact.email}
-            </a>
-            <span className="shrink-0">
-              Roliúde <LocalClock />
-            </span>
-          </div>
-          <div className="mono-label flex gap-5 text-ash">
-            {site.social.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1}>
-                {s.label} ↗
-              </a>
+              </Link>
             ))}
+          </nav>
+
+          <div data-menu-foot className="relative flex flex-col gap-5">
+            <p className="mono-label text-ash">Tem um projeto em mente?</p>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={open ? 0 : -1}
+              className="btn-glow justify-center py-[18px]"
+            >
+              Chamar no WhatsApp <span aria-hidden="true">→</span>
+            </a>
+            <div className="mono-label flex items-center justify-between gap-3 border-t border-white/10 pt-5 text-ash">
+              <a href={`mailto:${site.contact.email}`} tabIndex={open ? 0 : -1} className="truncate text-bone">
+                {site.contact.email}
+              </a>
+              <span className="shrink-0">
+                Roliúde <LocalClock />
+              </span>
+            </div>
+            <div className="mono-label flex gap-5 text-ash">
+              {site.social.map((s) => (
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1}>
+                  {s.label} ↗
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>
