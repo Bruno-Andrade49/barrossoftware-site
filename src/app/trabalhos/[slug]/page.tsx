@@ -49,6 +49,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
+/** Print de celular: mais alto do que largo. Sem medidas, a tela conta como larga. */
+const isPhone = (g: { width?: number; height?: number }) => Boolean(g.width && g.height && g.height > g.width);
+
+/** Número da tela na galeria e a legenda, quando houver. */
+function ShotCaption({ number, caption }: { number: number; caption: string }) {
+  return (
+    <figcaption className="mono-label mt-4 flex gap-3 text-ash">
+      <span className="text-carmim-light">{pad(number)}</span>
+      {caption}
+    </figcaption>
+  );
+}
+
 /**
  * Case enxuto, de ponta a ponta: o que é e link para o site no ar → o site rodando
  * (computador e celular) → desafio, o que foi construído e resultado → as telas principais → contato.
@@ -64,6 +77,10 @@ export default async function CasePage({ params }: PageProps) {
   const next = cases[(index + 1) % cases.length];
   const [aw, ah] = item.aspect.desktop.split("/").map(Number);
   const results = item.results.filter(isFilled);
+  // Telas largas primeiro, depois as de celular; a numeração segue essa ordem.
+  const wide = item.gallery.filter((g) => !isPhone(g));
+  const phones = item.gallery.filter(isPhone);
+  const shotAlt = (caption: string, number: number) => `${item.name}: ${caption || `tela ${number}`}`;
 
   const blocks = [
     isFilled(item.challenge) && { label: "O desafio", body: <p>{item.challenge}</p> },
@@ -196,28 +213,68 @@ export default async function CasePage({ params }: PageProps) {
             </h2>
             <p className="mono-label text-ash">As telas principais</p>
           </div>
-          <Reveal as="ul" className="mt-12 grid gap-x-8 gap-y-12 md:mt-16 md:grid-cols-2">
-            {item.gallery.map((g, i) => (
-              <li key={g.src}>
-                <figure>
-                  <div className="overflow-hidden rounded-2xl ring-1 ring-white/10">
-                    <Image
-                      src={g.src}
-                      alt={`${item.name}: ${g.caption}`}
-                      width={g.width ?? 1600}
-                      height={g.height ?? Math.round((1600 * ah) / aw)}
-                      sizes="(min-width: 768px) 46vw, 92vw"
-                      className="h-auto w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02]"
-                    />
-                  </div>
-                  <figcaption className="mono-label mt-4 flex gap-3 text-ash">
-                    <span className="text-carmim-light">{pad(i + 1)}</span>
-                    {g.caption}
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </Reveal>
+          {wide.length > 0 && (
+            <Reveal as="ul" className="mt-12 grid gap-x-8 gap-y-12 md:mt-16 md:grid-cols-2">
+              {wide.map((g, i) => (
+                <li key={g.src}>
+                  <figure>
+                    <div className="overflow-hidden rounded-2xl ring-1 ring-white/10">
+                      <Image
+                        src={g.src}
+                        alt={shotAlt(g.caption, i + 1)}
+                        width={g.width ?? 1600}
+                        height={g.height ?? Math.round((1600 * ah) / aw)}
+                        sizes="(min-width: 768px) 46vw, 92vw"
+                        className="h-auto w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02]"
+                      />
+                    </div>
+                    <ShotCaption number={i + 1} caption={g.caption} />
+                  </figure>
+                </li>
+              ))}
+            </Reveal>
+          )}
+          {phones.length > 0 && (
+            <Reveal as="ul" className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:mt-16 md:grid-cols-3 md:gap-x-8 lg:grid-cols-4">
+              {phones.map((g, i) => {
+                const number = wide.length + i + 1;
+                // Página inteira: alta demais para o otimizador (o WebP tem limite de altura).
+                const fullPage = g.height! / g.width! > 6;
+                return (
+                  <li key={g.src} className="mx-auto w-full max-w-[320px]">
+                    <figure>
+                      <a
+                        href={g.src}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Abrir a tela inteira: ${g.caption || `tela ${number}`} (abre em nova aba)`}
+                        className="relative block aspect-[9/19.5] overflow-hidden rounded-[22px] ring-1 ring-white/10"
+                      >
+                        <Image
+                          src={g.src}
+                          alt={shotAlt(g.caption, number)}
+                          width={g.width}
+                          height={g.height}
+                          sizes="(min-width: 1024px) 320px, (min-width: 768px) 30vw, 46vw"
+                          unoptimized={fullPage}
+                          className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02]"
+                        />
+                        {fullPage && (
+                          <span
+                            aria-hidden="true"
+                            className="mono-label absolute inset-x-2 bottom-2 rounded-full bg-black/75 py-2 text-center text-bone"
+                          >
+                            Ver inteira ↗
+                          </span>
+                        )}
+                      </a>
+                      <ShotCaption number={number} caption={g.caption} />
+                    </figure>
+                  </li>
+                );
+              })}
+            </Reveal>
+          )}
         </section>
       )}
 
