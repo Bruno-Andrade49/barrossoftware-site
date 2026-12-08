@@ -12,6 +12,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "totp:novo": "node scripts/totp-novo.mjs",
     "check": "npm run lint && npm run typecheck && npm run build"
   },
   "dependencies": {

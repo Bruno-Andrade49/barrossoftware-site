@@ -17,6 +17,19 @@ export function LoginForm() {
         <span className="mono-label text-ash">Senha</span>
         <input name="senha" type="password" autoComplete="current-password" required className={inputClass} />
       </label>
+      <label className="flex flex-col gap-2">
+        <span className="mono-label text-ash">Código do autenticador</span>
+        <input
+          name="codigo"
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          pattern="[0-9]{6}"
+          maxLength={6}
+          placeholder="000000"
+          required
+          className={inputClass}
+        />
+      </label>
       {state.error && (
         <p role="alert" className="mono-label text-carmim-light">
           {state.error}
