@@ -40,11 +40,10 @@ export const metadata: Metadata = {
   applicationName: "BarrosSoftware",
   creator: "BarrosSoftware",
   publisher: "BarrosSoftware",
-  // indexável de propósito; só a página 404 sai do índice (o Next já marca noindex nela)
+  // indexável de propósito (é o padrão): sem index/follow aqui, senão a 404 sai com duas metas `robots`
+  // (o Next já põe noindex nela). Ficam só as diretivas do Googlebot.
   robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+    googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
   openGraph: { siteName: "BarrosSoftware", locale: "pt_BR", type: "website" },
   twitter: { card: "summary_large_image" },
@@ -90,8 +89,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </SiteOnly>
         <div className="grain" aria-hidden="true" />
         {/* medição de visitas e desempenho sem cookies (Vercel); só envia dados quando publicado na Vercel */}
-        <Analytics />
-        <SpeedInsights />
+        <SiteOnly>
+          <Analytics />
+          <SpeedInsights />
+        </SiteOnly>
       </body>
     </html>
   );
