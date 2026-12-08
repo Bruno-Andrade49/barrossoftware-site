@@ -4,7 +4,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { cases as staticCases, type Case } from "@/content/cases";
-import { SESSION_COOKIE, SESSION_DAYS, checkCredentials, createSessionToken } from "@/lib/auth";
+import { SESSION_COOKIE, SESSION_HOURS, checkCredentials, createSessionToken } from "@/lib/auth";
 import { requireAdmin } from "@/lib/session";
 import { checkLogin, recordFailure, recordSuccess } from "@/lib/login-guard";
 import { BUCKET, cmsEnabled, storagePublicPrefix, supabaseAdmin } from "@/lib/supabase-admin";
@@ -27,10 +27,12 @@ export async function login(_prev: LoginState, form: FormData): Promise<LoginSta
   const user = String(form.get("usuario") ?? "").slice(0, 200);
   const password = String(form.get("senha") ?? "").slice(0, 200);
 
-  if (!(await checkCredentials(user, password))) {
+  const code = String(form.get("codigo") ?? "").replace(/\s+/g, "").slice(0, 12);
+
+  if (!(await checkCredentials(user, password, code))) {
     await recordFailure(guard.ipHash);
     await new Promise((r) => setTimeout(r, 600 + Math.random() * 400)); // chutes em série ficam lentos
-    return { error: "Usuário ou senha incorretos." };
+    return { error: "Usuário, senha ou código incorretos." };
   }
 
   await recordSuccess(guard.ipHash);
@@ -39,7 +41,7 @@ export async function login(_prev: LoginState, form: FormData): Promise<LoginSta
     secure: process.env.NODE_ENV === "production",
     sameSite: "strict",
     path: "/",
-    maxAge: SESSION_DAYS * 24 * 60 * 60,
+    maxAge: SESSION_HOURS * 60 * 60,
   });
   redirect("/painel");
 }

@@ -6,8 +6,10 @@
  * e Secure em produção: o navegador não deixa scripts lerem nem outros sites enviarem.
  */
 
+import { validTotpSecret, verifyTotp } from "./totp";
+
 export const SESSION_COOKIE = "bs_painel";
-export const SESSION_DAYS = 7;
+export const SESSION_HOURS = 12;
 
 const enc = new TextEncoder();
 
@@ -17,14 +19,16 @@ const fromB64url = (s: string) =>
   Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 
 /**
- * O painel só liga com as três variáveis definidas, senha de 12+ caracteres e segredo de 32+.
+ * O painel só liga com as variáveis definidas, senha de 12+ caracteres, segredo de sessão de 32+
+ * e segredo TOTP (2FA) base32 de 32+ caracteres.
  * Configuração fraca = login desligado (melhor que um painel fácil de adivinhar).
  */
 export const authConfigured = () =>
   Boolean(
     process.env.ADMIN_USER &&
       (process.env.ADMIN_PASSWORD ?? "").length >= 12 &&
-      (process.env.ADMIN_SESSION_SECRET ?? "").length >= 32,
+      (process.env.ADMIN_SESSION_SECRET ?? "").length >= 32 &&
+      validTotpSecret(process.env.ADMIN_TOTP_SECRET ?? ""),
   );
 
 async function hmacKey() {
@@ -50,18 +54,24 @@ async function sameText(a: string, b: string) {
   return diff === 0;
 }
 
-export async function checkCredentials(user: string, password: string) {
+/** Último passo TOTP aceito (em memória): o mesmo código não entra duas vezes. */
+let lastTotpCounter = -1;
+
+export async function checkCredentials(user: string, password: string, code: string) {
   if (!authConfigured()) return false;
-  // as duas comparações sempre rodam, para o tempo não revelar se o usuário existe
-  const [u, p] = await Promise.all([
+  // as três verificações sempre rodam, para o tempo não revelar qual delas errou
+  const [u, p, counter] = await Promise.all([
     sameText(user, process.env.ADMIN_USER!),
     sameText(password, process.env.ADMIN_PASSWORD!),
+    verifyTotp(process.env.ADMIN_TOTP_SECRET!, code),
   ]);
-  return u && p;
+  if (!u || !p || counter === null || counter <= lastTotpCounter) return false;
+  lastTotpCounter = counter;
+  return true;
 }
 
 export async function createSessionToken(user: string) {
-  const payload = b64url(enc.encode(JSON.stringify({ u: user, exp: Date.now() + SESSION_DAYS * 864e5 })));
+  const payload = b64url(enc.encode(JSON.stringify({ u: user, exp: Date.now() + SESSION_HOURS * 36e5 })));
   const sig = new Uint8Array(await crypto.subtle.sign("HMAC", await hmacKey(), enc.encode(payload)));
   return `${payload}.${b64url(sig)}`;
 }
