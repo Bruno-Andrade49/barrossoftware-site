@@ -106,7 +106,6 @@ export const serviceExamples: Record<string, string> = {
   "03": "/exemplos#whatsapp",
 };
 
-/** Cartões de serviço com uma ferramenta grátis (chave = número do serviço). */
 export const serviceTools: Record<string, { label: string; href: string }> = {
   "01": { label: "Diagnóstico grátis", href: "/diagnostico" },
 };

@@ -5,7 +5,6 @@ export type Psi = { performance: number; seo: number | null; lcpSeconds: number 
 
 const PSI_TIMEOUT_MS = 45_000;
 
-/** Google PageSpeed Insights v5 (celular). Devolve null se falhar, estourar a quota ou demorar. */
 export async function runPsi(url: string): Promise<Psi | null> {
   try {
     const q = new URLSearchParams({ url, strategy: "mobile" });
@@ -34,7 +33,6 @@ export async function runPsi(url: string): Promise<Psi | null> {
   }
 }
 
-// ---------- leitura simples do HTML ----------
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 function fromCode(n: number): string {
@@ -95,7 +93,6 @@ export function parseHtml(html: string, headers: IncomingHttpHeaders = {}): Pars
   return { title, description, noindex, viewport, ogImage, contact };
 }
 
-// ---------- os seis itens ----------
 
 const s = (n: number) => n.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
 
@@ -103,7 +100,6 @@ export function buildResult(finalUrl: string, html: string, headers: IncomingHtt
   const p = parseHtml(html, headers);
   const items: DiagItem[] = [];
 
-  // 1. velocidade
   if (!psi) {
     items.push({
       id: "velocidade",
@@ -124,7 +120,6 @@ export function buildResult(finalUrl: string, html: string, headers: IncomingHtt
     });
   }
 
-  // 2. https
   const https = new URL(finalUrl).protocol === "https:";
   items.push({
     id: "seguro",
@@ -134,7 +129,6 @@ export function buildResult(finalUrl: string, html: string, headers: IncomingHtt
     tip: https ? undefined : "Ativar o certificado SSL na hospedagem.",
   });
 
-  // 3. celular
   items.push({
     id: "celular",
     name: "Pronto para celular",
@@ -143,7 +137,6 @@ export function buildResult(finalUrl: string, html: string, headers: IncomingHtt
     tip: p.viewport ? undefined : "O site precisa se ajustar à tela pequena.",
   });
 
-  // 4. Google
   const falhas: string[] = [];
   if (p.title.length < 10 || p.title.length > 65) {
     falhas.push(p.title ? `título com ${p.title.length} caracteres (o ideal é de 10 a 65)` : "sem título");
@@ -162,7 +155,6 @@ export function buildResult(finalUrl: string, html: string, headers: IncomingHtt
     tip: falhas.length ? "Título e descrição claros em cada página." : undefined,
   });
 
-  // 5. contato
   items.push({
     id: "contato",
     name: "Fácil de entrar em contato",
@@ -171,7 +163,6 @@ export function buildResult(finalUrl: string, html: string, headers: IncomingHtt
     tip: p.contact ? undefined : "Um botão de WhatsApp visível.",
   });
 
-  // 6. prévia
   items.push({
     id: "previa",
     name: "Prévia ao compartilhar",

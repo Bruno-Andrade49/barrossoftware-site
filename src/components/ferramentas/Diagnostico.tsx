@@ -21,7 +21,7 @@ const field =
 function Card({ item }: { item: DiagItem }) {
   const st = STATUS[item.status];
   return (
-    <li className="flex gap-4 rounded-[24px] border border-white/10 bg-surface p-5 md:p-6">
+    <li className="flex gap-4 break-words rounded-[24px] border border-white/10 bg-surface p-5 md:p-6">
       <span
         aria-hidden="true"
         className={`flex size-9 shrink-0 items-center justify-center rounded-full border border-current text-[16px] font-medium ${st.color}`}
@@ -124,19 +124,18 @@ export function Diagnostico() {
                 disabled={state === "loading"}
                 className={`${field} min-w-0 flex-1`}
               />
-              {/* Armadilha para robôs: pessoas não veem nem preenchem */}
               <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
                 <label>
                   Apelido
                   <input name="apelido" type="text" tabIndex={-1} autoComplete="off" value={honey} onChange={(e) => setHoney(e.target.value)} />
                 </label>
               </div>
-              <button type="submit" disabled={state === "loading" || !url.trim()} className="btn-glow justify-center disabled:opacity-60">
+              <button type="submit" disabled={state === "loading" || !url.trim()} className="btn-glow min-h-11 justify-center disabled:opacity-60">
                 Analisar meu site <span aria-hidden="true">→</span>
               </button>
             </div>
             <p className="mt-4 text-[14px] font-light text-ash">Usamos o endereço só para a análise. Ele não é guardado.</p>
-            <p role="status" aria-live="polite" className="mono-label mt-4 text-carmim-light empty:hidden">
+            <p role="status" aria-live="polite" className="mt-4 text-[14px] text-carmim-light empty:hidden">
               {state === "loading" ? STEPS[step] : ""}
             </p>
             <p role="alert" className="mt-4 text-[14px] text-carmim-light empty:hidden">
@@ -167,11 +166,11 @@ export function Diagnostico() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => track("diagnostico_whatsapp")}
-                className="btn-glow justify-center py-[18px] sm:py-[14px]"
+                className="btn-glow min-h-11 justify-center py-[18px] sm:py-[14px]"
               >
                 Quero ajuda para melhorar <span aria-hidden="true">→</span>
               </a>
-              <button type="button" onClick={again} className="mono-label text-ash underline-offset-4 transition-colors hover:text-bone hover:underline">
+              <button type="button" onClick={again} className="inline-flex min-h-11 items-center justify-center text-[14px] text-ash underline underline-offset-4 transition-colors hover:text-bone">
                 Analisar outro site
               </button>
             </div>

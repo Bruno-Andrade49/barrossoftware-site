@@ -29,7 +29,6 @@ function useDebounced<T>(value: T, ms: number) {
   return v;
 }
 
-/** Número que sobe até o valor novo em ~0,6 s; sem animação se o visitante pediu menos movimento. */
 function useCountUp(target: number) {
   const [shown, setShown] = useState(target);
   const from = useRef(target);
@@ -86,7 +85,7 @@ function Field({ id, label, value, min, max, step, unit = "", onChange }: FieldP
           step={step}
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
-          className="h-2 min-w-0 flex-1 cursor-pointer accent-carmim"
+          className="h-11 min-w-0 flex-1 cursor-pointer accent-carmim"
         />
         <input
           type="text"
@@ -99,7 +98,7 @@ function Field({ id, label, value, min, max, step, unit = "", onChange }: FieldP
             if (e.target.value.trim() && Number.isFinite(n)) onChange(clamp(n));
           }}
           onBlur={() => setDraft(null)}
-          className="w-[72px] shrink-0 rounded-xl border border-white/12 bg-white/[0.03] px-3 py-2.5 text-center text-[16px] font-light text-bone outline-none transition-colors focus:border-carmim-light/70 focus:bg-white/[0.05]"
+          className="min-h-11 w-[72px] shrink-0 rounded-xl border border-white/12 bg-white/[0.03] px-3 py-2.5 text-center text-[16px] font-light text-bone outline-none transition-colors focus:border-carmim-light/70 focus:bg-white/[0.05]"
         />
       </div>
     </div>
@@ -151,7 +150,6 @@ export function Calculadora() {
         </div>
 
         <div className="flex min-w-0 flex-col gap-6 rounded-[24px] border border-white/10 bg-surface p-6 md:p-8 lg:sticky lg:top-28">
-          {/* Leitores de tela ouvem só o resultado final (os números da tela animam) */}
           <p className="sr-only" role="status" aria-live="polite">
             Você passa cerca de {horasFinal} horas por mês respondendo WhatsApp. Um robô pode assumir umas{" "}
             {int.format(Math.round(r.horasRobo))} horas disso: as perguntas repetidas. Isso equivale a{" "}
@@ -177,7 +175,7 @@ export function Calculadora() {
             </div>
           </div>
 
-          <p className="mono-label text-ash">É uma estimativa simples, feita com os números que você colocou.</p>
+          <p className="text-[14px] leading-[1.5] font-light text-ash">É uma estimativa simples, feita com os números que você colocou.</p>
 
           <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
             <a
@@ -185,13 +183,13 @@ export function Calculadora() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track("calculadora_whatsapp")}
-              className="btn-glow justify-center py-[18px] sm:py-[14px]"
+              className="btn-glow min-h-11 justify-center py-[18px] sm:py-[14px]"
             >
               Quero automatizar meu WhatsApp <span aria-hidden="true">→</span>
             </a>
             <Link
               href="/exemplos#whatsapp"
-              className="glass-chip mono-label inline-flex items-center justify-center gap-2 rounded-full px-5 py-[17px] text-ash hover:text-bone sm:py-[15px]"
+              className="glass-chip mono-label inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-[17px] text-ash hover:text-bone sm:py-[15px]"
             >
               Ver um exemplo funcionando
             </Link>

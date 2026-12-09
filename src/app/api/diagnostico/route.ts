@@ -23,7 +23,6 @@ export async function POST(req: Request) {
   } catch {
     return fail("invalid");
   }
-  // campo escondido do formulário: só robô preenche
   if (typeof body.apelido === "string" && body.apelido.trim()) return fail("invalid");
 
   let target: URL;
@@ -33,20 +32,17 @@ export async function POST(req: Request) {
     return fail(e instanceof DiagError ? e.code : "invalid");
   }
 
-  // na Vercel, x-real-ip é preenchido pela própria plataforma (o cliente não consegue forjar)
   const ip = req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() || "local";
   if ((await consumeAnalysis(ip)).blocked) {
     return NextResponse.json({ error: "Muitas análises seguidas. Tente de novo em uma hora." }, { status: 429 });
   }
 
-  // a checagem de DNS (assertPublicHost) acontece dentro de fetchPage, já depois do limite
   try {
     await assertPublicHost(target);
   } catch (e) {
     return fail(e instanceof DiagError ? e.code : "invalid");
   }
 
-  // a medição do Google roda junto com a leitura do HTML
   const psi = runPsi(target.toString());
   try {
     const page = await fetchPage(target);

@@ -1,10 +1,6 @@
 import dns from "node:dns";
 import { isIP } from "node:net";
 
-/**
- * Validação de endereço para o diagnóstico: só http/https, só portas 80/443 e só IPs públicos.
- * Sem imports do projeto, para poder ser testado sozinho (scripts/testar-safe-url.mjs).
- */
 
 export type DiagErrorCode = "invalid" | "forbidden" | "unreachable" | "timeout";
 
@@ -18,7 +14,6 @@ export class DiagError extends Error {
 
 export const MAX_URL_LENGTH = 200;
 
-/** IPv4 em texto -> 4 números, ou null. */
 function v4(ip: string): number[] | null {
   const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(ip);
   if (!m) return null;
@@ -28,24 +23,23 @@ function v4(ip: string): number[] | null {
 
 function isPrivateV4([a, b, c]: number[]): boolean {
   return (
-    a === 0 || // "esta rede"
+    a === 0 ||
     a === 10 ||
-    (a === 100 && b >= 64 && b <= 127) || // CGNAT
-    a === 127 || // loopback
-    (a === 169 && b === 254) || // link-local
+    (a === 100 && b >= 64 && b <= 127) ||
+    a === 127 ||
+    (a === 169 && b === 254) ||
     (a === 172 && b >= 16 && b <= 31) ||
-    (a === 192 && b === 0 && c === 0) || // protocolos IETF
-    (a === 192 && b === 0 && c === 2) || // documentação
-    (a === 192 && b === 88 && c === 99) || // 6to4 relay
+    (a === 192 && b === 0 && c === 0) ||
+    (a === 192 && b === 0 && c === 2) ||
+    (a === 192 && b === 88 && c === 99) ||
     (a === 192 && b === 168) ||
-    (a === 198 && (b === 18 || b === 19)) || // benchmark
-    (a === 198 && b === 51 && c === 100) || // documentação
-    (a === 203 && b === 0 && c === 113) || // documentação
-    a >= 224 // multicast, reservado e broadcast
+    (a === 198 && (b === 18 || b === 19)) ||
+    (a === 198 && b === 51 && c === 100) ||
+    (a === 203 && b === 0 && c === 113) ||
+    a >= 224
   );
 }
 
-/** IPv6 em texto -> 8 grupos de 16 bits, ou null. */
 function expandV6(input: string): number[] | null {
   let ip = input.split("%")[0].toLowerCase();
   const tail = ip.lastIndexOf(":");
@@ -66,20 +60,17 @@ function expandV6(input: string): number[] | null {
 
 function isPrivateV6(ip: string): boolean {
   const g = expandV6(ip);
-  if (!g) return true; // não entendeu: recusa
+  if (!g) return true;
   const embedded = (hi: number, lo: number) => [hi >> 8, hi & 255, lo >> 8, lo & 255];
-  // ::ffff:a.b.c.d (IPv4 mapeado) e ::a.b.c.d: vale a regra do IPv4
+  // IPv4 mapeado em IPv6 (::ffff:127.0.0.1) vale pela regra do IPv4, senão contornaria a lista.
   if (g.slice(0, 5).every((n) => n === 0) && (g[5] === 0xffff || g[5] === 0)) return isPrivateV4(embedded(g[6], g[7]));
-  // 64:ff9b::/96 (NAT64): vale a regra do IPv4 embutido
   if (g[0] === 0x64 && g[1] === 0xff9b && g.slice(2, 6).every((n) => n === 0)) return isPrivateV4(embedded(g[6], g[7]));
-  // só endereço público global (2000::/3), menos as faixas de documentação, teredo e 6to4
-  if ((g[0] & 0xe000) !== 0x2000) return true; // inclui ::1, fc00::/7, fe80::/10, ff00::/8
+  if ((g[0] & 0xe000) !== 0x2000) return true;
   if (g[0] === 0x2001 && (g[1] === 0x0db8 || g[1] === 0)) return true;
   if (g[0] === 0x2002) return true;
   return false;
 }
 
-/** Verdadeiro para IP privado, loopback, link-local, multicast, reservado (IPv4 e IPv6) ou texto que não é IP. */
 export function isPrivateIp(ip: string): boolean {
   const kind = isIP(ip);
   if (kind === 4) return isPrivateV4(v4(ip) ?? [0, 0, 0, 0]);
@@ -87,14 +78,12 @@ export function isPrivateIp(ip: string): boolean {
   return true;
 }
 
-/** Normaliza o texto digitado e recusa o que não é http/https, porta fora de 80/443, nome sem ponto ou IP não público. */
 export function parseTarget(input: unknown): URL {
   if (typeof input !== "string") throw new DiagError("invalid");
   const raw = input.trim();
   if (!raw || raw.length > MAX_URL_LENGTH) throw new DiagError("invalid");
 
   const hasScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(raw);
-  // "javascript:..." e afins não têm "//": viram https://javascript:... e caem na validação de porta/host
   let url: URL;
   try {
     url = new URL(hasScheme ? raw : `https://${raw}`);
@@ -115,7 +104,6 @@ export function parseTarget(input: unknown): URL {
   return url;
 }
 
-/** Resolve o nome e recusa se qualquer endereço for não público. */
 export async function assertPublicHost(url: URL): Promise<void> {
   const host = url.hostname.replace(/^\[|\]$/g, "").replace(/\.$/, "");
   if (isIP(host)) {
@@ -132,10 +120,7 @@ export async function assertPublicHost(url: URL): Promise<void> {
   if (addrs.some((a) => isPrivateIp(a.address))) throw new DiagError("forbidden");
 }
 
-/**
- * `lookup` para o http(s).request: valida o endereço no mesmo momento em que a conexão é feita,
- * então um DNS que muda entre a checagem e a conexão (rebinding) não passa.
- */
+// Valida o IP no momento da conexão, para um DNS que muda depois da checagem (rebinding) não passar.
 export function safeLookup(
   hostname: string,
   options: dns.LookupOptions,

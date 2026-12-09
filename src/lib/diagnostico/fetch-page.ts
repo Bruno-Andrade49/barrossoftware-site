@@ -11,11 +11,6 @@ const MAX_REDIRECTS = 3;
 
 export type Page = { finalUrl: string; html: string; headers: http.IncomingHttpHeaders };
 
-/**
- * Baixa o HTML (até 2 MB) com timeout geral de 8 s. Segue no máximo 3 redirecionamentos, um a um,
- * revalidando o endereço a cada salto. Usa http(s).request com `lookup` próprio (e não fetch) para que o IP
- * checado seja o mesmo IP da conexão.
- */
 export async function fetchPage(start: URL): Promise<Page> {
   const deadline = Date.now() + TIMEOUT_MS;
   let url = start;
@@ -50,7 +45,6 @@ export async function fetchPage(start: URL): Promise<Page> {
 function request(url: URL, ms: number): Promise<{ res: http.IncomingMessage; abort: () => void }> {
   return new Promise((resolve, reject) => {
     const lib = url.protocol === "https:" ? https : http;
-    // prazo duro para conexão e cabeçalhos (o "timeout" do Node só vale para inatividade)
     const hard = setTimeout(() => req.destroy(new DiagError("timeout")), ms);
     const req = lib.request(
       url,
@@ -109,7 +103,6 @@ function readBody(res: http.IncomingMessage, ms: number, abort: () => void): Pro
     stream.on("data", (c: Buffer) => {
       size += c.length;
       if (size > MAX_BYTES) {
-        // o <head> e a maioria dos links ficam no começo: o que passou de 2 MB é descartado
         chunks.push(c.subarray(0, c.length - (size - MAX_BYTES)));
         finish();
         abort();

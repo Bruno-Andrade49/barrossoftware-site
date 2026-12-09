@@ -1,4 +1,3 @@
-// Teste rápido da validação de endereço do diagnóstico (sem rede): node scripts/testar-safe-url.mjs
 import assert from "node:assert/strict";
 import { isPrivateIp, parseTarget } from "../src/lib/diagnostico/safe-url.ts";
 
@@ -11,12 +10,12 @@ const blocked = [
   "http://172.16.0.1",
   "http://169.254.169.254/latest/meta-data",
   "http://0.0.0.0",
-  "http://2130706433", // 127.0.0.1 em decimal
+  "http://2130706433",
   "http://[::ffff:127.0.0.1]",
   "http://[fe80::1]",
   "http://[fc00::1]",
   "http://224.0.0.1",
-  "http://intranet", // sem ponto
+  "http://intranet",
   "http://exemplo.com:8080",
   "ftp://exemplo.com",
   "http://user:senha@exemplo.com",
@@ -31,7 +30,6 @@ assert.equal(parseTarget("exemplo.com.br").protocol, "https:");
 assert.throws(() => parseTarget("a".repeat(201)));
 assert.equal(isPrivateIp("::1"), true);
 assert.equal(isPrivateIp("2606:4700:4700::1111"), false);
-// entidades numéricas inválidas não podem derrubar a análise
 const { decode } = await import("../src/lib/diagnostico/analyze.ts");
 assert.equal(decode("a&#x110000;b"), "a b");
 assert.equal(decode("a&#99999999999;b"), "a b");

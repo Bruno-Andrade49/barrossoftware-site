@@ -1,11 +1,6 @@
 import "server-only";
 import { cmsEnabled, supabaseAdmin } from "../supabase-admin";
 
-/**
- * Limite do diagnóstico: 5 análises por IP a cada hora.
- * Guarda só o hash do IP (HMAC, mesmo esquema do login-guard) e a hora, na tabela diagnostico_uso.
- * Se o Supabase ou a tabela falharem, vale o contador na memória do servidor.
- */
 
 const WINDOW_MS = 60 * 60 * 1000;
 const MAX_PER_IP = 5;
@@ -23,7 +18,6 @@ async function hashIp(ip: string) {
   return Array.from(sig.slice(0, 16), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-/** Registra a análise e diz se o IP passou do limite. */
 export async function consumeAnalysis(ip: string): Promise<{ blocked: boolean }> {
   const ipHash = await hashIp(ip);
   const now = Date.now();
@@ -50,7 +44,6 @@ export async function consumeAnalysis(ip: string): Promise<{ blocked: boolean }>
     const ins = await db.from("diagnostico_uso").insert({ ip_hash: ipHash });
     if (ins.error) throw ins.error;
 
-    // limpeza oportunista: 1% das chamadas apaga o que tem mais de 24 h
     if (Math.random() < 0.01) {
       await db.from("diagnostico_uso").delete().lt("created_at", new Date(now - 24 * WINDOW_MS).toISOString());
     }
