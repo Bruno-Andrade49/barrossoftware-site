@@ -50,6 +50,8 @@ export async function fetchPage(start: URL): Promise<Page> {
 function request(url: URL, ms: number): Promise<{ res: http.IncomingMessage; abort: () => void }> {
   return new Promise((resolve, reject) => {
     const lib = url.protocol === "https:" ? https : http;
+    // prazo duro para conexão e cabeçalhos (o "timeout" do Node só vale para inatividade)
+    const hard = setTimeout(() => req.destroy(new DiagError("timeout")), ms);
     const req = lib.request(
       url,
       {
@@ -62,10 +64,16 @@ function request(url: URL, ms: number): Promise<{ res: http.IncomingMessage; abo
           "Accept-Encoding": "gzip, deflate, br",
         },
       },
-      (res) => resolve({ res, abort: () => req.destroy() }),
+      (res) => {
+        clearTimeout(hard);
+        resolve({ res, abort: () => req.destroy() });
+      },
     );
     req.on("timeout", () => req.destroy(new DiagError("timeout")));
-    req.on("error", (e) => reject(e instanceof DiagError ? e : new DiagError("unreachable")));
+    req.on("error", (e) => {
+      clearTimeout(hard);
+      reject(e instanceof DiagError ? e : new DiagError("unreachable"));
+    });
     req.end();
   });
 }

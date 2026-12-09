@@ -37,10 +37,19 @@ export async function runPsi(url: string): Promise<Psi | null> {
 // ---------- leitura simples do HTML ----------
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
-const decode = (s: string) =>
+function fromCode(n: number): string {
+  if (!Number.isFinite(n) || n <= 0 || n > 0x10ffff || (n >= 0xd800 && n <= 0xdfff)) return " ";
+  try {
+    return String.fromCodePoint(n);
+  } catch {
+    return " ";
+  }
+}
+
+export const decode = (s: string) =>
   s
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16) || 32))
-    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d) || 32))
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => fromCode(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => fromCode(Number(d)))
     .replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m)
     .replace(/\s+/g, " ")
     .trim();

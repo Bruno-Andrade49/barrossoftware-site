@@ -31,4 +31,12 @@ assert.equal(parseTarget("exemplo.com.br").protocol, "https:");
 assert.throws(() => parseTarget("a".repeat(201)));
 assert.equal(isPrivateIp("::1"), true);
 assert.equal(isPrivateIp("2606:4700:4700::1111"), false);
+// entidades numéricas inválidas não podem derrubar a análise
+const { decode } = await import("../src/lib/diagnostico/analyze.ts");
+assert.equal(decode("a&#x110000;b"), "a b");
+assert.equal(decode("a&#99999999999;b"), "a b");
+assert.equal(decode("a&#xD800;b"), "a b");
+assert.equal(decode("a&#0;b"), "a b");
+assert.equal(decode("caf&#233;&#x41;"), "café" + "A");
+
 console.log(`ok: ${blocked.length} recusados, ${allowed.length} aceitos`);
