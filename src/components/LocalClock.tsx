@@ -18,5 +18,5 @@ export function LocalClock() {
     return () => clearInterval(id);
   }, []);
 
-  return <span suppressHydrationWarning>{time ?? "--:--"}</span>;
+  return <span suppressHydrationWarning>{time ?? "00:00"}</span>;
 }

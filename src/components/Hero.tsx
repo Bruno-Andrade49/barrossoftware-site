@@ -207,7 +207,7 @@ export function Hero() {
           className="glass mono-label mt-12 hidden w-[300px] grid-cols-[96px_1fr] gap-y-2.5 rounded-2xl px-5 py-4 text-ash md:grid"
         >
           <dt>Sistema</dt>
-          <dd className="text-bone">Estação BS-01</dd>
+          <dd className="text-bone">Estação BS 01</dd>
           <dt>Partículas</dt>
           <dd ref={countEl} className="text-bone tabular-nums">
             000.000
