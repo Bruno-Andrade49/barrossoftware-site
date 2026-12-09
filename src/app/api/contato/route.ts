@@ -1,18 +1,8 @@
 import { NextResponse } from "next/server";
 
-/**
- * Recebe o formulário de contato e envia por e-mail pela API do Resend (https://resend.com).
- * Variáveis de ambiente (na Vercel ou no .env.local):
- *   RESEND_API_KEY  chave da API
- *   CONTACT_TO      e-mail que recebe os pedidos
- *   CONTACT_FROM    remetente verificado no Resend, ex.: "Site <site@barrossoftware.com.br>"
- * Sem elas, responde 503 e o formulário oferece o WhatsApp.
- */
-
 const TYPES = ["Sistema web", "App mobile", "Site ou landing page", "Automação ou IA", "Outro"];
 const BUDGETS = ["Até R$ 10 mil", "R$ 10 a 30 mil", "R$ 30 a 80 mil", "Acima de R$ 80 mil", "Ainda não sei"];
 
-// limite simples por IP (memória da instância): 5 envios a cada 10 minutos
 const hits = new Map<string, number[]>();
 const limited = (ip: string) => {
   const now = Date.now();
@@ -33,7 +23,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Pedido inválido." }, { status: 400 });
   }
 
-  // campo-isca: robôs preenchem, pessoas não veem
   if (clean(body.site, 200)) return NextResponse.json({ ok: true });
 
   const data = {

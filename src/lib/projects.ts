@@ -3,10 +3,8 @@ import { unstable_cache } from "next/cache";
 import { cases as staticCases, type Case } from "@/content/cases";
 import { cmsEnabled, supabaseAdmin } from "./supabase-admin";
 
-/** Tag do cache dos projetos: o painel a invalida a cada alteração. */
 export const PROJECTS_TAG = "projetos";
 
-/** Linha da tabela public.projects. */
 export type ProjectRow = {
   id: string;
   slug: string;
@@ -81,11 +79,6 @@ export const caseToRow = (c: Case, position: number, published: boolean) => ({
   published,
 });
 
-/**
- * Projetos publicados, na ordem do painel. Fica em cache até o painel salvar algo.
- * Sem Supabase configurado, ou com a tabela ainda vazia, vale a lista de content/cases.ts;
- * se o banco falhar, o site também cai nessa lista em vez de quebrar.
- */
 export const getProjects = unstable_cache(
   async (): Promise<Case[]> => {
     if (!cmsEnabled) return staticCases;

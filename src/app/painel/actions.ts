@@ -10,8 +10,6 @@ import { checkLogin, recordFailure, recordSuccess } from "@/lib/login-guard";
 import { BUCKET, cmsEnabled, storagePublicPrefix, supabaseAdmin } from "@/lib/supabase-admin";
 import { PROJECTS_TAG, caseToRow, type ProjectRow } from "@/lib/projects";
 
-/* ───────────────────────── Login ───────────────────────── */
-
 export type LoginState = { error?: string };
 
 export async function login(_prev: LoginState, form: FormData): Promise<LoginState> {
@@ -31,7 +29,7 @@ export async function login(_prev: LoginState, form: FormData): Promise<LoginSta
 
   if (!(await checkCredentials(user, password, code))) {
     await recordFailure(guard.ipHash);
-    await new Promise((r) => setTimeout(r, 600 + Math.random() * 400)); // chutes em série ficam lentos
+    await new Promise((r) => setTimeout(r, 600 + Math.random() * 400));
     return { error: "Usuário, senha ou código incorretos." };
   }
 
@@ -51,15 +49,12 @@ export async function logout() {
   redirect("/painel/login");
 }
 
-/* ───────────────────────── Validação ───────────────────────── */
-
 export type ProjectInput = Omit<Case, "id"> & { published: boolean };
 export type SaveResult = { ok: true; id: string } | { ok: false; error: string };
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const ASPECT = /^\d{2,5} \/ \d{2,5}$/;
 
-/** Mídia aceita: vazia, arquivo do próprio site (/videos, /images) ou arquivo enviado para o nosso bucket. */
 const isMedia = (src: string) =>
   src === "" ||
   /^\/(videos|images)\/[\w./-]+$/.test(src) ||
@@ -115,15 +110,11 @@ function clean(input: ProjectInput): { data?: ProjectInput; error?: string } {
   return { data: d };
 }
 
-/* ───────────────────────── Projetos ───────────────────────── */
-
-/** Atualiza o site na hora: limpa o cache dos projetos e das páginas. */
 function refreshSite() {
   revalidateTag(PROJECTS_TAG, { expire: 0 });
   revalidatePath("/", "layout");
 }
 
-/** Caminhos no bucket dos arquivos que pertencem ao projeto (os de /public ficam de fora). */
 const storagePaths = (r: Partial<ProjectRow>) =>
   [r.video_desktop, r.video_mobile, r.poster_desktop, r.poster_mobile, r.cover, ...(r.gallery ?? []).map((g) => g.src)]
     .filter((s): s is string => Boolean(s && storagePublicPrefix && s.startsWith(storagePublicPrefix)))
@@ -145,7 +136,7 @@ export async function saveProject(id: string | null, input: ProjectInput): Promi
   const db = supabaseAdmin();
 
   const fields = caseToRow(data, 0, data.published);
-  const { position: _position, ...rest } = fields; // a ordem só muda pelas setas da lista
+  const { position: _position, ...rest } = fields;
   void _position;
 
   let saved: ProjectRow | null = null;
@@ -171,7 +162,6 @@ export async function saveProject(id: string | null, input: ProjectInput): Promi
     saved = res.data as ProjectRow;
   }
 
-  // arquivos trocados ou removidos no formulário saem do bucket
   if (previous) {
     const keep = new Set(storagePaths(saved));
     await removeFiles(storagePaths(previous).filter((p) => !keep.has(p)));
@@ -215,7 +205,6 @@ export async function setPublished(id: string, published: boolean): Promise<{ er
   return {};
 }
 
-/** Sobe ou desce o projeto uma posição na lista (e no site). */
 export async function moveProject(id: string, direction: -1 | 1) {
   await requireAdmin();
   ensureCms();
@@ -226,12 +215,10 @@ export async function moveProject(id: string, direction: -1 | 1) {
   const j = i + direction;
   if (i < 0 || j < 0 || j >= list.length) return;
   [list[i], list[j]] = [list[j], list[i]];
-  // renumera tudo (0, 1, 2…): corrige posições repetidas de uma vez
   await Promise.all(list.map((p, k) => db.from("projects").update({ position: k }).eq("id", p.id)));
   refreshSite();
 }
 
-/** Copia os projetos de content/cases.ts para o banco (só com a tabela vazia). */
 export async function importStaticCases(): Promise<{ error?: string }> {
   await requireAdmin();
   ensureCms();
@@ -244,8 +231,6 @@ export async function importStaticCases(): Promise<{ error?: string }> {
   return {};
 }
 
-/* ───────────────────────── Envio de arquivos ───────────────────────── */
-
 const MIME_EXT: Record<string, string> = {
   "video/mp4": "mp4",
   "video/webm": "webm",
@@ -257,11 +242,6 @@ const MIME_EXT: Record<string, string> = {
 
 export type UploadTicket = { ok: true; signedUrl: string; publicUrl: string } | { ok: false; error: string };
 
-/**
- * Libera o envio de um arquivo direto do navegador para o Supabase (vídeos passam do limite de
- * 4,5 MB das funções da Vercel). O servidor escolhe o nome do arquivo; a URL assinada vale para
- * esse único arquivo e expira em 2 horas. Tamanho e tipo também são barrados pelo próprio bucket.
- */
 export async function createUploadUrl(mime: string, size: number): Promise<UploadTicket> {
   await requireAdmin();
   ensureCms();

@@ -3,7 +3,6 @@ import { authConfigured } from "@/lib/auth";
 import { LoginForm } from "./LoginForm";
 
 export const metadata: Metadata = { title: "Entrar" };
-// lê as variáveis de ambiente a cada acesso (não congela no build)
 export const dynamic = "force-dynamic";
 
 export default function LoginPage() {

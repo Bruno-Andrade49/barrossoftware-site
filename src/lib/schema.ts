@@ -2,13 +2,12 @@ import type { Case } from "@/content/cases";
 import { business, faq, sameAs, services, site } from "@/content/site";
 import { absolute } from "@/lib/seo";
 
-// Identificadores fixos: as entidades se referenciam entre si (@id) em vez de se repetir.
 const ORG = absolute("/#empresa");
 const WEBSITE = absolute("/#site");
 
 const address = () => {
   const a = business.address;
-  if (!a.city) return undefined; // sem cidade cadastrada, o endereço fica de fora (igual ao rodapé)
+  if (!a.city) return undefined;
   return {
     "@type": "PostalAddress",
     ...(a.street && { streetAddress: a.street }),
@@ -20,7 +19,6 @@ const address = () => {
   };
 };
 
-/** A empresa: ProfessionalService é um tipo de LocalBusiness (e de Organization). */
 export const organization = () => ({
   "@type": "ProfessionalService",
   "@id": ORG,
@@ -60,7 +58,6 @@ const breadcrumb = (items: { name: string; path: string }[]) => ({
   })),
 });
 
-/** Home: empresa, site, serviços, perguntas frequentes, trabalhos e trilha de navegação. */
 export const homeSchema = (cases: Case[]) => ({
   "@context": "https://schema.org",
   "@graph": [
@@ -85,7 +82,6 @@ export const homeSchema = (cases: Case[]) => ({
   ],
 });
 
-/** Página de case: o projeto (CreativeWork) e a trilha Início › Trabalhos › Projeto. */
 export const caseSchema = (c: Case) => ({
   "@context": "https://schema.org",
   "@graph": [

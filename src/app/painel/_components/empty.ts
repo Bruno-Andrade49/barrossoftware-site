@@ -1,6 +1,5 @@
 import type { ProjectInput } from "../actions";
 
-/** Projeto em branco para o formulário de novo projeto (módulo comum: roda no servidor e no navegador). */
 export const emptyProject = (): ProjectInput => ({
   slug: "",
   name: "",

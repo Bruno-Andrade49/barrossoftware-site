@@ -1,7 +1,6 @@
 import { testimonials } from "@/content/site";
 import { Reveal } from "./Reveal";
 
-/** Depoimentos dos clientes, logo depois dos trabalhos. Só aparece quando houver pelo menos um. */
 export function Testimonials() {
   if (testimonials.length === 0) return null;
 

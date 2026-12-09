@@ -7,10 +7,6 @@ import { LocalClock } from "./LocalClock";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
 
-/**
- * Contato: composição centrada. As partículas (forma "halo") viram um horizonte de linhas que
- * ondulam no pé da seção, como um relevo, sem passar por cima do texto.
- */
 export function ContactCTA() {
   const [copied, setCopied] = useState(false);
 
@@ -31,7 +27,6 @@ export function ContactCTA() {
       className="relative flex min-h-[100svh] flex-col justify-center overflow-x-clip px-5 py-28 md:px-12 md:py-32"
       aria-labelledby="contato-titulo"
     >
-      {/* Área do horizonte de partículas: faixa no pé da seção */}
       <div
         data-anchor
         aria-hidden="true"

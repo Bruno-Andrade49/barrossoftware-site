@@ -3,9 +3,6 @@ import Link from "next/link";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
 import { business, site } from "@/content/site";
 
-// Texto-base escrito para o que o site faz hoje. REVISAR com um advogado antes de publicar
-// e sempre que o site passar a coletar outros dados.
-
 export const metadata: Metadata = {
   title: "Política de privacidade",
   description: "Como a BarrosSoftware trata os dados do site e dos sistemas de atendimento que desenvolve, em conformidade com a LGPD.",
@@ -40,6 +37,10 @@ const sections: LegalSection[] = [
         <li>
           <b>Medição de visitas:</b> contamos visitas e o desempenho das páginas de forma agregada e anônima, sem cookies e
           sem identificar você.
+        </li>
+        <li>
+          <b>Diagnóstico de site:</b> o endereço digitado é usado só para a análise e não é guardado. Para evitar abuso,
+          guardamos por até 24 horas um código irreversível gerado a partir do IP, sem o IP em si.
         </li>
         <li>
           <b>Preferência de tema:</b> o modo claro ou escuro fica guardado só no seu navegador.

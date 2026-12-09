@@ -160,10 +160,8 @@ export function ProjectList({ rows }: { rows: Row[] }) {
                 </p>
               </div>
 
-              {/* celular: a ordem fica ao lado do nome, em coluna */}
               {order("flex flex-col md:hidden")}
 
-              {/* ações: no celular, uma linha inteira embaixo; texto nas principais, ícone no resto */}
               <div className="col-span-3 flex items-center gap-2 md:col-span-1 md:justify-end">
                 <Link
                   href={`/painel/projetos/${r.id}`}
