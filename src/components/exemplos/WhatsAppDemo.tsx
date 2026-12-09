@@ -115,7 +115,7 @@ export function WhatsAppDemo() {
       <div className="mx-auto grid max-w-[1100px] items-center gap-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-20">
         <div className="flex flex-col">
           <SectionLabel n="01" label="Atendimento no WhatsApp" desc="Um robô que atende, anota e chama uma pessoa." />
-          <SplitHeading id="whatsapp-titulo" className="mt-8 text-[31px] md:text-[clamp(36px,5vw,76px)]">
+          <SplitHeading id="whatsapp-titulo" className="mt-8 text-[28px] md:text-[clamp(36px,5vw,76px)]">
             Atende seus clientes a <em>qualquer hora</em>.
           </SplitHeading>
           <ul className="mt-10 flex flex-col gap-4 text-[17px]">

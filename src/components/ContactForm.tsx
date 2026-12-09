@@ -38,7 +38,7 @@ export function ContactForm() {
     return (
       <div role="status" className="glass rounded-3xl px-6 py-10 text-center">
         <p className="mono-label text-carmim-light">Pedido enviado</p>
-        <p className="mt-4 text-[20px] md:text-[clamp(24px,3vw,34px)] leading-tight font-medium tracking-[-0.03em] [font-family:var(--font-display)]">
+        <p className="mt-4 text-[18px] md:text-[clamp(24px,3vw,34px)] leading-tight font-medium tracking-[-0.03em] [font-family:var(--font-display)]">
           Recebemos. Respondemos em até um dia útil<span className="text-carmim">.</span>
         </p>
       </div>

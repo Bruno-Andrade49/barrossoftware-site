@@ -37,7 +37,7 @@ export function ContactCTA() {
 
         <h2
           id="contato-titulo"
-          className="mt-10 text-[44px] md:text-[clamp(52px,8.4vw,148px)] leading-[0.92] font-medium tracking-[-0.05em]"
+          className="mt-10 text-[40px] md:text-[clamp(52px,8.4vw,148px)] leading-[0.92] font-medium tracking-[-0.05em]"
         >
           Vamos construir
           <br />o seu<span className="text-carmim">?</span>

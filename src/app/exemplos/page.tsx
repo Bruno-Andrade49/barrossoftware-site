@@ -27,7 +27,7 @@ export default function ExemplosPage() {
     <>
       <header className="px-4 pt-32 md:px-12 md:pt-44">
         <SectionLabel n="Exemplos" label="" desc="Loja de exemplo, dados fictícios." />
-        <SplitHeading as="h1" className="mt-8 text-[37px] md:text-[clamp(44px,7vw,120px)]">
+        <SplitHeading as="h1" className="mt-8 text-[33px] md:text-[clamp(44px,7vw,120px)]">
           Veja funcionando antes de <em>pedir.</em>
         </SplitHeading>
         <p className="mt-8 max-w-[620px] text-[17px] leading-[1.6] font-light text-mist">

@@ -167,7 +167,7 @@ export function Calculadora() {
             </p>
             <div className="border-t border-white/10 pt-6">
               <p className="mono-label text-ash">Isso equivale a</p>
-              <p className="display mt-2 text-[37px] md:text-[clamp(44px,7vw,84px)] leading-[1] text-carmim-light tabular-nums">
+              <p className="display mt-2 text-[33px] md:text-[clamp(44px,7vw,84px)] leading-[1] text-carmim-light tabular-nums">
                 {brl.format(Math.round(valorMes))}
               </p>
               <p className="mt-2 text-[17px] font-light text-mist">por mês do seu tempo</p>
