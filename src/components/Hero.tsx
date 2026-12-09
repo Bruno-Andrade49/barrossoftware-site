@@ -249,7 +249,7 @@ export function Hero() {
           <h1
             id="hero-titulo"
             aria-label="Move negócios."
-            className="min-w-0 text-[min(20vw,14svh)] leading-[0.86] font-medium tracking-[-0.05em] md:col-span-8 md:text-[clamp(64px,min(11vw,19vh),188px)] md:leading-[0.84]"
+            className="min-w-0 text-[min(17vw,12svh)] leading-[0.86] font-medium tracking-[-0.05em] md:col-span-8 md:text-[clamp(64px,min(11vw,19vh),188px)] md:leading-[0.84]"
           >
             <span className="line-mask block">
               <span className="block" aria-hidden="true">
