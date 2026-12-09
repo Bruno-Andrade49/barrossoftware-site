@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SectionLabel } from "@/components/SectionLabel";
 import { SplitHeading } from "@/components/SplitHeading";
 import { ExemplosCTA } from "@/components/exemplos/ExemplosCTA";
+import { Integrations } from "@/components/exemplos/Integrations";
 import { PosDemo } from "@/components/exemplos/PosDemo";
 import { WhatsAppDemo } from "@/components/exemplos/WhatsAppDemo";
 
@@ -15,10 +16,16 @@ export const metadata: Metadata = {
   openGraph: { type: "website", url: "/exemplos", title, description },
 };
 
+const cards = [
+  { n: "01", title: "Atendimento no WhatsApp", text: "O robô conversa, monta o pedido e chama uma pessoa.", href: "#whatsapp" },
+  { n: "02", title: "Caixa e estoque", text: "Faça uma venda e veja o estoque baixar.", href: "#sistema" },
+  { n: "03", title: "Integrações", text: "O que dá para conectar ao seu sistema.", href: "#integracoes" },
+];
+
 export default function ExemplosPage() {
   return (
     <>
-      <header className="px-4 pt-32 pb-16 md:px-12 md:pt-44 md:pb-24">
+      <header className="px-4 pt-32 md:px-12 md:pt-44">
         <SectionLabel n="Exemplos" label="" desc="Loja de exemplo, dados inventados." />
         <SplitHeading as="h1" className="mt-8 text-[clamp(44px,7vw,120px)]">
           Veja funcionando antes de <em>pedir.</em>
@@ -27,17 +34,29 @@ export default function ExemplosPage() {
           Uma loja de exemplo, a Doce Fornada, com um robô no WhatsApp e um sistema de caixa e estoque. Os dados são
           inventados; o funcionamento é o mesmo que a gente constrói para você.
         </p>
-        <nav aria-label="Atalhos da página" className="mono-label mt-10 flex flex-wrap gap-x-8 gap-y-3">
-          <a href="#whatsapp" className="text-carmim-light transition-colors hover:text-bone">
-            Atendimento no WhatsApp ↓
-          </a>
-          <a href="#sistema" className="text-carmim-light transition-colors hover:text-bone">
-            Caixa e estoque ↓
-          </a>
+        <nav aria-label="Atalhos da página" className="mt-12 grid gap-4 md:grid-cols-3">
+          {cards.map((c) => (
+            <a
+              key={c.n}
+              href={c.href}
+              className="group flex flex-col gap-3 rounded-[24px] border border-white/10 bg-surface p-6 transition-colors hover:border-carmim-light"
+            >
+              <span className="mono-label flex justify-between text-carmim-light">
+                <span>
+                  {c.n} · {c.title}
+                </span>
+                <span aria-hidden="true" className="transition-transform group-hover:translate-y-1">
+                  ↓
+                </span>
+              </span>
+              <span className="text-[15px] leading-[1.5] font-light text-mist">{c.text}</span>
+            </a>
+          ))}
         </nav>
       </header>
       <WhatsAppDemo />
       <PosDemo />
+      <Integrations />
       <ExemplosCTA />
     </>
   );

@@ -556,3 +556,19 @@ html.theme-fade, html.theme-fade * {
 @media (prefers-reduced-motion: reduce) {
   .wa-in { animation: none; }
 }
+
+/* Estoque: a linha acende em carmim quando uma venda baixa a quantidade */
+@keyframes stock-flash {
+  from { background-color: rgb(200 16 46 / 0.28); }
+  to { background-color: transparent; }
+}
+.stock-flash { animation: stock-flash 0.8s ease-out both; }
+
+/* Integrações: linhas do diagrama com tracejado em movimento */
+@keyframes hub-dash {
+  to { stroke-dashoffset: -24; }
+}
+.hub-flow .hub-line { animation: hub-dash 2.4s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .stock-flash, .hub-flow .hub-line { animation: none; }
+}

@@ -86,6 +86,7 @@ export const testimonials: { quote: string; name: string; role: string; company:
 export const nav = [
   { label: "Serviços", href: "/#servicos" },
   { label: "Trabalhos", href: "/#trabalhos" },
+  { label: "Exemplos", href: "/exemplos" },
   { label: "Processo", href: "/#processo" },
   { label: "Sobre", href: "/#sobre" },
 ] as const;

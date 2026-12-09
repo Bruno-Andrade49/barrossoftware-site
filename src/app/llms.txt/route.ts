@@ -20,7 +20,7 @@ export async function GET() {
     ...cases.map((c) => `- [${c.name}](${absolute(`/trabalhos/${c.slug}`)}): ${c.type}. ${c.description}`),
     "",
     "## Exemplos",
-    `- [Exemplos: WhatsApp e caixa e estoque](${absolute("/exemplos")}): robô de WhatsApp e sistema de caixa e estoque funcionando numa loja de exemplo.`,
+    `- [Exemplos: WhatsApp e caixa e estoque](${absolute("/exemplos")}): robô de WhatsApp e sistema de caixa e estoque funcionando numa loja de exemplo, com uma seção sobre integrações (Pix, Instagram, iFood, Google Planilhas, impressora de cupom, leitor de código de barras e relatório por e-mail).`,
     "",
     "## Perguntas frequentes",
     ...faq.map((f) => `- **${f.q}** ${f.a}`),

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "./ThemeToggle";
 import { Logo } from "./Logo";
@@ -19,6 +20,7 @@ import { gsap, prefersReducedMotion } from "@/lib/motion";
  */
 export function Nav() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const drawer = useRef<HTMLDivElement>(null);
   const fading = useRef<gsap.core.Tween | null>(null);
   const toggleBtn = useRef<HTMLButtonElement>(null);
@@ -119,7 +121,8 @@ export function Nav() {
                 key={item.href}
                 href={item.href}
                 label={`+ ${item.label}`}
-                className="mono-label text-ash transition-colors duration-300 hover:text-bone"
+                current={item.href === pathname}
+                className={`mono-label transition-colors duration-300 hover:text-bone ${item.href === pathname ? "text-carmim-light" : "text-ash"}`}
               />
             ))}
           </nav>
@@ -187,6 +190,7 @@ export function Nav() {
                 href={item.href}
                 onClick={close}
                 tabIndex={open ? 0 : -1}
+                aria-current={item.href === pathname ? "page" : undefined}
                 className="group block overflow-hidden border-b border-white/10"
               >
                 <span data-menu-item className="flex items-center gap-4 py-5">
