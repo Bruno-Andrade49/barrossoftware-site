@@ -3,13 +3,8 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
-// three.js + simulação (~130 KB) ficam fora do carregamento inicial: o texto aparece primeiro
 const Stage = dynamic(() => import("./ParticleStage").then((m) => m.ParticleStage), { ssr: false });
 
-/**
- * O aparelho desenha WebGL com placa de vídeo? Sem ela (o navegador cai no desenho por software:
- * SwiftShader, llvmpipe), a simulação roda na CPU e trava a página; aí o palco nem é baixado.
- */
 function hasRealGpu() {
   try {
     const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
@@ -23,7 +18,6 @@ function hasRealGpu() {
   }
 }
 
-/** Faz o teste num worker (fora da thread principal); onde não dá, faz aqui mesmo. */
 function checkGpu(done: (ok: boolean) => void) {
   let worker: Worker;
   try {
@@ -43,7 +37,6 @@ function checkGpu(done: (ok: boolean) => void) {
   return () => worker.terminate();
 }
 
-/** Monta o palco de partículas depois que a página carregou e o navegador ficou livre. */
 export function ParticleStage() {
   const [on, setOn] = useState(false);
 

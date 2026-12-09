@@ -1,4 +1,3 @@
-// Gera um segredo TOTP novo para o login do painel. Não grava nada em arquivo.
 import { randomBytes } from "node:crypto";
 
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
@@ -16,7 +15,7 @@ function base32(bytes) {
     }
   }
   if (bits > 0) out += ALPHABET[(value << (5 - bits)) & 31];
-  return out; // 20 bytes = 32 caracteres, sem padding
+  return out;
 }
 
 const secret = base32(randomBytes(20));

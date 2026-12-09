@@ -1,6 +1,5 @@
 import { clients } from "@/content/site";
 
-/** Faixa "Quem já confiou": logos dos clientes em tom único, acendem ao passar o mouse. Some com menos de dois. */
 export function ClientLogos() {
   if (clients.length < 2) return null;
 

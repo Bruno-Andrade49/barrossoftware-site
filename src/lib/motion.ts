@@ -9,11 +9,6 @@ export { gsap, ScrollTrigger, SplitText };
 export const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/**
- * Quebra um título .display em letras mascaradas e passa o degradê para cada letra.
- * Letras dentro de <em> ficam carmim; o resto, metálico.
- * O elemento deve ter a classe .split-heading.
- */
 export function splitHeading(el: HTMLElement) {
   keepPunctuation(el);
   const split = new SplitText(el, {
@@ -32,11 +27,6 @@ export function splitHeading(el: HTMLElement) {
   return split;
 }
 
-/**
- * Pontuação final colada a um elemento (ex.: <em>já usa</em>.) vira uma "palavra" à parte ao quebrar
- * o título e podia cair sozinha na linha de baixo. Aqui o elemento e a pontuação entram juntos num
- * trecho sem quebra, antes de o SplitText rodar.
- */
 function keepPunctuation(root: HTMLElement) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const found: Text[] = [];

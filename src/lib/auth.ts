@@ -1,10 +1,3 @@
-/**
- * Login fixo do painel: usuário e senha nas variáveis de ambiente, sessão num cookie assinado.
- * Usa só Web Crypto, para rodar igual no proxy e nas Server Actions.
- *
- * Cookie: base64url({ u, exp }) + "." + HMAC-SHA256(ADMIN_SESSION_SECRET). HttpOnly, SameSite=Strict
- * e Secure em produção: o navegador não deixa scripts lerem nem outros sites enviarem.
- */
 
 import { validTotpSecret, verifyTotp } from "./totp";
 
@@ -18,11 +11,6 @@ const b64url = (bytes: Uint8Array) =>
 const fromB64url = (s: string) =>
   Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 
-/**
- * O painel só liga com as variáveis definidas, senha de 12+ caracteres, segredo de sessão de 32+
- * e segredo TOTP (2FA) base32 de 32+ caracteres.
- * Configuração fraca = login desligado (melhor que um painel fácil de adivinhar).
- */
 export const authConfigured = () =>
   Boolean(
     process.env.ADMIN_USER &&
@@ -54,12 +42,10 @@ async function sameText(a: string, b: string) {
   return diff === 0;
 }
 
-/** Último passo TOTP aceito (em memória): o mesmo código não entra duas vezes. */
 let lastTotpCounter = -1;
 
 export async function checkCredentials(user: string, password: string, code: string) {
   if (!authConfigured()) return false;
-  // as três verificações sempre rodam, para o tempo não revelar qual delas errou
   const [u, p, counter] = await Promise.all([
     sameText(user, process.env.ADMIN_USER!),
     sameText(password, process.env.ADMIN_PASSWORD!),
@@ -76,7 +62,6 @@ export async function createSessionToken(user: string) {
   return `${payload}.${b64url(sig)}`;
 }
 
-/** Sessão válida → nome do usuário; qualquer outra coisa → null. */
 export async function verifySessionToken(token: string | undefined | null) {
   if (!token || !authConfigured()) return null;
   const [payload, sig] = token.split(".");
@@ -86,7 +71,7 @@ export async function verifySessionToken(token: string | undefined | null) {
     if (!ok) return null;
     const data = JSON.parse(new TextDecoder().decode(fromB64url(payload))) as { u?: string; exp?: number };
     if (!data.u || !data.exp || data.exp < Date.now()) return null;
-    if (data.u !== process.env.ADMIN_USER) return null; // trocar o usuário derruba as sessões antigas
+    if (data.u !== process.env.ADMIN_USER) return null;
     return data.u;
   } catch {
     return null;

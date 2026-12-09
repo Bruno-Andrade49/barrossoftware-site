@@ -25,7 +25,6 @@ const interTight = Inter_Tight({
   weight: ["300", "400", "500", "600"],
 });
 
-// Títulos: grotesca de desenho técnico (combina com os rótulos mono); texto corrido em Inter Tight
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
@@ -40,8 +39,6 @@ export const metadata: Metadata = {
   applicationName: "BarrosSoftware",
   creator: "BarrosSoftware",
   publisher: "BarrosSoftware",
-  // indexável de propósito (é o padrão): sem index/follow aqui, senão a 404 sai com duas metas `robots`
-  // (o Next já põe noindex nela). Ficam só as diretivas do Googlebot.
   robots: {
     googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
@@ -56,11 +53,9 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: light)", color: "#f3f2ee" },
   ],
   colorScheme: "dark light",
-  // ocupa a tela inteira no iPhone (o dock usa env(safe-area-inset-bottom))
   viewportFit: "cover",
 };
 
-// Aplica o tema salvo antes da primeira pintura (evita piscar no tema errado). Padrão: escuro.
 const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -88,7 +83,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Footer />
         </SiteOnly>
         <div className="grain" aria-hidden="true" />
-        {/* medição de visitas e desempenho sem cookies (Vercel); só envia dados quando publicado na Vercel */}
         <SiteOnly>
           <Analytics />
           <SpeedInsights />

@@ -1,10 +1,4 @@
-// Dados do site num lugar só. Troque os PREENCHER antes de publicar.
 
-/**
- * NAP (nome, endereço, telefone) da empresa. Precisa ser IDÊNTICO ao do Perfil da Empresa no Google
- * (Google Meu Negócio): mesma grafia, mesmo formato de telefone. Aparece no rodapé e no JSON-LD.
- * Campos vazios ficam de fora dos dois.
- */
 type Business = {
   name: string;
   legalName: string;
@@ -16,31 +10,28 @@ type Business = {
 };
 
 export const business: Business = {
-  name: "BarrosSoftware", // PREENCHER: nome exatamente como no Google
-  /** Nome empresarial exatamente como no Cartão CNPJ; aparece no rodapé e nas páginas legais quando preenchido. */
+  name: "BarrosSoftware",
   legalName: "55.342.833 Bruno Emanuel de Barros Andrade",
-  cnpj: "55.342.833/0001-22", // aparece no rodapé e na política de privacidade
-  /** Domínio oficial, sem barra no fim. Também é o destino do redirecionamento 301 do www. */
-  domain: "https://barrossoftware.com.br", // PREENCHER
-  phone: "+55 83 98212-1351", // igual ao perfil do Google, quando existir
+  cnpj: "55.342.833/0001-22",
+  domain: "https://barrossoftware.com.br",
+  phone: "+55 83 98212-1351",
   address: {
-    street: "", // PREENCHER (deixe vazio se o perfil esconde o endereço)
+    street: "",
     district: "",
     city: "Cabaceiras",
     region: "PB",
     postalCode: "58480-000",
     country: "BR",
   },
-  /** Link do perfil no Google Maps (fica no sameAs do JSON-LD). */
-  mapsUrl: "", // PREENCHER
+  mapsUrl: "",
 };
 
 export const site = {
   name: business.name,
   tagline: "Empresa de software · Brasil",
   contact: {
-    email: "contato@barrossoftware.com.br", // PREENCHER
-    whatsapp: "5583982121351", // DDI + DDD + número, só dígitos
+    email: "contato@barrossoftware.com.br",
+    whatsapp: "5583982121351",
   },
   social: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/bruno-andrade-386b331b6/" },
@@ -49,7 +40,6 @@ export const site = {
   ],
 } as const;
 
-/** Perfis oficiais para o sameAs (ignora os links genéricos que ainda não foram preenchidos). */
 export const sameAs = [...site.social.map((s): string => s.href), business.mapsUrl].filter(
   (href) => href && new URL(href).pathname.replace(/\/$/, "") !== "",
 );
@@ -58,10 +48,6 @@ export const whatsappUrl = `https://wa.me/${site.contact.whatsapp}?text=${encode
   "Olá! Vim pelo site e quero conversar sobre um projeto.",
 )}`;
 
-/**
- * Fundador, na seção A empresa. O bloco só aparece com a foto preenchida
- * (arquivo em /public/images, ex.: "/images/bruno.webp", de preferência quadrado e com pelo menos 400 px).
- */
 export const founder = {
   name: "Bruno Andrade",
   role: "Fundador · design e desenvolvimento",
@@ -70,17 +56,10 @@ export const founder = {
   quote: "Eu desenho e programo cada projeto. Você fala direto comigo, do primeiro rascunho ao suporte depois do lançamento.",
 };
 
-/**
- * Clientes na faixa "Quem já confiou" (logo de cada um em /public/images/clientes, SVG ou WebP,
- * com autorização do cliente). A faixa só aparece com dois ou mais logos.
- */
 export const clients: { name: string; logo: string }[] = [
-  // { name: "Geoparque Cariri", logo: "/images/clientes/geoparque.svg" },
 ];
 
-/** Depoimentos dos clientes. A seção só aparece quando houver pelo menos um. */
 export const testimonials: { quote: string; name: string; role: string; company: string }[] = [
-  // { quote: "…", name: "Nome", role: "Cargo", company: "Empresa" },
 ];
 
 export const nav = [
@@ -91,10 +70,6 @@ export const nav = [
   { label: "Sobre", href: "/#sobre" },
 ] as const;
 
-/**
- * Serviços na ordem do que o portfólio já mostra. As tags dizem o que o cliente recebe (as tecnologias
- * ficam nos cases); "audience" é para quem aquele serviço é.
- */
 export const services = [
   {
     number: "01",
@@ -126,7 +101,6 @@ export const services = [
   },
 ] as const;
 
-/** Cartões de serviço que têm demonstração na página /exemplos (chave = número do serviço). */
 export const serviceExamples: Record<string, string> = {
   "02": "/exemplos#sistema",
   "03": "/exemplos#whatsapp",
@@ -144,7 +118,6 @@ export const process = [
   { number: "04", title: "Entrega e suporte", text: "Publicação, treinamento da equipe e acompanhamento depois do lançamento." },
 ] as const;
 
-/** Perguntas frequentes: aparecem na home e no JSON-LD FAQPage (o texto precisa ser o mesmo nos dois). */
 export const faq = [
   {
     q: "Quanto custa um projeto?",
@@ -160,7 +133,7 @@ export const faq = [
   },
   {
     q: "Vocês atendem fora da Paraíba?",
-    a: "Sim. Estamos em Cabaceiras-PB, a Roliúde Nordestina, onde O Auto da Compadecida foi filmado. Daqui atendemos empresas de todo o Brasil, de forma remota.",
+    a: "Sim. Daqui de Cabaceiras-PB atendemos empresas de todo o Brasil, de forma remota.",
   },
   {
     q: "Tem suporte depois do lançamento?",

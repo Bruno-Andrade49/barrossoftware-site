@@ -11,7 +11,6 @@ type Props = {
   children: React.ReactNode;
 };
 
-/** Os filhos diretos sobem e aparecem em sequência quando o bloco entra na tela. */
 export function Reveal({ as: Tag = "div", className = "", stagger = 0.08, children }: Props) {
   const ref = useRef<HTMLElement>(null);
 

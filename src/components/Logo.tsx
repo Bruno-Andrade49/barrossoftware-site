@@ -1,9 +1,5 @@
 import Link from "next/link";
 
-/**
- * Marca: "Barros|Software" — o cursor do editor piscando entre as duas palavras,
- * como um nome de função esperando a próxima letra.
- */
 export function Logo() {
   return (
     <Link

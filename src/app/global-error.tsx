@@ -20,7 +20,6 @@ export default function GlobalError() {
             <button type="button" onClick={() => window.location.reload()} className="btn-glow">
               Tentar de novo
             </button>
-            {/* a layout raiz caiu: link comum em vez de next/link */}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a
               href="/"

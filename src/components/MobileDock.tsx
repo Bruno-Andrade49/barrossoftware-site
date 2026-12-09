@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-// Seções da home e o rótulo que aparece no dock (null = dock escondido)
 const SECTIONS: [string, string | null][] = [
   ["inicio", null],
   ["servicos", "02 — Serviços"],
@@ -15,16 +14,11 @@ const SECTIONS: [string, string | null][] = [
   ["rodape", null],
 ];
 
-/**
- * Dock do celular: pílula de vidro presa ao pé da tela, com a seção atual e o atalho para iniciar
- * um projeto. Aparece depois do hero e some no contato, no rodapé e com o menu aberto.
- */
 export function MobileDock() {
   const [label, setLabel] = useState<string | null>(null);
 
   useEffect(() => {
     const els = SECTIONS.map(([id]) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
-    // a seção "atual" é a que cruza a linha do meio da tela
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {

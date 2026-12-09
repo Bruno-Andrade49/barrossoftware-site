@@ -1,14 +1,9 @@
-/**
- * TOTP (RFC 6238) só com Web Crypto: HMAC-SHA1, 6 dígitos, passo de 30 s.
- * O segredo vem em base32 (RFC 4648, sem padding).
- */
 
 const enc = new TextEncoder();
 const STEP_S = 30;
 const DIGITS = 6;
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 
-/** Segredo base32 válido, com 32+ caracteres (160 bits). */
 export const validTotpSecret = (s: string) => /^[A-Z2-7]{32,}$/.test(s);
 
 function fromBase32(s: string) {
@@ -29,7 +24,6 @@ function fromBase32(s: string) {
   return Uint8Array.from(out);
 }
 
-/** Código de 6 dígitos para um contador (time step) já calculado. */
 export async function totpAt(secret: Uint8Array, counter: number) {
   const msg = new Uint8Array(8);
   new DataView(msg.buffer).setBigUint64(0, BigInt(counter));
@@ -53,10 +47,6 @@ async function sameText(a: string, b: string) {
   return diff === 0;
 }
 
-/**
- * Aceita a janela atual e ±1 passo. Devolve o contador que bateu, ou null.
- * Confere sempre os três passos, sem sair cedo.
- */
 export async function verifyTotp(secretBase32: string, code: string, now = Date.now()): Promise<number | null> {
   let secret: Uint8Array;
   try {

@@ -8,10 +8,6 @@ type Props = {
   className?: string;
 };
 
-/**
- * primary: pill carmim com brilho — no máximo um por tela.
- * ghost: rótulo mono com seta, sem contêiner.
- */
 export function Button({ href, children, variant = "primary", external, className = "" }: Props) {
   const base =
     variant === "primary"

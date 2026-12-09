@@ -6,10 +6,6 @@ import { process as etapas } from "@/content/site";
 import { gsap, prefersReducedMotion } from "@/lib/motion";
 import { SectionLabel } from "./SectionLabel";
 
-/**
- * Processo: quatro etapas lado a lado. Um cabo de linhas (partículas, forma "path") atravessa a seção
- * e se aperta em cada nó; no celular o cabo desce pela lateral. Os nós acendem conforme o scroll.
- */
 export function Process() {
   const list = useRef<HTMLOListElement>(null);
 
@@ -48,7 +44,6 @@ export function Process() {
       </div>
 
       <ol ref={list} className="relative mt-16 grid auto-rows-fr md:mt-24 md:grid-cols-4 md:auto-rows-auto">
-        {/* Área do cabo de partículas: faixa no topo (desktop) ou coluna à esquerda (celular) */}
         <div
           data-anchor
           aria-hidden="true"
@@ -61,7 +56,6 @@ export function Process() {
             data-step
             className="relative flex min-h-[200px] items-center pl-16 md:block md:min-h-0 md:pt-40 md:pr-8 md:pl-0"
           >
-            {/* Nó no caminho */}
             <span
               data-node
               aria-hidden="true"
