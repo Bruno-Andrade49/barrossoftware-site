@@ -56,11 +56,11 @@ export function ContactCTA() {
             onClick={copy}
             className="glass-chip mono-label inline-flex items-center justify-center gap-2 rounded-full px-5 py-[17px] text-ash hover:text-bone sm:py-[15px]"
           >
-            {copied ? "E-mail copiado ✓" : site.contact.email}
+            {copied ? "Email copiado ✓" : site.contact.email}
           </button>
         </div>
         <p className="sr-only" aria-live="polite">
-          {copied ? "E-mail copiado" : ""}
+          {copied ? "Email copiado" : ""}
         </p>
 
         <div className="mt-14 w-full max-w-[860px]">

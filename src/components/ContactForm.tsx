@@ -56,7 +56,7 @@ export function ContactForm() {
           <input name="nome" required autoComplete="name" maxLength={120} className={field} />
         </label>
         <label className="flex flex-col gap-2">
-          <span className="mono-label text-ash">E-mail *</span>
+          <span className="mono-label text-ash">Email *</span>
           <input name="email" type="email" required autoComplete="email" maxLength={160} className={field} />
         </label>
         <label className="flex flex-col gap-2">

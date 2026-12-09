@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const item = await getProject(slug);
   if (!item) return {};
   const path = `/trabalhos/${item.slug}`;
-  const title = `${item.name} — ${item.type}`;
+  const title = `${item.name} · ${item.type}`;
   const [aw, ah] = item.aspect.desktop.split("/").map(Number);
   const description = clip(item.description);
   return {
@@ -82,7 +82,7 @@ export default async function CasePage({ params }: PageProps) {
           {results.map((r) => (
             <li key={r} className="flex gap-3">
               <span aria-hidden="true" className="text-carmim-light">
-                —
+                ·
               </span>
               {r}
             </li>

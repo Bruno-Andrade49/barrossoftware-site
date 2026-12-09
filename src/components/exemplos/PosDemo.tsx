@@ -352,7 +352,7 @@ export function PosDemo() {
                             aria-label={`Remover ${p.name}`}
                             className="mono-label grid size-11 place-items-center rounded-full border border-white/15 text-ash transition-colors hover:text-bone disabled:opacity-30"
                           >
-                            −
+                            <span aria-hidden="true" className="block h-px w-3 bg-current" />
                           </button>
                           <span className="mono-label w-8 text-center text-bone" aria-label={`Quantidade: ${qty}`}>
                             {qty}

@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "BarrosSoftware | Empresa de software sob medida", template: "%s | BarrosSoftware" },
   description:
-    "Software sob medida feito na Roliúde Nordestina, Cabaceiras-PB: sistemas web, apps, sites e automações com IA para empresas de todo o Brasil.",
+    "Software sob medida feito na Roliúde Nordestina (Cabaceiras, PB): sistemas web, apps, sites e automações com IA para empresas de todo o Brasil.",
   applicationName: "BarrosSoftware",
   creator: "BarrosSoftware",
   publisher: "BarrosSoftware",

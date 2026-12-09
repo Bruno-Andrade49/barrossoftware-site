@@ -23,7 +23,7 @@ const fmtCount = (n: number) => {
   const s = String(Math.round(n)).padStart(6, "0");
   return `${s.slice(0, 3)}.${s.slice(3)}`;
 };
-const fmtAxis = (v: number) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(3)}`;
+const fmtAxis = (v: number) => Math.abs(v).toFixed(3);
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -197,7 +197,7 @@ export function Hero() {
           <span className="hidden md:block">Sistemas / Apps</span>
           <span className="hidden md:block">Sites / IA</span>
           <span className="text-right">
-            Roliúde Nordestina — <LocalClock /> BRT
+            Roliúde Nordestina · <LocalClock /> BRT
           </span>
         </div>
 

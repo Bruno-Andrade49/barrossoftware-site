@@ -95,8 +95,8 @@ const nodes = [
     icon: icon(<path d="M4 5v14M7 5v14M11 5v14M14 5v14M17 5v14M20 5v14" />),
   },
   {
-    name: "Relatório por e-mail",
-    text: "Resumo do dia no seu e-mail, toda noite.",
+    name: "Relatório por email",
+    text: "Resumo do dia no seu email, toda noite.",
     event: "22:05 · Resumo do dia enviado",
     icon: icon(
       <>

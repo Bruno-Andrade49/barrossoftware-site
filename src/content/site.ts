@@ -132,7 +132,7 @@ export const faq = [
   },
   {
     q: "Vocês atendem fora da Paraíba?",
-    a: "Sim. Daqui de Cabaceiras-PB atendemos empresas de todo o Brasil, de forma remota.",
+    a: "Sim. Daqui de Cabaceiras, PB, atendemos empresas de todo o Brasil, de forma remota.",
   },
   {
     q: "Tem suporte depois do lançamento?",
@@ -144,6 +144,6 @@ export const faq = [
   },
   {
     q: "Como eu começo?",
-    a: "Chame no WhatsApp ou mande um e-mail contando o que você precisa. A resposta chega em até um dia útil, com os próximos passos.",
+    a: "Chame no WhatsApp ou mande um email contando o que você precisa. A resposta chega em até um dia útil, com os próximos passos.",
   },
 ] as const;

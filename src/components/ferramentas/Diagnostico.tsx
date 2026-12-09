@@ -12,7 +12,7 @@ const STATUS: Record<Status, { icon: string; label: string; color: string }> = {
   ok: { icon: "✓", label: "Tudo certo", color: "text-emerald-500" },
   atencao: { icon: "!", label: "Atenção", color: "text-amber-500" },
   problema: { icon: "✕", label: "Problema", color: "text-carmim-light" },
-  neutro: { icon: "–", label: "Não deu para medir agora", color: "text-ash" },
+  neutro: { icon: "?", label: "Não deu para medir agora", color: "text-ash" },
 };
 
 const field =

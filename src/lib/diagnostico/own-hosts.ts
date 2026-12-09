@@ -10,7 +10,7 @@ export function isOwnHost(url: URL): boolean {
 export function ownSiteResult(url: URL): DiagResult {
   const html =
     '<html><head><title>BarrosSoftware | Empresa de software sob medida</title>' +
-    '<meta name="description" content="Software sob medida feito em Cabaceiras-PB: sistemas web, apps, sites e automações com IA para empresas.">' +
+    '<meta name="description" content="Software sob medida feito em Cabaceiras, PB: sistemas web, apps, sites e automações com IA para empresas.">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<meta property="og:image" content="/opengraph-image.jpg"></head>' +
     '<body><a href="mailto:contato@barrossoftware.com.br">contato</a></body></html>';

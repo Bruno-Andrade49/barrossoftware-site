@@ -15,7 +15,7 @@ const sections: LegalSection[] = [
     title: "Como pedir",
     body: (
       <p>
-        Envie um e-mail para{" "}
+        Envie um email para{" "}
         <a href={`mailto:${site.contact.email}?subject=${encodeURIComponent("Exclusão de dados")}`}>{site.contact.email}</a>{" "}
         com o assunto “Exclusão de dados”. Você também pode pedir por mensagem à empresa que atendeu você.
       </p>
@@ -26,7 +26,7 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <li>Seu nome.</li>
-        <li>O número de telefone com DDD usado na conversa ou o e-mail usado no formulário.</li>
+        <li>O número de telefone com DDD usado na conversa ou o email usado no formulário.</li>
         <li>A empresa com quem você conversou, se for o caso.</li>
       </ul>
     ),
