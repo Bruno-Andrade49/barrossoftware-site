@@ -2,7 +2,8 @@
 
 import { useIdleEffect } from "@/lib/useIdleEffect";
 import { useRef, type CSSProperties } from "react";
-import { services } from "@/content/site";
+import Link from "next/link";
+import { services, serviceExamples } from "@/content/site";
 import { gsap, prefersReducedMotion } from "@/lib/motion";
 import { SplitHeading } from "./SplitHeading";
 
@@ -103,6 +104,14 @@ export function Services() {
                 </li>
               ))}
             </ul>
+            {serviceExamples[s.number] && (
+              <Link
+                href={serviceExamples[s.number]}
+                className="mono-label relative mt-5 self-start text-carmim-light transition-colors hover:text-bone"
+              >
+                Ver exemplo ↗
+              </Link>
+            )}
 
             {/* Escurece o cartão quando o próximo passa por cima (celular) */}
             <span data-dim aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black opacity-0 md:hidden" />

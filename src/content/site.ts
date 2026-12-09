@@ -125,6 +125,12 @@ export const services = [
   },
 ] as const;
 
+/** Cartões de serviço que têm demonstração na página /exemplos (chave = número do serviço). */
+export const serviceExamples: Record<string, string> = {
+  "02": "/exemplos#sistema",
+  "03": "/exemplos#whatsapp",
+};
+
 export const process = [
   { number: "01", title: "Descoberta", text: "Entendemos o problema, quem usa e o que precisa dar certo. Sai daqui um escopo claro, com prazo e preço." },
   { number: "02", title: "Design", text: "Protótipo navegável antes de qualquer linha de código. Você aprova as telas, nós ajustamos." },

@@ -30,6 +30,9 @@ export function Footer() {
               {item.label}
             </Link>
           ))}
+          <Link href="/exemplos" className="text-ash transition-colors hover:text-bone">
+            Exemplos
+          </Link>
         </nav>
 
         <div className="mono-label flex flex-col gap-3">
