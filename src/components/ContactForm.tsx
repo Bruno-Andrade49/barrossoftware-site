@@ -99,7 +99,7 @@ export function ContactForm() {
         </label>
         <label className="flex flex-col gap-2 md:col-span-2">
           <span className="mono-label text-ash">O que você precisa? *</span>
-          <textarea name="mensagem" required minLength={10} maxLength={4000} rows={4} className={`${field} resize-y`} />
+          <textarea name="mensagem" required minLength={10} maxLength={4000} rows={4} className={`${field} resize-none`} />
         </label>
         <input name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       </div>
