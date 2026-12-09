@@ -186,6 +186,19 @@ Variáveis de ambiente: copie `.env.example` para `.env.local`.
 
 Sem as três variáveis do Resend, o formulário avisa que o envio está indisponível e oferece o WhatsApp.
 
+### Ferramentas grátis (`/calculadora` e `/diagnostico`)
+
+- **`/calculadora`** roda toda no navegador; não precisa de configuração.
+- **`/diagnostico`** analisa o site de quem digitar o endereço (rota `src/app/api/diagnostico/route.ts`):
+  - `PAGESPEED_API_KEY` (opcional, **só no servidor**, nunca com prefixo `NEXT_PUBLIC_`): chave da API PageSpeed Insights,
+    criada no Google Cloud (ative a "PageSpeed Insights API"). Sem ela a medição de velocidade usa a cota anônima, que
+    estoura fácil; quando falha, o item aparece como "Não deu para medir agora" e o resto da análise segue.
+  - Limite de 5 análises por IP por hora, guardado no Supabase na tabela `diagnostico_uso` (só o hash do IP e a hora).
+    Rode [`supabase/diagnostico_uso.sql`](supabase/diagnostico_uso.sql) **uma vez** no SQL Editor. Sem a tabela, o limite
+    cai para a memória do servidor. O site apaga registros com mais de 24 h aos poucos; o SQL traz o `delete` para agendar.
+  - A validação do endereço (só http/https, portas 80/443, sem IPs privados) tem um teste sem rede:
+    `node scripts/testar-safe-url.mjs`.
+
 ---
 
 ## 8. Editar o conteúdo

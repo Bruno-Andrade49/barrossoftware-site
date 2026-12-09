@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
 import { SectionLabel } from "../SectionLabel";
@@ -141,6 +142,12 @@ export function WhatsAppDemo() {
               );
             })}
           </ul>
+          <Link
+            href="/calculadora"
+            className="mono-label mt-8 self-start text-carmim-light transition-colors hover:text-bone"
+          >
+            Quanto tempo o WhatsApp toma de você? Faça a conta →
+          </Link>
         </div>
 
         <div className="flex flex-col items-center gap-6">

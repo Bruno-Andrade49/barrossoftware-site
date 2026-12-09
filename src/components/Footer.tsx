@@ -10,7 +10,7 @@ export function Footer() {
 
   return (
     <footer id="rodape" className="relative overflow-hidden border-t border-white/10 px-4 pt-16 pb-10 md:px-8">
-      <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-12">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-5 md:gap-10">
         <address className="mono-label col-span-2 flex flex-col gap-2 text-ash not-italic md:col-span-1">
           <span className="text-bone">{business.name}</span>
           <span>Empresa de software</span>
@@ -32,6 +32,16 @@ export function Footer() {
           ))}
           <Link href="/exemplos" className="text-ash transition-colors hover:text-bone">
             Exemplos
+          </Link>
+        </nav>
+
+        <nav aria-label="Ferramentas grátis" className="mono-label flex flex-col gap-3">
+          <span className="text-carmim-light">Ferramentas grátis</span>
+          <Link href="/calculadora" className="text-ash transition-colors hover:text-bone">
+            Calculadora do WhatsApp
+          </Link>
+          <Link href="/diagnostico" className="text-ash transition-colors hover:text-bone">
+            Diagnóstico do site
           </Link>
         </nav>
 

@@ -3,7 +3,7 @@
 import { useIdleEffect } from "@/lib/useIdleEffect";
 import { useRef, type CSSProperties } from "react";
 import Link from "next/link";
-import { services, serviceExamples } from "@/content/site";
+import { services, serviceExamples, serviceTools } from "@/content/site";
 import { gsap, prefersReducedMotion } from "@/lib/motion";
 import { SplitHeading } from "./SplitHeading";
 
@@ -110,6 +110,14 @@ export function Services() {
                 className="mono-label relative mt-5 self-start text-carmim-light transition-colors hover:text-bone"
               >
                 Ver exemplo ↗
+              </Link>
+            )}
+            {serviceTools[s.number] && (
+              <Link
+                href={serviceTools[s.number].href}
+                className="mono-label relative mt-5 self-start text-carmim-light transition-colors hover:text-bone"
+              >
+                {serviceTools[s.number].label} ↗
               </Link>
             )}
 

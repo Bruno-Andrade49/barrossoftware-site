@@ -42,6 +42,10 @@ const sections: LegalSection[] = [
           sem identificar você.
         </li>
         <li>
+          <b>Diagnóstico de site:</b> o endereço digitado é usado só para a análise e não é guardado. Para evitar abuso,
+          guardamos por até 24 horas um código irreversível gerado a partir do IP, sem o IP em si.
+        </li>
+        <li>
           <b>Preferência de tema:</b> o modo claro ou escuro fica guardado só no seu navegador.
         </li>
       </ul>
