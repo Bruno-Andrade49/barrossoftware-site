@@ -42,7 +42,7 @@ const GAP = 900;
 const TYPING = 700;
 
 export function WhatsAppDemo() {
-  const section = useRef<HTMLElement>(null);
+  const phone = useRef<HTMLDivElement>(null);
   const chat = useRef<HTMLDivElement>(null);
   const [started, setStarted] = useState(false);
   const [run, setRun] = useState(0);
@@ -51,7 +51,7 @@ export function WhatsAppDemo() {
 
   // Começa quando a seção entra na tela
   useEffect(() => {
-    const el = section.current;
+    const el = phone.current;
     if (!el) return;
     const io = new IntersectionObserver(
       ([e]) => {
@@ -60,7 +60,7 @@ export function WhatsAppDemo() {
           io.disconnect();
         }
       },
-      { threshold: 0.35 },
+      { threshold: 0.15 },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -109,7 +109,6 @@ export function WhatsAppDemo() {
 
   return (
     <section
-      ref={section}
       id="whatsapp"
       className="scroll-mt-20 px-4 py-20 md:px-12 md:py-32"
       aria-labelledby="whatsapp-titulo"
@@ -134,7 +133,7 @@ export function WhatsAppDemo() {
 
         <div className="flex flex-col items-center gap-6">
           {/* Moldura de celular */}
-          <div className="w-full max-w-[340px] rounded-[40px] border border-white/15 bg-surface p-3 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)]">
+          <div ref={phone} className="w-full max-w-[340px] rounded-[40px] border border-white/15 bg-surface p-3 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)]">
             <div className="flex h-[520px] flex-col overflow-hidden rounded-[30px] border border-white/10 bg-void">
               <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
                 <span

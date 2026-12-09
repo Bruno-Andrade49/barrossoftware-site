@@ -121,6 +121,14 @@ export function PosDemo() {
     return () => clearTimeout(t);
   }, [s.notice]);
 
+  const onTabKey = (e: React.KeyboardEvent, i: number) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+    setTab(next.id);
+    document.getElementById(`tab-${next.id}`)?.focus();
+  };
+
   const finish = () => {
     dispatch({ type: "finish" });
     setShowNotice(true);
@@ -165,7 +173,7 @@ export function PosDemo() {
 
         {/* Abas (celular) */}
         <div role="tablist" aria-label="Seções do painel" className="grid grid-cols-3 gap-2 md:hidden">
-          {tabs.map((t) => (
+          {tabs.map((t, i) => (
             <button
               key={t.id}
               type="button"
@@ -173,6 +181,8 @@ export function PosDemo() {
               id={`tab-${t.id}`}
               aria-selected={tab === t.id}
               aria-controls={`painel-${t.id}`}
+              tabIndex={tab === t.id ? 0 : -1}
+              onKeyDown={(e) => onTabKey(e, i)}
               onClick={() => setTab(t.id)}
               className={`mono-label rounded-full border px-3 py-3 transition-colors ${
                 tab === t.id ? "border-carmim bg-carmim text-bone" : "border-white/15 text-ash"
