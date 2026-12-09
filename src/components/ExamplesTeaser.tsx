@@ -21,9 +21,9 @@ export function ExamplesTeaser() {
           <Button href="/exemplos">Ver os exemplos</Button>
         </div>
 
-        {/* Colagem estática: duas cartas sobrepostas */}
-        <div aria-hidden="true" className="relative hidden h-[260px] w-full max-w-[420px] justify-self-end md:block">
-          <div className={`${card} top-0 left-0 -rotate-2`}>
+        {/* Colagem estática: a carta do estoque fica na frente, abaixo dos balões da conversa */}
+        <div aria-hidden="true" className="relative hidden h-[300px] w-full max-w-[420px] justify-self-end md:block">
+          <div className={`${card} top-0 left-0 z-0 -rotate-2 pb-16`}>
             <p className="mono-label text-[10px] text-ash">WHATSAPP · DOCE FORNADA</p>
             <div className="mt-3 ml-auto w-fit max-w-full rounded-2xl rounded-br-md bg-carmim px-3 py-2 text-[13px] text-bone">
               2 bolos de Ninho e 6 brigadeiros ✓✓
@@ -32,17 +32,21 @@ export function ExamplesTeaser() {
               Anotado! Entrega ou retirada?
             </div>
           </div>
-          <span className="mono-label absolute top-[154px] left-1 z-10 text-[10px] text-carmim-light">pedido nº 042 ↓</span>
-          <div className={`${card} top-[100px] right-0 z-10 rotate-[1.5deg]`}>
-            <p className="mono-label text-[10px] text-ash">ESTOQUE</p>
-            <div className="mt-3 flex items-center justify-between gap-3 text-[13px] text-bone">
-              <span>Bolo de pote Ninho</span>
-              <span className="mono-label text-ash">
-                14 → <span className="text-carmim-light">12</span>
-              </span>
-            </div>
-            <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10">
-              <div className="h-full w-[85%] rounded-full bg-carmim" />
+          <div className="absolute right-0 bottom-0 z-10 w-[300px]">
+            <span className="mono-label absolute -top-3 left-3 z-10 rounded-full border border-carmim/40 bg-surface px-2.5 py-1 text-[10px] text-carmim-light">
+              pedido nº 042 ↓
+            </span>
+            <div className="rotate-[1.5deg] rounded-2xl border border-white/10 bg-surface p-4 shadow-[0_18px_50px_-20px_rgb(0_0_0/0.7)]">
+              <p className="mono-label text-[10px] text-ash">ESTOQUE</p>
+              <div className="mt-3 flex items-center justify-between gap-3 text-[13px] text-bone">
+                <span>Bolo de pote Ninho</span>
+                <span className="mono-label text-ash">
+                  14 → <span className="text-carmim-light">12</span>
+                </span>
+              </div>
+              <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10">
+                <div className="h-full w-[85%] rounded-full bg-carmim" />
+              </div>
             </div>
           </div>
         </div>
