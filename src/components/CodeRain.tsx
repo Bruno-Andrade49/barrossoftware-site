@@ -228,7 +228,7 @@ export function CodeRain() {
           <p className="mono-label text-ash">
             <span className="text-carmim-light">&gt;</span> barros --stack
           </p>
-          <p className="mt-6 text-[clamp(40px,8vw,132px)] leading-[0.95] font-medium tracking-[-0.05em] [font-family:var(--font-display)]">
+          <p className="mt-6 text-[34px] md:text-[clamp(40px,8vw,132px)] leading-[0.95] font-medium tracking-[-0.05em] [font-family:var(--font-display)]">
             <span ref={word}>{ITEMS[0]}</span>
             <span className="text-carmim">.</span>
           </p>

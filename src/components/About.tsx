@@ -99,7 +99,7 @@ export function About() {
 
       <div className="mt-12 grid gap-12 md:grid-cols-12 md:items-center md:gap-10">
         <div className="md:col-span-5">
-          <h2 id="sobre-titulo" className="text-[clamp(40px,4.8vw,80px)] leading-[0.98] font-medium tracking-[-0.042em]">
+          <h2 id="sobre-titulo" className="text-[34px] md:text-[clamp(40px,4.8vw,80px)] leading-[0.98] font-medium tracking-[-0.042em]">
             <span data-decode className="block">
               Código escrito
             </span>

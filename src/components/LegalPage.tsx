@@ -20,7 +20,7 @@ export function LegalPage({ breadcrumb, heading, updated, sections }: Props) {
           / <span className="text-bone">{breadcrumb}</span>
         </nav>
         <div className="lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-10">
-          <h1 className="mt-10 text-[clamp(40px,6vw,96px)] leading-[0.95] font-medium tracking-[-0.045em] lg:col-span-8">
+          <h1 className="mt-10 text-[34px] md:text-[clamp(40px,6vw,96px)] leading-[0.95] font-medium tracking-[-0.045em] lg:col-span-8">
             {heading[0]}
             <br />
             {heading[1]}
@@ -32,7 +32,7 @@ export function LegalPage({ breadcrumb, heading, updated, sections }: Props) {
         <div className="mt-16 grid gap-12">
           {sections.map((s, i) => (
             <section key={s.title} className="grid gap-4 border-t border-white/10 pt-8 md:grid-cols-[200px_1fr] md:gap-10 lg:grid-cols-12">
-              <h2 className="text-[22px] leading-tight font-medium tracking-[-0.02em] lg:col-span-4">
+              <h2 className="text-[19px] md:text-[22px] leading-tight font-medium tracking-[-0.02em] lg:col-span-4">
                 <span className="mono-label mr-3 text-carmim-light">{String(i + 1).padStart(2, "0")}</span>
                 {s.title}
               </h2>

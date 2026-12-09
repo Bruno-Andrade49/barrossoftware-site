@@ -44,7 +44,7 @@ export function Services() {
   return (
     <section id="servicos" data-form="drift" className="px-4 py-28 md:px-8 md:py-40" aria-labelledby="servicos-titulo">
       <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-        <SplitHeading id="servicos-titulo" className="text-[clamp(44px,6.2vw,112px)]">
+        <SplitHeading id="servicos-titulo" className="text-[37px] md:text-[clamp(44px,6.2vw,112px)]">
           O que a <em>gente</em> faz
         </SplitHeading>
         <div className="mono-label flex flex-col gap-2 text-ash md:items-end md:pb-4 md:text-right">
@@ -79,13 +79,13 @@ export function Services() {
               </span>
               <span
                 aria-hidden="true"
-                className="text-[76px] leading-[0.8] font-medium tracking-[-0.06em] text-white/[0.07] [font-family:var(--font-display)] md:hidden"
+                className="text-[65px] leading-[0.8] font-medium tracking-[-0.06em] text-white/[0.07] [font-family:var(--font-display)] md:hidden"
               >
                 {s.number}
               </span>
             </div>
 
-            <h3 className="display relative mt-auto pt-16 text-[clamp(30px,8.4vw,38px)] text-bone md:pt-24 md:text-[clamp(26px,2.1vw,34px)]">
+            <h3 className="display relative mt-auto pt-16 text-[clamp(26px,7.1vw,32px)] text-bone md:pt-24 md:text-[clamp(26px,2.1vw,34px)]">
               {s.title}
             </h3>
             <p className="mono-label relative mt-3 text-carmim-light">{s.audience}</p>
