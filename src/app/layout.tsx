@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter_Tight, Space_Grotesk } from "next/font/google";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { BackToTop } from "@/components/BackToTop";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Cursor } from "@/components/Cursor";
 import { LiquidGlass } from "@/components/LiquidGlass";
@@ -75,12 +77,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteOnly>
           <Boot />
           <SmoothScroll />
+          <ScrollProgress />
           <Cursor />
           <Nav />
         </SiteOnly>
         <main id="conteudo">{children}</main>
         <SiteOnly>
           <Footer />
+          <BackToTop />
         </SiteOnly>
         <div className="grain" aria-hidden="true" />
         <SiteOnly>

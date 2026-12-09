@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { setLenis } from "@/lib/lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -31,6 +32,7 @@ export function SmoothScroll() {
     const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1 });
     const OFFSET = -80;
     lenisRef.current = lenis;
+    setLenis(lenis);
     lenis.on("scroll", ScrollTrigger.update);
     const raf = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);
@@ -62,6 +64,7 @@ export function SmoothScroll() {
       document.removeEventListener("click", onClick, true);
       gsap.ticker.remove(raf);
       lenisRef.current = null;
+      setLenis(null);
       lenis.destroy();
     };
   }, []);
