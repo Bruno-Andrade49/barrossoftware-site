@@ -16,9 +16,7 @@ type State = {
   cash: { total: number; sales: number; pix: number; money: number };
   orders: Order[];
   nextOrder: number;
-  /** vendas finalizadas nesta sessão (soma na barra das 20h) */
   extraSales: number;
-  /** produto -> número da venda que baixou o estoque (dispara o brilho da linha) */
   flash: Record<string, number>;
   notice: number;
 };
@@ -137,7 +135,6 @@ function reducer(s: State, a: Action): State {
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 const money = (n: number) => brl.format(n).replace(/ /g, " ");
 
-/** Número que sobe (ou desce) até o novo valor em ~600ms; sem animação com reduced-motion. */
 function useCountUp(value: number) {
   const [shown, setShown] = useState(value);
   const from = useRef(value);
@@ -171,7 +168,7 @@ const tabs: { id: Tab; label: string }[] = [
 ];
 
 const panel = "rounded-[24px] border border-white/10 bg-surface p-5 md:p-6";
-const chip = "mono-label rounded-full border px-3 py-1.5 text-[11px]";
+const chip = "mono-label rounded-full border px-3 py-1.5 text-xs";
 
 function StockBadge({ stock }: { stock: number }) {
   if (stock === 0) return <span className={`${chip} border-carmim text-carmim-light`}>Esgotado</span>;
@@ -223,7 +220,6 @@ export function PosDemo() {
   const shownTotal = useCountUp(s.cash.total);
   const lines = s.products.filter((p) => (s.cart[p.id] ?? 0) > 0);
 
-  // A confirmação some sozinha depois de alguns segundos
   useEffect(() => {
     if (!s.notice) return;
     const t = window.setTimeout(() => setShowNotice(false), 2500);
@@ -246,7 +242,7 @@ export function PosDemo() {
   return (
     <section id="sistema" className="scroll-mt-20 px-4 py-20 md:px-12 md:py-28" aria-labelledby="sistema-titulo">
       <Reveal className="flex flex-col">
-        <SectionLabel n="02" label="Caixa e estoque" desc="O painel da Doce Fornada, com dados inventados." />
+        <SectionLabel n="02" label="Caixa e estoque" desc="O painel da Doce Fornada, com dados fictícios." />
         <SplitHeading id="sistema-titulo" className="mt-8 text-[clamp(36px,5vw,80px)]">
           Cada venda baixa o estoque <em>sozinha.</em>
         </SplitHeading>
@@ -256,7 +252,6 @@ export function PosDemo() {
       </Reveal>
 
       <div className="mt-12 flex flex-col gap-6">
-        {/* Caixa do dia */}
         <section
           className={`${panel} relative overflow-hidden bg-[radial-gradient(60%_120%_at_0%_0%,rgb(200_16_46/0.14),transparent_70%)]`}
           aria-label="Caixa do dia"
@@ -269,7 +264,7 @@ export function PosDemo() {
                   {money(shownTotal)}
                 </p>
               </div>
-              <dl className="mono-label grid grid-cols-3 gap-x-6 gap-y-2 text-ash">
+              <dl className="mono-label grid grid-cols-3 gap-x-4 gap-y-2 text-ash">
                 <div>
                   <dt>Vendas</dt>
                   <dd className="mt-1 text-bone">{s.cash.sales}</dd>
@@ -288,7 +283,6 @@ export function PosDemo() {
           </div>
         </section>
 
-        {/* Abas (celular) */}
         <div role="tablist" aria-label="Seções do painel" className="grid grid-cols-3 gap-2 md:hidden">
           {tabs.map((t, i) => (
             <button
@@ -301,7 +295,7 @@ export function PosDemo() {
               tabIndex={tab === t.id ? 0 : -1}
               onKeyDown={(e) => onTabKey(e, i)}
               onClick={() => setTab(t.id)}
-              className={`mono-label rounded-full border px-3 py-3 transition-colors ${
+              className={`mono-label min-h-11 rounded-full border px-3 py-3 transition-colors ${
                 tab === t.id ? "border-carmim bg-carmim text-bone" : "border-white/15 text-ash"
               }`}
             >
@@ -311,7 +305,6 @@ export function PosDemo() {
         </div>
 
         <div className="flex flex-col gap-6 md:grid md:grid-cols-2 md:items-start xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)_minmax(0,1fr)]">
-          {/* Venda + Cupom (no xl cada um vira uma coluna) */}
           <div
             id="painel-venda"
             role="tabpanel"
@@ -357,11 +350,11 @@ export function PosDemo() {
                             onClick={() => dispatch({ type: "remove", id: p.id })}
                             disabled={qty === 0}
                             aria-label={`Remover ${p.name}`}
-                            className="mono-label grid size-9 place-items-center rounded-full border border-white/15 text-ash transition-colors hover:text-bone disabled:opacity-30"
+                            className="mono-label grid size-11 place-items-center rounded-full border border-white/15 text-ash transition-colors hover:text-bone disabled:opacity-30"
                           >
                             −
                           </button>
-                          <span className="mono-label w-6 text-center text-bone" aria-label={`Quantidade: ${qty}`}>
+                          <span className="mono-label w-8 text-center text-bone" aria-label={`Quantidade: ${qty}`}>
                             {qty}
                           </span>
                           <button
@@ -369,7 +362,7 @@ export function PosDemo() {
                             onClick={() => dispatch({ type: "add", id: p.id })}
                             disabled={out || qty >= p.stock}
                             aria-label={`Mais um ${p.name}`}
-                            className="mono-label grid size-9 place-items-center rounded-full border border-white/15 text-ash transition-colors hover:text-bone disabled:opacity-30"
+                            className="mono-label grid size-11 place-items-center rounded-full border border-white/15 text-ash transition-colors hover:text-bone disabled:opacity-30"
                           >
                             +
                           </button>
@@ -381,10 +374,9 @@ export function PosDemo() {
               </ul>
             </section>
 
-            {/* Cupom */}
             <section className={`${panel} min-w-0`} aria-label="Cupom da venda">
               <h3 className="mono-label text-carmim-light">Cupom</h3>
-              <div className="mt-5 rounded-2xl border border-dashed border-white/20 p-4 font-mono text-[13px] text-bone">
+              <div className="mt-5 rounded-2xl border border-dashed border-white/20 p-4 font-mono text-sm text-bone">
                 {lines.length === 0 ? (
                   <p className="py-4 text-center text-ash">Toque nos produtos para começar.</p>
                 ) : (
@@ -413,7 +405,7 @@ export function PosDemo() {
                   {(["pix", "dinheiro"] as const).map((p) => (
                     <label
                       key={p}
-                      className={`${chip} flex-1 cursor-pointer text-center transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-carmim-light ${
+                      className={`${chip} flex min-h-11 flex-1 cursor-pointer items-center justify-center text-center transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-carmim-light ${
                         s.pay === p ? "border-carmim bg-carmim text-bone" : "border-white/15 text-ash"
                       }`}
                     >
@@ -444,11 +436,10 @@ export function PosDemo() {
               </p>
             </section>
 
-            {/* Barra fixa no celular */}
             {total > 0 && (
               <div className="sticky bottom-3 z-20 flex items-center justify-between gap-3 rounded-full border border-white/15 bg-surface py-2 pr-2 pl-5 shadow-[0_12px_40px_-12px_rgb(0_0_0/0.8)] md:hidden">
                 <span className="mono-label text-bone">Total {money(total)}</span>
-                <button type="button" onClick={finish} className="btn-glow justify-center py-[12px]">
+                <button type="button" onClick={finish} className="btn-glow min-h-11 justify-center py-[12px]">
                   Finalizar venda
                 </button>
               </div>
@@ -456,7 +447,6 @@ export function PosDemo() {
           </div>
 
           <div className="contents min-w-0 md:flex md:flex-col md:gap-6">
-            {/* Estoque */}
             <section
               id="painel-estoque"
               role="tabpanel"
@@ -488,7 +478,6 @@ export function PosDemo() {
               </ul>
             </section>
 
-            {/* Pedidos */}
             <section
               id="painel-pedidos"
               role="tabpanel"
@@ -513,7 +502,7 @@ export function PosDemo() {
                       <button
                         type="button"
                         onClick={() => dispatch({ type: "conclude" })}
-                        className="glass-chip mono-label mt-4 rounded-full px-4 py-2 text-ash hover:text-bone"
+                        className="glass-chip mono-label mt-4 inline-flex min-h-11 items-center rounded-full px-5 py-2 text-ash hover:text-bone"
                       >
                         Concluir
                       </button>
@@ -532,7 +521,7 @@ export function PosDemo() {
               dispatch({ type: "reset" });
               setShowNotice(false);
             }}
-            className="mono-label text-ash transition-colors hover:text-bone"
+            className="mono-label inline-flex min-h-11 items-center text-ash transition-colors hover:text-bone"
           >
             Recomeçar exemplo ↺
           </button>

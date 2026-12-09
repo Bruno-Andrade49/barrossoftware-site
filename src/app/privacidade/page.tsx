@@ -3,9 +3,6 @@ import Link from "next/link";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
 import { business, site } from "@/content/site";
 
-// Texto-base escrito para o que o site faz hoje. REVISAR com um advogado antes de publicar
-// e sempre que o site passar a coletar outros dados.
-
 export const metadata: Metadata = {
   title: "Política de privacidade",
   description: "Como a BarrosSoftware trata os dados do site e dos sistemas de atendimento que desenvolve, em conformidade com a LGPD.",

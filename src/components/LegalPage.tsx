@@ -4,9 +4,7 @@ export type LegalSection = { title: string; body: React.ReactNode };
 
 type Props = {
   breadcrumb: string;
-  /** Título em duas linhas; o ponto carmim entra no fim da segunda. */
   heading: [string, string];
-  /** Linha completa, ex.: "Atualizada em 1 de janeiro de 2026". */
   updated: string;
   sections: LegalSection[];
 };

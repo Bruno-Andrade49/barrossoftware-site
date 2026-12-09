@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/Button";
 
-// O Next já manda noindex na 404 sozinho; não repetir `robots` aqui (saía com duas metas).
 export const metadata: Metadata = {
   title: "Página não encontrada",
 };

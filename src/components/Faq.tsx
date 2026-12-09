@@ -8,7 +8,6 @@ import { SectionLabel } from "./SectionLabel";
 
 const D = { duration: 0.55, ease: "power3.inOut" };
 
-/** Fecha um item animando a altura da resposta até zero. */
 function closeItem(d: HTMLDetailsElement) {
   const body = d.querySelector<HTMLElement>("[data-answer]");
   if (!body || prefersReducedMotion()) {
@@ -26,12 +25,6 @@ function closeItem(d: HTMLDetailsElement) {
   });
 }
 
-/**
- * Perguntas frequentes. Cada item é um <details>: o texto vai no HTML do servidor
- * (legível por buscadores e robôs de IA) e funciona mesmo sem JavaScript. Com JavaScript, a resposta
- * abre e fecha deslizando, e abrir uma pergunta fecha a que estava aberta.
- * O mesmo conteúdo alimenta o JSON-LD FAQPage da home.
- */
 export function Faq() {
   const list = useRef<HTMLDivElement>(null);
 

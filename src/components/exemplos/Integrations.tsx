@@ -107,7 +107,6 @@ const nodes = [
   },
 ];
 
-// Posição de cada nó no diagrama (% da largura e da altura), em volta do centro (50, 50)
 const pos = nodes.map((_, i) => {
   const a = ((-90 + 45 * i) * Math.PI) / 180;
   return { x: 50 + 40 * Math.cos(a), y: 50 + 37 * Math.sin(a) };
@@ -119,7 +118,6 @@ export function Integrations() {
   const [sel, setSel] = useState(0);
   const [open, setOpen] = useState<number | null>(0);
 
-  // As linhas só se mexem quando a seção está na tela
   useEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -146,7 +144,6 @@ export function Integrations() {
           Exemplos do que dá para ligar ao seu sistema. Cada integração é feita sob medida e depende do serviço escolhido.
         </p>
 
-        {/* Computador: diagrama em estrela */}
         <div className="mt-14 hidden items-center gap-10 lg:grid lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className={`relative mx-auto aspect-[4/3] w-full max-w-[720px] ${inView ? "hub-flow" : ""}`}>
             <svg
@@ -208,7 +205,6 @@ export function Integrations() {
           </div>
         </div>
 
-        {/* Celular e tablet: grade de botões com acordeão */}
         <div className="mt-12 grid grid-cols-2 items-start gap-3 lg:hidden">
           {nodes.map((n, i) => {
             const isOpen = open === i;
@@ -225,12 +221,12 @@ export function Integrations() {
                   className="flex w-full items-center gap-3 p-4 text-left"
                 >
                   <span className={`shrink-0 ${isOpen ? "text-carmim-light" : "text-ash"}`}>{n.icon}</span>
-                  <span className="mono-label min-w-0 text-[11px] leading-[1.3] text-bone">{n.name}</span>
+                  <span className="mono-label min-w-0 break-words text-xs leading-[1.3] text-bone">{n.name}</span>
                 </button>
                 <div id={`integ-${i}`} role="region" aria-label={n.name} aria-live="polite" hidden={!isOpen}>
                   <div className="px-4 pb-4">
                     <p className="text-[14px] leading-[1.5] font-light text-mist">{n.text}</p>
-                    <p className="mono-label mt-3 border-t border-white/10 pt-3 text-[10px] leading-[1.5] text-ash">
+                    <p className="mono-label mt-3 border-t border-white/10 pt-3 text-xs leading-[1.5] text-ash">
                       {n.event}
                     </p>
                   </div>

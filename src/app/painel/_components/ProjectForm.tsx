@@ -10,14 +10,13 @@ import { Field, Section, chipClass, iconChipClass, inputClass, textareaClass } f
 const TYPES = ["Site institucional", "Portal institucional", "Landing page", "Loja online", "Sistema web", "App mobile", "Automação", "Integração"];
 const STACK_HINTS = ["Next.js", "React", "Vue", "Astro", "Vite", "TypeScript", "Tailwind", "Node.js", "Supabase", "PostgreSQL", "Prisma", "React Native", "Expo", "Python", "Playwright", "Vitest", "Stripe", "OpenAI"];
 
-
 type Status = { kind: "idle" | "saving" | "saved" | "error"; text?: string };
 
 export function ProjectForm({ id, initial }: { id: string | null; initial: ProjectInput }) {
   const router = useRouter();
   const [p, setP] = useState<ProjectInput>(initial);
   const [slugTouched, setSlugTouched] = useState(Boolean(id));
-  const [uploads, setUploads] = useState(0); // envios em andamento: salvar espera terminar
+  const [uploads, setUploads] = useState(0);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const dirty = useRef(false);
 
@@ -28,7 +27,6 @@ export function ProjectForm({ id, initial }: { id: string | null; initial: Proje
     setP((cur) => ({ ...cur, ...fn(cur) }));
   };
 
-  // avisa antes de sair com alterações não salvas
   useEffect(() => {
     const warn = (e: BeforeUnloadEvent) => {
       if (dirty.current) e.preventDefault();
@@ -208,7 +206,6 @@ export function ProjectForm({ id, initial }: { id: string | null; initial: Proje
         />
       </Section>
 
-      {/* Barra de ações fixa (no celular: status em cima, botões numa linha só) */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-void/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1180px] flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:justify-between md:px-8 md:py-4">
           <p role="status" className={`mono-label truncate ${status.kind === "error" ? "text-carmim-light" : "text-ash"}`}>
@@ -275,7 +272,6 @@ function ListEditor({ label, hint, items, max, onChange }: { label: string; hint
 
 function TagInput({ items, onChange }: { items: string[]; onChange: (v: string[]) => void }) {
   const [draft, setDraft] = useState("");
-  // aceita uma ou várias de uma vez ("Next.js, Supabase"), sem repetir
   const add = (raw: string) => {
     const next = [...items];
     for (const v of raw.split(",").map((x) => x.trim())) {

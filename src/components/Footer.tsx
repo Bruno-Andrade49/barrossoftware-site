@@ -4,7 +4,6 @@ import { business, nav, site } from "@/content/site";
 export function Footer() {
   const year = new Date().getFullYear();
   const a = business.address;
-  // NAP igual ao do Perfil da Empresa no Google (mesmos dados do JSON-LD)
   const street = [a.street, a.district].filter(Boolean).join(", ");
   const city = a.city ? `${a.city} — ${a.region}${a.postalCode ? `, ${a.postalCode}` : ""} · Roliúde Nordestina` : "Cabaceiras, PB · Roliúde Nordestina";
 
@@ -83,12 +82,10 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Marca gigante em texto sólido (metálico, como os outros títulos grandes), com o cursor da marca */}
       <p
         aria-hidden="true"
         className="display pointer-events-none mt-10 text-center font-sans tracking-[-0.055em] text-[19vw] leading-[0.9] select-none"
       >
-        {/* inline-block: o preenchimento vertical não invade os links de cima, e o pr cobre a curva do S */}
         <span className="fill-chrome inline-block pr-[0.05em]">BARROS</span>
         <span className="hero-caret logo-caret" />
       </p>

@@ -3,9 +3,6 @@ import Link from "next/link";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
 import { business, site } from "@/content/site";
 
-// Texto-base escrito para o que a empresa faz hoje. REVISAR com um advogado antes de publicar
-// e sempre que os serviços mudarem.
-
 export const metadata: Metadata = {
   title: "Termos de uso",
   description: "Condições de uso do site e dos serviços de atendimento da BarrosSoftware.",

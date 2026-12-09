@@ -11,7 +11,6 @@ type Props = {
   children: React.ReactNode;
 };
 
-/** Título display que sobe letra a letra quando entra na tela. Use <em> para a palavra carmim. */
 export function SplitHeading({ as: Tag = "h2", id, className = "", children }: Props) {
   const ref = useRef<HTMLHeadingElement>(null);
 

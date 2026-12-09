@@ -2,8 +2,6 @@ import { getProjects } from "@/lib/projects";
 import { business, faq, services, site } from "@/content/site";
 import { absolute } from "@/lib/seo";
 
-// llms.txt (llmstxt.org): resumo do site em Markdown para assistentes de IA.
-// Estático; o painel o regenera ao publicar projetos.
 export const dynamic = "force-static";
 
 export async function GET() {

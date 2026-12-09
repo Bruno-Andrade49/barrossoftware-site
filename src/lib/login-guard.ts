@@ -1,18 +1,6 @@
 import "server-only";
 import { cmsEnabled, supabaseAdmin } from "./supabase-admin";
 
-/**
- * Limite de tentativas do login do painel.
- *
- * - Por IP: 5 erros em 15 minutos bloqueiam aquele IP até a janela passar.
- * - Geral: 30 erros em 15 minutos, somando todos os IPs, travam o login para todos
- *   (contra ataque distribuído, vindo de muitos IPs). O dono espera a janela passar.
- *
- * O contador fica no Supabase (tabela login_failures), então vale para todas as instâncias da Vercel.
- * Se o banco não responder, cai para um contador na memória do servidor: nunca fica sem limite.
- * O IP é guardado só como hash com segredo (HMAC), nunca em texto.
- */
-
 export const WINDOW_MS = 15 * 60 * 1000;
 const MAX_PER_IP = 5;
 const MAX_GLOBAL = 30;
@@ -76,7 +64,6 @@ export async function recordSuccess(ipHash: string) {
   memory.delete(ipHash);
   if (!cmsEnabled) return;
   const db = supabaseAdmin();
-  // limpa as falhas deste IP e, de quebra, o que tiver mais de 1 dia
   await Promise.all([
     db.from("login_failures").delete().eq("ip_hash", ipHash),
     db.from("login_failures").delete().lt("created_at", new Date(Date.now() - 864e5).toISOString()),

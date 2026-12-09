@@ -15,7 +15,6 @@ type Props = {
   current?: boolean;
 };
 
-/** Link mono que embaralha as letras no hover (estilo terminal). */
 export function ScrambleLink({ href, label, className = "", onClick, current }: Props) {
   const textRef = useRef<HTMLSpanElement>(null);
 

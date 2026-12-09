@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import { getProjects } from "@/lib/projects";
 import { absolute } from "@/lib/seo";
 
-// Atualizado quando o painel publica algo (os projetos vêm do CMS).
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const cases = await getProjects();

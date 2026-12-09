@@ -4,17 +4,12 @@ type Props = {
   n: string;
   label: string;
   desc: string;
-  /** linha fina até o fim da largura (some quando centralizado) */
   rule?: boolean;
   center?: boolean;
-  /** algo à direita da linha, ex.: "sys://barros" */
   extra?: ReactNode;
   className?: string;
 };
 
-/**
- * Rótulo de seção no padrão da seção 02: número e nome em carmim e, logo abaixo, uma descrição curta.
- */
 export function SectionLabel({ n, label, desc, rule = true, center = false, extra, className = "" }: Props) {
   return (
     <div className={`mono-label flex flex-col gap-2 ${center ? "items-center text-center" : ""} ${className}`}>

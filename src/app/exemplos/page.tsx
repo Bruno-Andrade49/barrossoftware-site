@@ -26,13 +26,13 @@ export default function ExemplosPage() {
   return (
     <>
       <header className="px-4 pt-32 md:px-12 md:pt-44">
-        <SectionLabel n="Exemplos" label="" desc="Loja de exemplo, dados inventados." />
+        <SectionLabel n="Exemplos" label="" desc="Loja de exemplo, dados fictícios." />
         <SplitHeading as="h1" className="mt-8 text-[clamp(44px,7vw,120px)]">
           Veja funcionando antes de <em>pedir.</em>
         </SplitHeading>
         <p className="mt-8 max-w-[620px] text-[17px] leading-[1.6] font-light text-mist">
           Uma loja de exemplo, a Doce Fornada, com um robô no WhatsApp e um sistema de caixa e estoque. Os dados são
-          inventados; o funcionamento é o mesmo que a gente constrói para você.
+          fictícios; o funcionamento é o mesmo que a gente constrói para você.
         </p>
         <nav aria-label="Atalhos da página" className="mt-12 grid gap-4 md:grid-cols-3">
           {cards.map((c) => (

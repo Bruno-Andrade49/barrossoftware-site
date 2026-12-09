@@ -13,7 +13,6 @@ import { ParticleStage } from "@/components/ParticleStageLazy";
 import { caseSchema } from "@/lib/schema";
 import { clip } from "@/lib/seo";
 
-// Projetos publicados depois do build (pelo painel) também abrem: a página é gerada na primeira visita.
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
@@ -29,7 +28,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const item = await getProject(slug);
   if (!item) return {};
   const path = `/trabalhos/${item.slug}`;
-  // "Geoparque Cariri — Portal institucional | BarrosSoftware"
   const title = `${item.name} — ${item.type}`;
   const [aw, ah] = item.aspect.desktop.split("/").map(Number);
   const description = clip(item.description);
@@ -49,10 +47,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Print de celular: mais alto do que largo. Sem medidas, a tela conta como larga. */
 const isPhone = (g: { width?: number; height?: number }) => Boolean(g.width && g.height && g.height > g.width);
 
-/** Número da tela na galeria e a legenda, quando houver. */
 function ShotCaption({ number, caption }: { number: number; caption: string }) {
   return (
     <figcaption className="mono-label mt-4 flex gap-3 text-ash">
@@ -62,11 +58,6 @@ function ShotCaption({ number, caption }: { number: number; caption: string }) {
   );
 }
 
-/**
- * Case enxuto, de ponta a ponta: o que é e link para o site no ar → o site rodando
- * (computador e celular) → desafio, o que foi construído e resultado → as telas principais → contato.
- * Blocos ainda marcados com PREENCHER ficam de fora.
- */
 export default async function CasePage({ params }: PageProps) {
   const { slug } = await params;
   const cases = await getProjects();
@@ -77,7 +68,6 @@ export default async function CasePage({ params }: PageProps) {
   const next = cases[(index + 1) % cases.length];
   const [aw, ah] = item.aspect.desktop.split("/").map(Number);
   const results = item.results.filter(isFilled);
-  // Telas largas primeiro, depois as de celular; a numeração segue essa ordem.
   const wide = item.gallery.filter((g) => !isPhone(g));
   const phones = item.gallery.filter(isPhone);
   const shotAlt = (caption: string, number: number) => `${item.name}: ${caption || `tela ${number}`}`;
@@ -105,16 +95,12 @@ export default async function CasePage({ params }: PageProps) {
   return (
     <article className="relative">
       <JsonLd data={caseSchema(item)} />
-      {/* Fundo vivo: o mesmo palco de partículas da home (corrente na abertura, campo calmo no resto
-          e o BARROS no rodapé), mais um brilho carmim no topo */}
       <ParticleStage />
       <div
         aria-hidden="true"
         className="case-glow pointer-events-none absolute inset-x-0 top-0 -z-[1] h-[110svh] bg-[radial-gradient(60%_55%_at_70%_0%,rgb(200_16_46/0.22),transparent_70%),radial-gradient(45%_40%_at_10%_20%,rgb(200_16_46/0.08),transparent_70%)]"
       />
-      {/* Abertura */}
       <header data-form="flow" className="relative px-4 pt-32 md:px-12 md:pt-40">
-        {/* Trilha de navegação (a mesma do JSON-LD BreadcrumbList) */}
         <nav aria-label="Trilha de navegação" className="mono-label text-ash">
           <ol className="flex flex-wrap items-center gap-2">
             <li>
@@ -169,7 +155,6 @@ export default async function CasePage({ params }: PageProps) {
         </dl>
       </header>
 
-      {/* O site rodando: computador com o celular sobreposto */}
       <section data-form="drift" aria-label="O site em funcionamento" className="px-4 pt-12 md:px-12 md:pt-16">
         <div className="relative">
           <ProjectClip item={item} variant="desktop" className="w-full rounded-2xl ring-1 ring-white/10 md:rounded-3xl" />
@@ -184,7 +169,6 @@ export default async function CasePage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Desafio, solução, resultado */}
       {blocks.length > 0 && (
         <section data-form="drift" aria-label="Sobre o projeto" className="px-4 pt-24 md:px-12 md:pt-40">
           <Reveal className="grid gap-12 border-t border-white/10 pt-12 md:grid-cols-3 md:gap-10">
@@ -199,7 +183,6 @@ export default async function CasePage({ params }: PageProps) {
         </section>
       )}
 
-      {/* Telas principais */}
       {item.gallery.length > 0 && (
         <section data-form="drift" aria-labelledby="telas-titulo" className="px-4 pt-24 md:px-12 md:pt-40">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -238,7 +221,6 @@ export default async function CasePage({ params }: PageProps) {
             <Reveal as="ul" className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:mt-16 md:grid-cols-3 md:gap-x-8 lg:grid-cols-4">
               {phones.map((g, i) => {
                 const number = wide.length + i + 1;
-                // Página inteira: alta demais para o otimizador (o WebP tem limite de altura).
                 const fullPage = g.height! / g.width! > 6;
                 return (
                   <li key={g.src} className="mx-auto w-full max-w-[320px]">
@@ -278,7 +260,6 @@ export default async function CasePage({ params }: PageProps) {
         </section>
       )}
 
-      {/* Contato */}
       <section data-form="drift" className="px-4 py-28 text-center md:px-12 md:py-40">
         <h2 className="text-[clamp(36px,4.8vw,80px)] leading-[0.98] font-medium tracking-[-0.045em]">
           Quer um projeto
@@ -305,7 +286,6 @@ export default async function CasePage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Próximo */}
       <Link
         href={`/trabalhos/${next.slug}`}
         data-cursor="Próximo"

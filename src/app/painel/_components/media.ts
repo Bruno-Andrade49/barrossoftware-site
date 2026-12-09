@@ -2,10 +2,6 @@
 
 import { createUploadUrl } from "../actions";
 
-/**
- * Envia um arquivo direto do navegador para o Supabase com uma URL assinada pelo servidor
- * (o arquivo não passa pela Vercel, que limita o corpo das requisições a 4,5 MB).
- */
 export async function uploadFile(file: Blob, onProgress?: (pct: number) => void): Promise<string> {
   const ticket = await createUploadUrl(file.type, file.size);
   if (!ticket.ok) throw new Error(ticket.error);
@@ -31,10 +27,6 @@ const canvasBlob = (canvas: HTMLCanvasElement, type: string, quality: number) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Não foi possível gerar a capa."))), type, quality),
   );
 
-/**
- * Lê um vídeo local: proporção (largura / altura) e o quadro de 0,1 s em WebP (capa até o vídeo tocar)
- * e em JPG (imagem de compartilhamento, que todo app lê). Tudo no navegador, sem enviar nada antes.
- */
 export async function readVideo(file: File) {
   const url = URL.createObjectURL(file);
   try {
@@ -67,7 +59,6 @@ export async function readVideo(file: File) {
   }
 }
 
-/** Largura e altura de uma imagem local (a página do case reserva o espaço certo e não pula). */
 export async function readImage(file: File) {
   const url = URL.createObjectURL(file);
   try {
@@ -80,7 +71,6 @@ export async function readImage(file: File) {
   }
 }
 
-/** "Malu Cookies & Café" → "malu-cookies-cafe" */
 export const slugify = (s: string) =>
   s
     .normalize("NFD")

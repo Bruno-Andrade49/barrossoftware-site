@@ -54,7 +54,6 @@ export function WhatsAppDemo() {
   const [count, setCount] = useState(0);
   const [typing, setTyping] = useState(false);
 
-  // Começa quando o celular entra na tela
   useEffect(() => {
     const el = phone.current;
     if (!el) return;
@@ -71,7 +70,6 @@ export function WhatsAppDemo() {
     return () => io.disconnect();
   }, []);
 
-  // Roteiro: mensagens entram uma a uma; antes de cada resposta do robô aparece "digitando…"
   useEffect(() => {
     if (!started) return;
     const timers: number[] = [];
@@ -98,7 +96,6 @@ export function WhatsAppDemo() {
     return () => timers.forEach(clearTimeout);
   }, [started, run]);
 
-  // Mantém a última mensagem à vista dentro do celular (sem rolar a página)
   useEffect(() => {
     const el = chat.current;
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: prefersReducedMotion() ? "auto" : "smooth" });
@@ -144,7 +141,6 @@ export function WhatsAppDemo() {
         </div>
 
         <div className="flex flex-col items-center gap-6">
-          {/* Moldura de celular */}
           <div
             ref={phone}
             className="w-[320px] max-w-full rounded-[40px] border border-white/15 bg-surface p-3 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)]"
@@ -178,7 +174,7 @@ export function WhatsAppDemo() {
                     {m.receipt ? (
                       <>
                         <p>{m.receipt.title}</p>
-                        <div className="mt-2 rounded-lg border border-dashed border-white/20 bg-white/[0.04] p-2.5 font-mono text-[12px]">
+                        <div className="mt-2 rounded-lg border border-dashed border-white/20 bg-white/[0.04] p-2.5 font-mono text-[13px]">
                           {m.receipt.lines.map(([l, r]) => (
                             <p key={l} className="flex justify-between gap-3">
                               <span>{l}</span>
@@ -205,7 +201,7 @@ export function WhatsAppDemo() {
                         ))}
                       </span>
                     )}
-                    <span className="mono-label mt-1 flex items-center justify-end gap-1.5 text-[10px] opacity-70">
+                    <span className="mono-label mt-1 flex items-center justify-end gap-1.5 text-[11px] opacity-70">
                       {m.time}
                       {m.from === "c" && <span aria-label="lida">✓✓</span>}
                     </span>
@@ -227,13 +223,13 @@ export function WhatsAppDemo() {
           <div className="min-h-[72px] text-center" aria-live="polite">
             {done && (
               <div className="wa-in flex flex-col items-center gap-3">
-                <a href="#sistema" className="mono-label text-carmim-light transition-colors hover:text-bone">
+                <a href="#sistema" className="mono-label inline-flex min-h-11 items-center text-carmim-light transition-colors hover:text-bone">
                   Pedido nº 042 enviado para o painel da loja ↓
                 </a>
                 <button
                   type="button"
                   onClick={restart}
-                  className="glass-chip mono-label rounded-full px-5 py-3 text-ash hover:text-bone"
+                  className="glass-chip mono-label inline-flex min-h-11 items-center rounded-full px-5 py-3 text-ash hover:text-bone"
                 >
                   Ver de novo
                 </button>

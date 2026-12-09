@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
 import { site } from "@/content/site";
 
-// Texto-base escrito para o que a empresa faz hoje. REVISAR com um advogado antes de publicar
-// e sempre que os sistemas passarem a guardar outros dados.
-
 export const metadata: Metadata = {
   title: "Exclusão de dados",
   description: "Como pedir a exclusão dos seus dados pessoais tratados pela BarrosSoftware.",
