@@ -101,7 +101,7 @@ export function WhatsAppDemo() {
   // Mantém a última mensagem à vista dentro do celular (sem rolar a página)
   useEffect(() => {
     const el = chat.current;
-    if (el) el.scrollTop = el.scrollHeight;
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: prefersReducedMotion() ? "auto" : "smooth" });
   }, [count, typing]);
 
   const done = count === script.length;
@@ -147,9 +147,9 @@ export function WhatsAppDemo() {
           {/* Moldura de celular */}
           <div
             ref={phone}
-            className="w-full max-w-[340px] rounded-[40px] border border-white/15 bg-surface p-3 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)]"
+            className="w-[320px] max-w-full rounded-[40px] border border-white/15 bg-surface p-3 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)]"
           >
-            <div className="flex h-[540px] flex-col overflow-hidden rounded-[30px] border border-white/10 bg-void">
+            <div className="flex h-[540px] flex-col md:h-[600px] overflow-hidden rounded-[30px] border border-white/10 bg-void">
               <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
                 <span
                   aria-hidden="true"
@@ -163,8 +163,9 @@ export function WhatsAppDemo() {
                 ref={chat}
                 role="log"
                 aria-label="Conversa de exemplo no WhatsApp"
-                className="flex flex-1 flex-col gap-2 overflow-hidden bg-[radial-gradient(rgb(128_128_128/0.22)_1px,transparent_1px)] bg-[size:18px_18px] px-3 py-4"
+                className="flex-1 overflow-hidden bg-[radial-gradient(rgb(128_128_128/0.22)_1px,transparent_1px)] bg-[size:18px_18px]"
               >
+                <div className="flex min-h-full flex-col justify-end gap-2 px-3 py-4">
                 {script.slice(0, count).map((m, i) => (
                   <div
                     key={`${run}-${i}`}
@@ -218,6 +219,7 @@ export function WhatsAppDemo() {
                     digitando…
                   </div>
                 )}
+                </div>
               </div>
             </div>
           </div>
