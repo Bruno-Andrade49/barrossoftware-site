@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { buildResult, runPsi } from "@/lib/diagnostico/analyze";
 import { fetchPage } from "@/lib/diagnostico/fetch-page";
+import { isOwnHost, ownSiteResult } from "@/lib/diagnostico/own-hosts";
 import { consumeAnalysis } from "@/lib/diagnostico/rate-limit";
 import { DiagError, parseTarget, assertPublicHost, type DiagErrorCode } from "@/lib/diagnostico/safe-url";
 
@@ -36,6 +37,8 @@ export async function POST(req: Request) {
   if ((await consumeAnalysis(ip)).blocked) {
     return NextResponse.json({ error: "Muitas análises seguidas. Tente de novo em uma hora." }, { status: 429 });
   }
+
+  if (isOwnHost(target)) return NextResponse.json(ownSiteResult(target));
 
   try {
     await assertPublicHost(target);

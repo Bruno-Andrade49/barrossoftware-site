@@ -35,7 +35,7 @@ export async function POST(req: Request) {
     mensagem: clean(body.mensagem, 4000),
   };
   if (!data.nome || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) || data.mensagem.length < 10) {
-    return NextResponse.json({ error: "Preencha nome, um e-mail válido e a mensagem." }, { status: 422 });
+    return NextResponse.json({ error: "Preencha nome, um email válido e a mensagem." }, { status: 422 });
   }
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
@@ -48,9 +48,9 @@ export async function POST(req: Request) {
 
   const rows = [
     ["Nome", data.nome],
-    ["E-mail", data.email],
-    ["Empresa", data.empresa || "—"],
-    ["Telefone", data.telefone || "—"],
+    ["Email", data.email],
+    ["Empresa", data.empresa || "Não informada"],
+    ["Telefone", data.telefone || "Não informado"],
     ["Tipo de projeto", data.tipo],
     ["Orçamento", data.orcamento],
   ];
@@ -65,7 +65,7 @@ export async function POST(req: Request) {
       from: CONTACT_FROM,
       to: [CONTACT_TO],
       reply_to: data.email,
-      subject: `Novo projeto: ${data.tipo} — ${data.nome}`,
+      subject: `Novo projeto: ${data.tipo} · ${data.nome}`,
       html,
       text: `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${data.mensagem}`,
     }),

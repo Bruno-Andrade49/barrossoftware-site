@@ -77,6 +77,18 @@
   }
 }
 
+@media (max-width: 767px) {
+  :root {
+    --text-body: 15px;
+    --text-heading-2xs: 19px;
+    --text-heading-xs: 21px;
+    --text-heading-sm: 24px;
+    --text-heading: 26px;
+    --text-heading-lg: 34px;
+    --text-display: 41px;
+  }
+}
+
 @layer base {
   h1,
   h2,

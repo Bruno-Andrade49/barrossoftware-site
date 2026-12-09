@@ -18,7 +18,7 @@ const sections: LegalSection[] = [
       <p>
         Este site pertence à {business.name}
         {business.legalName && ` (${business.legalName})`}
-        {business.cnpj && <>, inscrita no CNPJ {business.cnpj}</>}, empresa de software sediada em Cabaceiras-PB, a Roliúde Nordestina. Somos a
+        {business.cnpj && <>, inscrita no CNPJ {business.cnpj}</>}, empresa de software sediada em Cabaceiras (PB), a Roliúde Nordestina. Somos a
         controladora dos dados enviados por aqui. Contato: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
       </p>
     ),
@@ -28,11 +28,11 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <li>
-          <b>Formulário de contato:</b> nome, e-mail, empresa, telefone, tipo de projeto, faixa de orçamento e a mensagem
+          <b>Formulário de contato:</b> nome, email, empresa, telefone, tipo de projeto, faixa de orçamento e a mensagem
           que você escrever. Só recebemos o que você preencher.
         </li>
         <li>
-          <b>WhatsApp e e-mail:</b> se você nos chamar por esses canais, recebemos o que você enviar por eles.
+          <b>WhatsApp e email:</b> se você nos chamar por esses canais, recebemos o que você enviar por eles.
         </li>
         <li>
           <b>Medição de visitas:</b> contamos visitas e o desempenho das páginas de forma agregada e anônima, sem cookies e
@@ -86,7 +86,7 @@ const sections: LegalSection[] = [
     body: (
       <p>
         No site, só com os serviços que o fazem funcionar: a Vercel (hospedagem e medição de visitas) e o Resend (envio
-        dos e-mails do formulário). Eles tratam os dados conforme nossas instruções. Esses serviços podem guardar dados fora
+        dos emails do formulário). Eles tratam os dados conforme nossas instruções. Esses serviços podem guardar dados fora
         do Brasil, com as garantias previstas na LGPD.
       </p>
     ),

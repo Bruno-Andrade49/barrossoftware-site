@@ -136,7 +136,7 @@ export function Boot() {
 
         <div className="flex flex-1 flex-col items-center justify-center">
           <div className="flex max-w-full flex-col">
-            <p className="grid text-[clamp(44px,11vw,104px)] leading-none tracking-[-0.035em] [font-family:var(--font-display)]">
+            <p className="grid text-[33px] md:text-[clamp(44px,11vw,104px)] leading-none tracking-[-0.035em] [font-family:var(--font-display)]">
               <span className="invisible col-start-1 row-start-1 flex h-[1em] items-center" aria-hidden="true">
                 <span className="font-bold">{WORD[0]}</span>
                 <span className="mx-[0.07em] inline-block h-[0.8em] w-[0.075em] shrink-0" />
@@ -179,7 +179,7 @@ export function Boot() {
         <div className="flex items-end justify-between pb-5 md:pb-7">
           <span className="mono-label text-ash">Carregando a experiência</span>
           <span className="flex items-baseline gap-1 leading-none [font-family:var(--font-display)]">
-            <span ref={pct} className="text-[clamp(40px,8vw,72px)] font-light tracking-[-0.04em] tabular-nums">
+            <span ref={pct} className="text-[31px] md:text-[clamp(40px,8vw,72px)] font-light tracking-[-0.04em] tabular-nums">
               000
             </span>
             <span className="mono-label text-carmim-light">%</span>

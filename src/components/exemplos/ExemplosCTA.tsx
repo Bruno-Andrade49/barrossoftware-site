@@ -12,7 +12,7 @@ const url = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(
 export function ExemplosCTA() {
   return (
     <section className="px-4 py-20 text-center md:px-12 md:py-28" aria-labelledby="exemplos-cta-titulo">
-      <SplitHeading id="exemplos-cta-titulo" className="text-[clamp(40px,6.4vw,112px)]">
+      <SplitHeading id="exemplos-cta-titulo" className="text-[31px] md:text-[clamp(40px,6.4vw,112px)]">
         Quer isso no seu <em>negócio?</em>
       </SplitHeading>
       <p className="mx-auto mt-8 max-w-[520px] text-[17px] leading-[1.6] font-light text-mist">

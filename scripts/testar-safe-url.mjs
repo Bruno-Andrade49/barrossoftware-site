@@ -1,4 +1,12 @@
 import assert from "node:assert/strict";
+import { register } from "node:module";
+
+register(
+  "data:text/javascript," +
+    encodeURIComponent(
+      `export async function resolve(s, c, next) { try { return await next(s, c); } catch (e) { if (s.startsWith(".") && !/\.\w+$/.test(s)) return next(s + ".ts", c); throw e; } }`,
+    ),
+);
 import { isPrivateIp, parseTarget } from "../src/lib/diagnostico/safe-url.ts";
 
 const blocked = [
@@ -36,5 +44,17 @@ assert.equal(decode("a&#99999999999;b"), "a b");
 assert.equal(decode("a&#xD800;b"), "a b");
 assert.equal(decode("a&#0;b"), "a b");
 assert.equal(decode("caf&#233;&#x41;"), "café" + "A");
+
+const { isOwnHost, ownSiteResult } = await import("../src/lib/diagnostico/own-hosts.ts");
+for (const u of ["barrossoftware.com.br", "https://www.barrossoftware.com.br/x?y=1", "HTTP://BarrosSoftware.com.br", "barrossoftware.com.br."]) {
+  assert.equal(isOwnHost(parseTarget(u)), true, `deveria ser do proprio site: ${u}`);
+}
+for (const u of ["barrossoftware.com.br.evil.com", "fakebarrossoftware.com.br", "evil.com/barrossoftware.com.br", "sub.barrossoftware.com.br", "barrossoftware.com"]) {
+  assert.equal(isOwnHost(parseTarget(u)), false, `nao deveria ser do proprio site: ${u}`);
+}
+const own = ownSiteResult(parseTarget("http://barrossoftware.com.br"));
+assert.equal(own.okCount, 6);
+assert.ok(own.items.every((i) => i.status === "ok"));
+assert.ok(own.url.startsWith("https://"));
 
 console.log(`ok: ${blocked.length} recusados, ${allowed.length} aceitos`);

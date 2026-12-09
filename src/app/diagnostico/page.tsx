@@ -19,7 +19,7 @@ export default function DiagnosticoPage() {
     <>
       <header className="px-4 pt-32 md:px-12 md:pt-44">
         <SectionLabel n="Diagnóstico grátis" label="" desc="Seis pontos, menos de um minuto." />
-        <SplitHeading as="h1" className="mt-8 text-[clamp(40px,7vw,120px)]">
+        <SplitHeading as="h1" className="mt-8 text-[31px] md:text-[clamp(40px,7vw,120px)]">
           Seu site está <em>perdendo clientes?</em>
         </SplitHeading>
         <p className="mt-8 max-w-[620px] text-[17px] leading-[1.6] font-light text-mist">

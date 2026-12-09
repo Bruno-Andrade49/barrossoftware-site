@@ -119,7 +119,7 @@ export function Work({ cases }: { cases: Case[] }) {
   }, [cases.length]);
 
   return (
-    <section ref={section} id="trabalhos" data-form="off" className="relative" aria-labelledby="trabalhos-titulo">
+    <section ref={section} id="trabalhos" data-form="off" className="relative" aria-label="Trabalhos recentes">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 -top-[30svh] -z-[1] h-[30svh] bg-gradient-to-b from-transparent to-void"
@@ -133,11 +133,10 @@ export function Work({ cases }: { cases: Case[] }) {
           ref={track}
           className="flex h-full items-center overflow-x-auto [scrollbar-width:none] motion-safe:overflow-visible [&::-webkit-scrollbar]:hidden"
         >
-          <div className="flex w-[88vw] shrink-0 flex-col justify-center px-5 md:w-[42vw] md:pr-0 md:pl-12">
+          <div className="hidden shrink-0 flex-col justify-center md:flex md:w-[42vw] md:pr-0 md:pl-12">
             <SectionLabel n="03" label="Trabalhos" desc="Sites e lojas feitos do zero." rule={false} />
             <h2
-              id="trabalhos-titulo"
-              className="mt-8 text-[clamp(44px,4.6vw,80px)] leading-[0.98] font-medium tracking-[-0.042em]"
+              className="mt-8 text-[33px] md:text-[clamp(44px,4.6vw,80px)] leading-[0.98] font-medium tracking-[-0.042em]"
             >
               Trabalhos
               <br />
@@ -159,7 +158,7 @@ export function Work({ cases }: { cases: Case[] }) {
               key={c.slug}
               data-panel
               aria-label={c.name}
-              className="flex h-full w-screen shrink-0 flex-col justify-center px-6 pt-28 pb-28 md:w-[94vw] md:flex-row md:items-center md:px-12 md:pt-24 md:pb-20"
+              className="flex h-full w-screen shrink-0 flex-col justify-center px-6 pt-[212px] pb-16 md:w-[94vw] md:flex-row md:items-center md:px-12 md:pt-24 md:pb-20"
             >
               <div className="flex w-full flex-col gap-6 md:grid md:grid-cols-12 md:items-center md:gap-12">
                 <div className="relative md:col-span-8">
@@ -168,7 +167,7 @@ export function Work({ cases }: { cases: Case[] }) {
                   </div>
                   <div
                     data-phone
-                    className="mx-auto h-[min(42svh,400px)] w-fit drop-shadow-[0_30px_50px_rgb(0_0_0/0.7)] md:absolute md:-right-6 md:-bottom-12 md:mx-0 md:h-[80%]"
+                    className="mx-auto h-[min(36svh,400px)] w-fit drop-shadow-[0_30px_50px_rgb(0_0_0/0.7)] md:absolute md:-right-6 md:-bottom-12 md:mx-0 md:h-[80%]"
                   >
                     <ProjectClip item={c} variant="mobile" className="h-full" />
                   </div>
@@ -178,7 +177,7 @@ export function Work({ cases }: { cases: Case[] }) {
                   <p className="mono-label flex items-center gap-3 text-carmim-light">
                     ({pad(i + 1)}/{pad(cases.length)})<span className="text-ash">{c.type} · {c.year}</span>
                   </p>
-                  <h3 className="mt-3 text-[clamp(32px,3.4vw,58px)] leading-[0.95] font-medium tracking-[-0.04em] md:mt-4">
+                  <h3 className="mt-3 text-[24px] md:text-[clamp(32px,3.4vw,58px)] leading-[0.95] font-medium tracking-[-0.04em] md:mt-4">
                     {c.name}
                   </h3>
                   <p className="mt-3 line-clamp-2 max-w-[400px] text-[15px] leading-[1.55] font-light text-mist md:mt-6 md:line-clamp-none md:text-[16px] md:leading-[1.6]">
@@ -205,7 +204,7 @@ export function Work({ cases }: { cases: Case[] }) {
 
           <div className="flex w-[88vw] shrink-0 flex-col justify-center px-6 md:w-[40vw] md:px-12">
             <p className="mono-label text-carmim-light">Próximo projeto</p>
-            <p className="mt-4 text-[clamp(44px,4vw,68px)] leading-[1] font-medium tracking-[-0.05em] [font-family:var(--font-display)]">
+            <p className="mt-4 text-[33px] md:text-[clamp(44px,4vw,68px)] leading-[1] font-medium tracking-[-0.05em] [font-family:var(--font-display)]">
               O seu<span className="text-carmim">.</span>
             </p>
             <div className="mt-8">
@@ -214,6 +213,13 @@ export function Work({ cases }: { cases: Case[] }) {
               </Link>
             </div>
           </div>
+        </div>
+
+        <div className="pointer-events-none absolute inset-x-6 top-[112px] z-10 md:hidden">
+          <SectionLabel n="03" label="Trabalhos" desc="Sites e lojas feitos do zero." rule={false} />
+          <h2 className="mt-3 text-[24px] leading-[1.05] font-medium tracking-[-0.042em]">
+            Trabalhos recentes<span className="text-carmim">.</span>
+          </h2>
         </div>
 
         <div

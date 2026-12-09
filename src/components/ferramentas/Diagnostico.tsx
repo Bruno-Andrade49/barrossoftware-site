@@ -12,7 +12,7 @@ const STATUS: Record<Status, { icon: string; label: string; color: string }> = {
   ok: { icon: "✓", label: "Tudo certo", color: "text-emerald-500" },
   atencao: { icon: "!", label: "Atenção", color: "text-amber-500" },
   problema: { icon: "✕", label: "Problema", color: "text-carmim-light" },
-  neutro: { icon: "–", label: "Não deu para medir agora", color: "text-ash" },
+  neutro: { icon: "?", label: "Não deu para medir agora", color: "text-ash" },
 };
 
 const field =
@@ -148,7 +148,7 @@ export function Diagnostico() {
           <div className="flex flex-col gap-8">
             <div className="rounded-[24px] border border-white/10 bg-surface p-6 md:p-8">
               <p className="mono-label text-ash break-all">{result.url}</p>
-              <p className="display mt-3 text-[clamp(32px,5vw,56px)] leading-[1.05] text-bone">{result.okCount} de 6 pontos ok</p>
+              <p className="display mt-3 text-[24px] md:text-[clamp(32px,5vw,56px)] leading-[1.05] text-bone">{result.okCount} de 6 pontos ok</p>
               <div className="mt-5 h-2 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
                 <div className="h-full rounded-full bg-carmim transition-[width] duration-700" style={{ width: `${(result.okCount / 6) * 100}%` }} />
               </div>

@@ -37,7 +37,7 @@ export function ContactCTA() {
 
         <h2
           id="contato-titulo"
-          className="mt-10 text-[clamp(52px,8.4vw,148px)] leading-[0.92] font-medium tracking-[-0.05em]"
+          className="mt-10 text-[40px] md:text-[clamp(52px,8.4vw,148px)] leading-[0.92] font-medium tracking-[-0.05em]"
         >
           Vamos construir
           <br />o seu<span className="text-carmim">?</span>
@@ -56,11 +56,11 @@ export function ContactCTA() {
             onClick={copy}
             className="glass-chip mono-label inline-flex items-center justify-center gap-2 rounded-full px-5 py-[17px] text-ash hover:text-bone sm:py-[15px]"
           >
-            {copied ? "E-mail copiado ✓" : site.contact.email}
+            {copied ? "Email copiado ✓" : site.contact.email}
           </button>
         </div>
         <p className="sr-only" aria-live="polite">
-          {copied ? "E-mail copiado" : ""}
+          {copied ? "Email copiado" : ""}
         </p>
 
         <div className="mt-14 w-full max-w-[860px]">

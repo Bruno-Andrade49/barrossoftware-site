@@ -95,8 +95,8 @@ const nodes = [
     icon: icon(<path d="M4 5v14M7 5v14M11 5v14M14 5v14M17 5v14M20 5v14" />),
   },
   {
-    name: "Relatório por e-mail",
-    text: "Resumo do dia no seu e-mail, toda noite.",
+    name: "Relatório por email",
+    text: "Resumo do dia no seu email, toda noite.",
     event: "22:05 · Resumo do dia enviado",
     icon: icon(
       <>
@@ -137,7 +137,7 @@ export function Integrations() {
     >
       <div className="mx-auto max-w-[1100px]">
         <SectionLabel n="03" label="Integrações" desc="O que dá para ligar ao seu sistema." />
-        <SplitHeading id="integracoes-titulo" className="mt-8 text-[clamp(36px,5vw,80px)]">
+        <SplitHeading id="integracoes-titulo" className="mt-8 text-[28px] md:text-[clamp(36px,5vw,80px)]">
           Conecta com o que você <em>já usa</em>.
         </SplitHeading>
         <p className="mt-8 max-w-[560px] text-[17px] leading-[1.6] font-light text-mist">
@@ -195,7 +195,7 @@ export function Integrations() {
             <span className="grid size-12 place-items-center rounded-full border border-carmim text-carmim-light">
               {cur.icon}
             </span>
-            <h3 className="display mt-5 text-[26px] text-bone">{cur.name}</h3>
+            <h3 className="display mt-5 text-[20px] md:text-[26px] text-bone">{cur.name}</h3>
             <p className="mt-3 text-[16px] leading-[1.55] font-light text-mist">{cur.text}</p>
             <p className="mono-label mt-6 border-t border-white/10 pt-4 text-ash">
               <span className="text-carmim-light">Exemplo</span>

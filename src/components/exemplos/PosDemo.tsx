@@ -243,7 +243,7 @@ export function PosDemo() {
     <section id="sistema" className="scroll-mt-20 px-4 py-20 md:px-12 md:py-28" aria-labelledby="sistema-titulo">
       <Reveal className="flex flex-col">
         <SectionLabel n="02" label="Caixa e estoque" desc="O painel da Doce Fornada, com dados fictícios." />
-        <SplitHeading id="sistema-titulo" className="mt-8 text-[clamp(36px,5vw,80px)]">
+        <SplitHeading id="sistema-titulo" className="mt-8 text-[28px] md:text-[clamp(36px,5vw,80px)]">
           Cada venda baixa o estoque <em>sozinha.</em>
         </SplitHeading>
         <p className="mt-8 max-w-[560px] text-[17px] leading-[1.6] font-light text-mist">
@@ -260,7 +260,7 @@ export function PosDemo() {
             <div className="flex flex-col gap-6">
               <div>
                 <h3 className="mono-label text-carmim-light">Caixa do dia</h3>
-                <p className="display mt-2 text-[clamp(40px,6vw,64px)] text-bone" aria-label={money(s.cash.total)}>
+                <p className="display mt-2 text-[31px] md:text-[clamp(40px,6vw,64px)] text-bone" aria-label={money(s.cash.total)}>
                   {money(shownTotal)}
                 </p>
               </div>
@@ -352,7 +352,7 @@ export function PosDemo() {
                             aria-label={`Remover ${p.name}`}
                             className="mono-label grid size-11 place-items-center rounded-full border border-white/15 text-ash transition-colors hover:text-bone disabled:opacity-30"
                           >
-                            −
+                            <span aria-hidden="true" className="block h-px w-3 bg-current" />
                           </button>
                           <span className="mono-label w-8 text-center text-bone" aria-label={`Quantidade: ${qty}`}>
                             {qty}
