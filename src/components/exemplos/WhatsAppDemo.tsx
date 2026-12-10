@@ -149,6 +149,7 @@ export function WhatsAppDemo() {
     setCount(0);
     setUnread(false);
     setAway(false);
+    seen.current = 0;
     toBottom(false);
     setRun((r) => r + 1);
   };
@@ -292,7 +293,7 @@ export function WhatsAppDemo() {
                 >
                   <span className="relative grid size-9 place-items-center rounded-full border border-white/15 bg-surface/90 text-carmim-light backdrop-blur">
                     <span aria-hidden="true">↓</span>
-                    {unread && <span aria-hidden="true" className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-carmim" />}
+                    {unread && <span aria-hidden="true" className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-carmim ring-2 ring-void" />}
                   </span>
                 </button>
               )}

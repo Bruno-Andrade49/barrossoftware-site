@@ -233,7 +233,7 @@ export function Integrations() {
                 >
                   {n.icon}
                 </span>
-                <span className={`mono-label text-[10px] leading-[1.3] ${sel === i ? "text-bone" : "text-ash"}`}>{n.name}</span>
+                <span className={`mono-label rounded bg-void px-1 text-[10px] leading-[1.3] ${sel === i ? "text-bone" : "text-ash"}`}>{n.name}</span>
               </button>
             ))}
           </div>
