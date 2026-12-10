@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { getLenis } from "@/lib/lenis";
 import { scrollProgress } from "@/lib/scroll-progress";
 
@@ -9,7 +10,9 @@ const CIRCUMFERENCE = 2 * Math.PI * 22.5;
 export function BackToTop() {
   const [past, setPast] = useState(false);
   const [formInView, setFormInView] = useState(false);
+  const [streetInView, setStreetInView] = useState(false);
   const arc = useRef<SVGCircleElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     let frame = 0;
@@ -37,7 +40,15 @@ export function BackToTop() {
     const io = new IntersectionObserver(([e]) => setFormInView(e.isIntersecting), { rootMargin: "0px 0px -80px 0px" });
     io.observe(form);
     return () => io.disconnect();
-  }, []);
+  }, [pathname]);
+
+  useEffect(() => {
+    const stage = document.querySelector("[data-street-stage]");
+    if (!stage) return;
+    const io = new IntersectionObserver(([e]) => setStreetInView(e.isIntersecting), { threshold: 0.3 });
+    io.observe(stage);
+    return () => io.disconnect();
+  }, [pathname]);
 
   const go = () => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -48,7 +59,7 @@ export function BackToTop() {
     if (window.location.hash) history.replaceState(history.state, "", window.location.pathname + window.location.search);
   };
 
-  const shown = past && !formInView;
+  const shown = past && !formInView && !streetInView;
 
   return (
     <div

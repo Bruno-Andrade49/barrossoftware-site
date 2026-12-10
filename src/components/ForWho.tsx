@@ -101,7 +101,7 @@ function ShopSvg({ seg }: { seg: Segment }) {
   return (
     <svg viewBox="0 0 260 300" className="absolute inset-0 size-full overflow-visible" aria-hidden="true">
       <rect x="18" y="64" width="224" height="8" className="shop-line" />
-      <path d="M30 72V299M230 72V299" className="shop-line" />
+      <path d="M30 72V300M230 72V300" className="shop-line" />
       <rect x="44" y="82" width="172" height="34" rx="3" className="shop-sign" />
       <text
         x={shifted ? 150 : 130}
@@ -126,11 +126,11 @@ function ShopSvg({ seg }: { seg: Segment }) {
 
 function Chat({ seg }: { seg: Segment }) {
   return (
-    <div className="chat-card absolute bottom-[calc(100%-52px)] left-1/2 z-10 w-[240px] -translate-x-1/2 rounded-2xl border border-white/10 bg-void/70 p-3 backdrop-blur-md md:bottom-[calc(100%-66px)] md:w-[280px]">
+    <div className="chat-card absolute bottom-[calc(100%-var(--co))] left-1/2 z-10 w-[var(--cw)] -translate-x-1/2 rounded-2xl border border-white/10 bg-void/70 p-3 backdrop-blur-md">
       <p className="mono-label border-b border-white/10 pb-2 text-ash">WhatsApp · 23:47</p>
       <div className="flex flex-col gap-2 pt-3">
         <p
-          className="chat-in ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-carmim px-3 py-2 text-[14px] leading-[1.4] text-white"
+          className="chat-in ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-carmim px-3 py-2 text-[length:var(--ct)] leading-[1.4] text-white"
           style={{ "--d": "0.1s" } as CSSProperties}
         >
           {seg.client}
@@ -142,7 +142,7 @@ function Chat({ seg }: { seg: Segment }) {
             <i />
           </p>
           <p
-            className="chat-in glass-chip col-start-1 row-start-1 mr-auto max-w-[85%] rounded-2xl rounded-bl-sm px-3 py-2 text-[14px] leading-[1.4] text-bone"
+            className="chat-in glass-chip col-start-1 row-start-1 mr-auto max-w-[85%] rounded-2xl rounded-bl-sm px-3 py-2 text-[length:var(--ct)] leading-[1.4] text-bone"
             style={{ "--d": "1.1s" } as CSSProperties}
           >
             {seg.robot}
@@ -188,16 +188,36 @@ function Lot({ lit }: { lit: boolean }) {
       <Link href="/exemplos" className="mono-label inline-flex min-h-11 items-center text-ash underline-offset-4 transition-colors hover:text-bone hover:underline">
         Ver exemplos funcionando
       </Link>
-      <svg viewBox="0 0 300 150" className="h-[150px] w-[300px] overflow-visible md:h-[180px] md:w-[360px]" aria-hidden="true">
-        <path d="M14 100V149M44 100V149M74 100V149" className="shop-line" />
-        <path d="M8 112H80M8 132H80" className="shop-line" />
+      <svg viewBox="0 0 300 150" className="h-[150px] w-[300px] overflow-visible md:h-[193px] md:w-[386px]" aria-hidden="true">
+        <path d="M10 80V150M29 80V150M48 80V150M67 80V150M86 80V150" className="shop-line" />
+        <path d="M6 100H90M6 128H90" className="shop-line" />
         <rect x="100" y="30" width="190" height="52" rx="3" className="shop-sign" />
         <text x="195" y="60" textAnchor="middle" className="shop-name text-[11px] md:text-[9.75px] [font-family:var(--font-mono)]">
           SEU NEGÓCIO AQUI
         </text>
-        <path d="M130 82V149M260 82V149" className="shop-line" />
+        <path d="M130 82V150M260 82V150" className="shop-line" />
       </svg>
     </div>
+  );
+}
+
+function StreetHeader() {
+  return (
+    <>
+      <SectionLabel n="03" label="Para quem" desc="Negócios que a gente atende." />
+      <h2 className="display text-heading-lg mt-8">
+        <span className="block">Uma rua inteira</span>
+        <span className="block text-carmim">atendendo sozinha.</span>
+      </h2>
+      <p className="mt-8 max-w-[460px] text-body font-light text-mist">
+        Barbearia, farmácia, padaria, academia. A porta fecha, o WhatsApp continua respondendo, a agenda enche e o estoque se ajeita sozinho.
+      </p>
+      <p className="mono-label mt-6 flex items-center gap-2 text-ash">
+        <span aria-hidden="true">→</span>
+        <span className="md:hidden">Role para andar pela rua</span>
+        <span className="hidden md:inline">Role para descer a rua</span>
+      </p>
+    </>
   );
 }
 
@@ -207,6 +227,7 @@ export function ForWho() {
   const track = useRef<HTMLDivElement>(null);
   const counter = useRef<HTMLSpanElement>(null);
   const label = useRef<HTMLSpanElement>(null);
+  const progress = useRef<HTMLDivElement>(null);
   const lit = reduced ? "true" : "false";
 
   useIdleEffect(() => {
@@ -224,8 +245,11 @@ export function ForWho() {
       if (i === current) return;
       stops.forEach((s, k) => s.setAttribute("data-lit", k === i ? "true" : "false"));
       current = i;
-      if (counter.current) counter.current.textContent = pad(Math.min(i + 1, LOT));
-      if (label.current) label.current.textContent = i < LOT ? segments[i].sign : "SEU NEGÓCIO AQUI";
+      if (progress.current) progress.current.style.opacity = i < LOT ? "1" : "0";
+      if (i < LOT) {
+        if (counter.current) counter.current.textContent = pad(i + 1);
+        if (label.current) label.current.textContent = segments[i].sign;
+      }
     };
     const ctx = gsap.context(() => {
       measure();
@@ -268,28 +292,18 @@ export function ForWho() {
   }, [reduced]);
 
   return (
-    <section id="para-quem" data-form="drift" aria-labelledby="para-quem-titulo" className="py-24 md:py-36">
-      <div className="px-4 md:px-12">
-        <SectionLabel n="03" label="Para quem" desc="Negócios que a gente atende." />
-        <h2 id="para-quem-titulo" className="display text-heading-lg mt-8">
-          <span className="block">Uma rua inteira</span>
-          <span className="block text-carmim">atendendo sozinha.</span>
-        </h2>
-        <p className="mt-8 max-w-[460px] text-body font-light text-mist">
-          Barbearia, farmácia, padaria, academia. A porta fecha, o WhatsApp continua respondendo, a agenda enche e o estoque se ajeita sozinho.
-        </p>
-        <p className="mono-label mt-6 flex items-center gap-2 text-ash">
-          <span aria-hidden="true">→</span>
-          <span className="md:hidden">Role para andar pela rua</span>
-          <span className="hidden md:inline">Role para descer a rua</span>
-        </p>
+    <section id="para-quem" data-form="off" aria-label="Uma rua inteira atendendo sozinha" className="py-24 md:py-36">
+      <div className="px-4 md:px-12 lg:hidden">
+        <StreetHeader />
       </div>
 
-      <div ref={stage} className="relative mt-10 h-[var(--h)] overflow-hidden [--g:0.25] md:[--g:0.22]"
+      <div ref={stage} data-street-stage
+        className="street relative mt-10 h-[var(--h)] overflow-hidden [--g:0.25] md:[--g:0.22]"
         style={{ "--h": "max(100svh, 560px)" } as CSSProperties}>
         {!reduced && (
           <div
-            className="mono-label pointer-events-none absolute inset-x-4 top-[88px] z-10 flex items-center gap-4 text-ash md:inset-x-12 md:top-24"
+            ref={progress}
+            className="mono-label pointer-events-none absolute inset-x-4 top-[88px] z-10 flex items-center gap-4 text-ash transition-opacity duration-200 md:inset-x-12 md:top-24 lg:top-auto lg:bottom-6"
             aria-hidden="true"
           >
             <span className="text-bone tabular-nums">
@@ -305,16 +319,19 @@ export function ForWho() {
         >
           <div
             ref={track}
-            className="relative flex h-full w-max items-end pr-[calc(50vw-160px)] pb-[calc(var(--h)*var(--g))] pl-[calc(50vw-130px)] md:pr-[calc(50vw-210px)] md:pl-[calc(50vw-160px)]"
+            className="relative flex h-full w-max items-end pr-[calc(50vw-160px)] pb-[calc(var(--h)*var(--g))] pl-[calc(50vw-var(--sw)/2)] md:pr-[calc(50vw-210px)] md:pl-[calc(35vw-var(--sw)/2)] lg:pl-12"
           >
             <div aria-hidden="true" className="absolute inset-x-0 bottom-[calc(var(--h)*var(--g))] h-px bg-bone/15" />
             <div aria-hidden="true" className="absolute inset-x-0 bottom-[calc(var(--h)*var(--g)-10px)] border-t border-dashed border-bone/10" />
+            <div className="mr-[4vw] hidden w-[26vw] max-w-[440px] shrink-0 flex-col self-center lg:flex">
+              <StreetHeader />
+            </div>
             {segments.map((seg, i) => (
               <div key={seg.id} className="contents">
                 <div
                   data-stop
                   data-lit={i === 0 && !reduced ? "true" : lit}
-                  className="shop relative h-[300px] w-[260px] shrink-0 snap-center md:h-[360px] md:w-[320px]"
+                  className="shop relative h-[var(--sh)] w-[var(--sw)] shrink-0 snap-center"
                 >
                   <ShopSvg seg={seg} />
                   <Chat seg={seg} />
@@ -342,7 +359,7 @@ export function ForWho() {
         ))}
       </ul>
 
-      <p className="mono-label mt-8 px-4 text-ash md:px-12">Exemplos ilustrativos. Os nomes dos negócios são fictícios.</p>
+      <p className="mono-label mt-8 px-4 text-ash md:px-12">Exemplos ilustrativos.</p>
     </section>
   );
 }

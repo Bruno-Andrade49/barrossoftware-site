@@ -59,14 +59,14 @@ export type Segment = {
 };
 
 export const segments: readonly Segment[] = [
-  { id: "barbearia", sign: "BARBEARIA DO ZÉ", client: "Tem horário amanhã às 15h?", robot: "Tem sim! Prefere com o Lucas ou com o Rafa?", tags: ["AGENDA NO WHATSAPP", "LEMBRETE DO HORÁRIO", "CARTÃO FIDELIDADE"] },
-  { id: "farmacia", sign: "FARMÁCIA BEM ESTAR", client: "Vocês têm dipirona gotas?", robot: "Temos! Entrega em 30 minutos ou retirada amanhã?", tags: ["PEDIDO COM RECEITA", "AVISO DE RECOMPRA", "ESTOQUE COM VALIDADE"] },
-  { id: "padaria", sign: "PADARIA PÃO QUENTE", client: "Quero um bolo de ninho para sábado", robot: "Anotado! O sinal pode ser no Pix.", tags: ["ENCOMENDA COM PIX", "CARDÁPIO DO DIA", "ESTOQUE AUTOMÁTICO"] },
-  { id: "clinica", sign: "CLÍNICA VIDA", client: "Queria marcar com a dermatologista", robot: "Tenho terça às 9h ou quinta às 14h.", tags: ["MARCAÇÃO ONLINE", "CONFIRMAÇÃO AUTOMÁTICA", "MENOS FALTAS"] },
-  { id: "petshop", sign: "PET AMIGO", client: "Tem banho e tosa sábado de manhã?", robot: "Tem às 9h! Te aviso quando o pet ficar pronto.", tags: ["BANHO E TOSA", "LEMBRETE DE VACINA", "LOJA ONLINE"] },
-  { id: "restaurante", sign: "SABOR DA TERRA", client: "Me vê 2 X tudo e uma coca", robot: "Fechado! Total R$ 42,00. Pix ou dinheiro?", tags: ["PEDIDO SEM TAXA", "COMANDA NA COZINHA", "RELATÓRIO DE VENDAS"] },
-  { id: "loja-roupas", sign: "LOJA ESTILO", client: "Chegou a blusa preta no M?", robot: "Chegou hoje! Separo uma para você?", tags: ["CATÁLOGO ONLINE", "AVISO DE REPOSIÇÃO", "INSTAGRAM INTEGRADO"] },
-  { id: "academia", sign: "ACADEMIA FORÇA", client: "Quanto é a mensalidade?", robot: "R$ 89,90. Quer marcar uma aula experimental?", tags: ["COBRANÇA NO PIX", "AVISO PARA QUEM SUMIU", "TREINO NO CELULAR"] },
+  { id: "barbearia", sign: "BARBEARIA", client: "Tem horário amanhã às 15h?", robot: "Tem sim! Prefere com o Lucas ou com o Rafa?", tags: ["AGENDA NO WHATSAPP", "LEMBRETE DO HORÁRIO", "CARTÃO FIDELIDADE"] },
+  { id: "farmacia", sign: "FARMÁCIA", client: "Vocês têm dipirona gotas?", robot: "Temos! Entrega em 30 minutos ou retirada amanhã?", tags: ["PEDIDO COM RECEITA", "AVISO DE RECOMPRA", "ESTOQUE COM VALIDADE"] },
+  { id: "padaria", sign: "PADARIA", client: "Quero um bolo de ninho para sábado", robot: "Anotado! O sinal pode ser no Pix.", tags: ["ENCOMENDA COM PIX", "CARDÁPIO DO DIA", "ESTOQUE AUTOMÁTICO"] },
+  { id: "clinica", sign: "CLÍNICA", client: "Queria marcar com a dermatologista", robot: "Tenho terça às 9h ou quinta às 14h.", tags: ["MARCAÇÃO ONLINE", "CONFIRMAÇÃO AUTOMÁTICA", "MENOS FALTAS"] },
+  { id: "petshop", sign: "PET SHOP", client: "Tem banho e tosa sábado de manhã?", robot: "Tem às 9h! Te aviso quando o pet ficar pronto.", tags: ["BANHO E TOSA", "LEMBRETE DE VACINA", "LOJA ONLINE"] },
+  { id: "restaurante", sign: "RESTAURANTE", client: "Me vê 2 X tudo e uma coca", robot: "Fechado! Total R$ 42,00. Pix ou dinheiro?", tags: ["PEDIDO SEM TAXA", "COMANDA NA COZINHA", "RELATÓRIO DE VENDAS"] },
+  { id: "loja-roupas", sign: "LOJA DE ROUPAS", client: "Chegou a blusa preta no M?", robot: "Chegou hoje! Separo uma para você?", tags: ["CATÁLOGO ONLINE", "AVISO DE REPOSIÇÃO", "INSTAGRAM INTEGRADO"] },
+  { id: "academia", sign: "ACADEMIA", client: "Quanto é a mensalidade?", robot: "R$ 89,90. Quer marcar uma aula experimental?", tags: ["COBRANÇA NO PIX", "AVISO PARA QUEM SUMIU", "TREINO NO CELULAR"] },
 ];
 
 export const founder = {

@@ -620,3 +620,11 @@ html.theme-fade, html.theme-fade * {
   .shop[data-lit="true"] .chat-in { animation: none; opacity: 1; }
   .chat-typing { display: none; }
 }
+
+.street { --sw: 260px; --sh: 300px; --cw: 240px; --co: 52px; --ct: 14px; }
+@media (min-width: 768px) {
+  .street { --sw: 320px; --sh: 360px; --cw: 280px; --co: 66px; }
+}
+@media (max-height: 760px) {
+  .street { --sw: 220px; --sh: 255px; --cw: 220px; --co: 44px; --ct: 13px; }
+}
