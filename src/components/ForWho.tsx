@@ -171,16 +171,16 @@ function Cards({ seg }: { seg: Segment }) {
         </div>
       </div>
       <span aria-hidden="true" className="panel-link absolute top-[58px] left-full hidden w-8 border-t border-dashed border-carmim/40 md:block" />
-      <div className={`panel-card ${box} md:absolute md:top-6 md:left-[calc(100%+32px)] md:w-[260px]`}>
-        <p className="mono-label flex items-start gap-2 border-b border-white/10 pb-2 text-ash">
+      <div className={`panel-card ${box} md:absolute md:bottom-0 md:left-[calc(100%+32px)] md:w-[260px]`}>
+        <p className="mono-label flex items-start gap-2 max-[399px]:tracking-[0.06em] border-b border-white/10 pb-2 text-ash">
           <span className="sys-dot mt-[3px] size-1.5 shrink-0 rounded-full bg-carmim" />
-          <span>Sistema · {seg.panel.title}</span>
+          <span className="text-balance">Sistema · {seg.panel.title}</span>
         </p>
         <ul className="flex flex-col gap-1 pt-2 text-[length:var(--rt)] text-bone/80">
           {seg.panel.rows.map((row, i) => (
             <li
               key={row}
-              className={`block min-h-7 truncate rounded-sm py-[5px] pr-1 pl-2 leading-[18px] ${i === seg.panel.hot ? "row-hot" : ""}`}
+              className={`block min-h-7 rounded-sm py-[5px] pr-1 pl-2 leading-[18px] ${i === seg.panel.hot ? "row-hot" : ""}`}
             >
               <Cells text={row} />
             </li>
