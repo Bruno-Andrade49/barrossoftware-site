@@ -157,7 +157,7 @@ export function Nav() {
         data-lenis-prevent
         className="invisible fixed inset-0 z-40 overflow-y-auto overscroll-contain scroll-pt-24 bg-void lg:hidden"
       >
-        <div className="relative flex min-h-full flex-col justify-between px-6 pt-28 pb-[calc(28px+env(safe-area-inset-bottom))]">
+        <div className="relative flex min-h-full flex-col justify-between gap-12 px-6 pt-28 [@media(max-height:700px)]:pt-24 pb-[calc(28px+env(safe-area-inset-bottom))]">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_45%_at_100%_100%,rgb(200_16_46/0.2),transparent_70%),radial-gradient(60%_35%_at_0%_0%,rgb(200_16_46/0.08),transparent_70%)]"
@@ -172,7 +172,7 @@ export function Nav() {
                 aria-current={item.href === pathname ? "page" : undefined}
                 className="group block overflow-hidden border-b border-white/10"
               >
-                <span data-menu-item className="flex items-center gap-4 py-5">
+                <span data-menu-item className="flex items-center gap-4 py-5 [@media(max-height:700px)]:py-4">
                   <span className="mono-label w-6 text-carmim-light">0{i + 1}</span>
                   <span className="flex-1 text-[29px] md:text-[clamp(38px,11vw,52px)] leading-none font-medium tracking-[-0.045em] [font-family:var(--font-display)]">
                     {item.label}
@@ -185,7 +185,7 @@ export function Nav() {
             ))}
           </nav>
 
-          <div data-menu-foot className="relative flex flex-col gap-5">
+          <div data-menu-foot className="relative flex flex-col gap-5 [@media(max-height:700px)]:gap-4">
             <p className="mono-label text-ash">Tem um projeto em mente?</p>
             <a
               href={whatsappUrl}

@@ -145,6 +145,24 @@ function Cells({ text }: { text: string }) {
   );
 }
 
+function Dots() {
+  return (
+    <div className="card-dots relative mx-auto mt-1 h-2 w-[88px] md:hidden">
+      {(["chat", "panel"] as const).map((v, i) => (
+        <button
+          key={v}
+          type="button"
+          data-dot={v}
+          aria-label={v === "chat" ? "Ver a conversa" : "Ver o sistema"}
+          className={`absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center ${i === 0 ? "left-0" : "right-0"}`}
+        >
+          <span className="dot size-2 rounded-full bg-white/30 transition-colors" />
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function Cards({ seg }: { seg: Segment }) {
   const box = "rounded-2xl border border-white/10 bg-void/70 p-3 backdrop-blur-md col-start-1 row-start-1";
   return (
@@ -172,6 +190,7 @@ function Cards({ seg }: { seg: Segment }) {
             </p>
           </div>
         </div>
+        <Dots />
       </div>
       <span aria-hidden="true" className="panel-link absolute top-[58px] left-full hidden w-8 border-t border-dashed border-carmim/40 md:block" />
       <div className={`panel-card ${box} md:absolute md:bottom-0 md:left-[calc(100%+32px)] md:w-[260px]`}>
@@ -189,13 +208,7 @@ function Cards({ seg }: { seg: Segment }) {
             </li>
           ))}
         </ul>
-      </div>
-      <div className="card-dots absolute top-full left-1/2 -mt-3 flex -translate-x-1/2">
-        {(["chat", "panel"] as const).map((v) => (
-          <button key={v} type="button" data-dot={v} aria-label={v === "chat" ? "Ver a conversa" : "Ver o sistema"} className="grid size-11 place-items-center">
-            <span className="dot size-2 rounded-full bg-bone/45 transition-colors" />
-          </button>
-        ))}
+        <Dots />
       </div>
     </div>
   );

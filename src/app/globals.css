@@ -562,7 +562,7 @@ html.theme-fade, html.theme-fade * {
 }
 .shop[data-lit="true"] .shop-glow-a { fill: rgb(200 16 46 / 0.12); }
 .shop[data-lit="true"] .shop-glow-b { fill: color-mix(in oklab, var(--color-bone) 6%, transparent); }
-.shop[data-lit="true"] .shop-obj { stroke: var(--color-carmim-light); }
+.shop[data-lit="true"] .shop-obj { stroke: var(--color-carmim); }
 .shop[data-lit="true"] .pole-run { animation: pole-run 0.8s linear infinite; }
 .shop[data-lit="true"] .heart-beat { animation: heart-beat 0.9s ease-in-out infinite; }
 .shop[data-lit="true"] .pulse-line { animation: pulse-line 1.6s linear infinite; }
@@ -629,16 +629,15 @@ html.theme-fade, html.theme-fade * {
   .street { --sw: 220px; --sh: 255px; --cw: 240px; --co: 32px; --ct: 13px; }
 }
 @media (max-height: 700px) and (max-width: 767px) {
-  .street { --sw: 176px; --sh: 202px; --cw: 214px; --co: 28px; --ct: 12px; --g: 0.29; --pt: 74px; }
+  .street { --sw: 168px; --sh: 192px; --cw: 214px; --co: 24px; --ct: 12px; --g: 0.275; --pt: 74px; }
 }
 @media (max-height: 760px) and (min-width: 768px) {
   .street { --co: 44px; --cw: 280px; }
 }
 .panel-card { opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity 0.35s, transform 0.35s; }
-.card-dots { opacity: 0; pointer-events: none; transition: opacity 0.3s; }
-.shop[data-lit="true"] .card-dots { opacity: 1; pointer-events: auto; }
+.shop:not([data-lit="true"]) .card-dots { pointer-events: none; }
 .shop[data-view="panel"] [data-dot="panel"] .dot,
-.shop:not([data-view="panel"]) [data-dot="chat"] .dot { background: var(--color-carmim-light); }
+.shop:not([data-view="panel"]) [data-dot="chat"] .dot { background: var(--color-carmim); }
 .sys-dot { animation: sys-dot 1.4s ease-in-out infinite; }
 .row-hot {
   border-left: 2px solid var(--color-carmim);
