@@ -200,16 +200,12 @@ export function CodeRain() {
     <section ref={section} aria-label="O que fazemos" className="relative">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-[24svh] -z-[1] h-[24svh] bg-gradient-to-b from-transparent to-void"
-      />
-      <div
-        aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 -bottom-[36svh] -z-[1] h-[36svh] bg-gradient-to-t from-transparent via-void/70 to-void"
       />
       <p className="sr-only">{ITEMS.join(", ")}</p>
       <div
         ref={stage}
-        className="relative isolate h-[100svh] min-h-[480px] overflow-hidden bg-void"
+        className="relative isolate h-[100svh] min-h-[480px] overflow-hidden bg-[linear-gradient(to_bottom,transparent,var(--color-void)_28%)]"
       >
         <canvas
           ref={canvas}
