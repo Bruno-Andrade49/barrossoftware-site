@@ -288,7 +288,22 @@ export function ForWho() {
     const distance = () => Math.max(0, t.scrollWidth - window.innerWidth);
     const stopPoints = () => {
       const d = distance() || 1;
-      return centers.map((c) => Math.min(1, Math.max(0, (c - window.innerWidth / 2) / d)));
+      const out = centers.map((c) => Math.min(1, Math.max(0, (c - window.innerWidth / 2) / d)));
+      const n = out.length;
+      let a = 1;
+      while (a < n && out[a] <= 0.0001) a++;
+      if (a > 1 && a < n) {
+        const hi = out[a];
+        for (let i = 1; i < a; i++) out[i] = (hi * i) / a;
+      }
+      let b = n - 2;
+      while (b >= 0 && out[b] >= 0.9999) b--;
+      if (b >= 0 && b < n - 2) {
+        const lo = out[b];
+        const m = n - 1 - b;
+        for (let j = 1; j <= m; j++) out[b + j] = lo + ((1 - lo) * j) / m;
+      }
+      return out;
     };
     const nearest = (v: number) => {
       const points = stopPoints();
@@ -300,8 +315,11 @@ export function ForWho() {
     };
     let timer = 0;
     let anchor = 0;
+    let startV = 0;
+    let pin: ScrollTrigger | undefined;
     const onStart = () => {
       anchor = Math.max(0, current);
+      startV = pin?.progress ?? 0;
     };
     ScrollTrigger.addEventListener("scrollStart", onStart);
     const setView = (i: number, view: string, hold: number) => {
@@ -334,7 +352,7 @@ export function ForWho() {
     const ctx = gsap.context(() => {
       measure();
       setLit(0);
-      gsap.to(t, {
+      const tween = gsap.to(t, {
         x: () => -distance(),
         ease: "none",
         scrollTrigger: {
@@ -346,7 +364,10 @@ export function ForWho() {
           snap: {
             snapTo: (v: number) => {
               const points = stopPoints();
-              const n = nearest(v);
+              let n = nearest(v);
+              const dir = Math.abs(v - startV) > 0.003 ? Math.sign(v - startV) : 0;
+              if (dir > 0 && points[n] < v - 0.0001) n = Math.min(points.length - 1, n + 1);
+              if (dir < 0 && points[n] > v + 0.0001) n = Math.max(0, n - 1);
               if (v <= 0.001 || v >= 0.999) return points[n];
               const here = points[anchor];
               const up = points.findIndex((pt, k) => k > anchor && pt > here + 0.0001);
@@ -367,6 +388,7 @@ export function ForWho() {
           onUpdate: (self) => setLit(nearest(self.progress)),
         },
       });
+      pin = tween.scrollTrigger;
     }, st);
     return () => {
       window.clearTimeout(timer);
@@ -404,7 +426,7 @@ export function ForWho() {
         >
           <div
             ref={track}
-            className="relative flex h-full w-max items-end pr-[calc(50vw-160px)] pb-[calc(var(--h)*var(--g))] pl-[calc(50vw-var(--sw)/2)] md:pr-[calc(50vw-210px)] md:pl-[calc(max(35vw,302px)-var(--sw)/2)] lg:pl-[max(3rem,calc(50vw-720px))]"
+            className="relative flex h-full w-max items-end pr-[calc(50vw-160px)] pb-[calc(var(--h)*var(--g))] pl-[calc(50vw-var(--sw)/2)] md:pr-[calc(50vw-210px)] md:pl-[calc(max(35vw,302px)-var(--sw)/2)] lg:pl-12"
           >
             <div aria-hidden="true" className="absolute inset-x-0 bottom-[calc(var(--h)*var(--g))] h-px bg-bone/15" />
             <div aria-hidden="true" className="absolute inset-x-0 bottom-[calc(var(--h)*var(--g)-10px)] border-t border-dashed border-bone/10" />
