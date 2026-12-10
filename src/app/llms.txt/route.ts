@@ -21,7 +21,7 @@ export async function GET() {
     ...cases.map((c) => `- [${c.name}](${absolute(`/trabalhos/${c.slug}`)}): ${c.type}. ${c.description}`),
     "",
     "## Exemplos",
-    `- [Exemplos: WhatsApp e caixa e estoque](${absolute("/exemplos")}): robô de WhatsApp e sistema de caixa e estoque funcionando numa loja de exemplo, com uma seção sobre integrações (Pix, Instagram, iFood, Google Planilhas, impressora de cupom, leitor de código de barras e relatório por email).`,
+    `- [Exemplos: WhatsApp e caixa e estoque](${absolute("/exemplos")}): robô de WhatsApp e sistema de caixa e estoque funcionando numa loja de exemplo, com uma seção sobre integrações (Pix, maquininha de cartão, Instagram, iFood, Mercado Livre e Shopee, Correios e Melhor Envio, Google Agenda, Google Planilhas, impressora de cupom, leitor de código de barras e relatório por email).`,
     "",
     "## Ferramentas grátis",
     `- [Calculadora: quanto tempo o WhatsApp toma do seu negócio](${absolute("/calculadora")}): estima as horas por mês gastas respondendo WhatsApp à mão e quanto disso um robô pode assumir.`,

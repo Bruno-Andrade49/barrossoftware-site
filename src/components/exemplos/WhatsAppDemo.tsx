@@ -54,6 +54,13 @@ export function WhatsAppDemo() {
   const [run, setRun] = useState(0);
   const [count, setCount] = useState(0);
   const [typing, setTyping] = useState(false);
+  const [away, setAway] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [unread, setUnread] = useState(false);
+  const stick = useRef(true);
+  const pinned = useRef(false);
+  const seen = useRef(0);
+  const lastTop = useRef(0);
 
   useEffect(() => {
     const el = phone.current;
@@ -97,9 +104,42 @@ export function WhatsAppDemo() {
     return () => timers.forEach(clearTimeout);
   }, [started, run]);
 
-  useEffect(() => {
+  const toBottom = (smooth: boolean) => {
     const el = chat.current;
-    if (el) el.scrollTo({ top: el.scrollHeight, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    if (!el) return;
+    const instant = !smooth || prefersReducedMotion();
+    pinned.current = !instant;
+    stick.current = true;
+    el.scrollTo({ top: el.scrollHeight, behavior: instant ? "auto" : "smooth" });
+  };
+
+  const onScroll = () => {
+    const el = chat.current;
+    if (!el) return;
+    const gap = el.scrollHeight - el.clientHeight - el.scrollTop;
+    setScrolled(el.scrollTop > 0);
+    const up = el.scrollTop < lastTop.current;
+    lastTop.current = el.scrollTop;
+    if (pinned.current) {
+      if (up) pinned.current = false;
+      else if (gap > 2) return;
+      else pinned.current = false;
+    }
+    const near = gap <= 48;
+    stick.current = near;
+    setAway(!near);
+    if (near) setUnread(false);
+  };
+
+  const release = () => {
+    pinned.current = false;
+  };
+
+  useEffect(() => {
+    const arrived = count > seen.current;
+    seen.current = count;
+    if (stick.current) toBottom(true);
+    else if (arrived) setUnread(true);
   }, [count, typing]);
 
   const done = count === script.length;
@@ -107,6 +147,10 @@ export function WhatsAppDemo() {
   const restart = () => {
     setTyping(false);
     setCount(0);
+    setUnread(false);
+    setAway(false);
+    seen.current = 0;
+    toBottom(false);
     setRun((r) => r + 1);
   };
 
@@ -162,11 +206,17 @@ export function WhatsAppDemo() {
                 </span>
                 <span className="mono-label text-bone">Doce Fornada · online</span>
               </div>
+              <div className="relative min-h-0 flex-1">
               <div
                 ref={chat}
                 role="log"
+                tabIndex={0}
+                data-lenis-prevent
+                onScroll={onScroll}
+                onWheel={release}
+                onTouchStart={release}
                 aria-label="Conversa de exemplo no WhatsApp"
-                className="flex-1 overflow-hidden bg-[radial-gradient(rgb(128_128_128/0.22)_1px,transparent_1px)] bg-[size:18px_18px]"
+                className="h-full overflow-y-auto bg-[radial-gradient(rgb(128_128_128/0.22)_1px,transparent_1px)] bg-[size:18px_18px] [scrollbar-color:rgb(255_255_255/0.2)_transparent] [scrollbar-width:thin] focus-visible:outline-2 focus-visible:outline-carmim-light"
               >
                 <div className="flex min-h-full flex-col justify-end gap-2 px-3 py-4">
                 {script.slice(0, count).map((m, i) => (
@@ -223,6 +273,30 @@ export function WhatsAppDemo() {
                   </div>
                 )}
                 </div>
+              </div>
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-x-0 top-0 h-4 bg-gradient-to-b from-void to-transparent transition-opacity duration-200 ${
+                  scrolled ? "opacity-100" : "opacity-0"
+                }`}
+              />
+              {away && (
+                <button
+                  type="button"
+                  aria-label="Ver mensagens novas"
+                  onClick={() => {
+                    toBottom(true);
+                    setAway(false);
+                    setUnread(false);
+                  }}
+                  className="absolute right-3 bottom-3 z-10 grid size-11 place-items-center"
+                >
+                  <span className="relative grid size-9 place-items-center rounded-full border border-white/15 bg-surface/90 text-carmim-light backdrop-blur">
+                    <span aria-hidden="true">↓</span>
+                    {unread && <span aria-hidden="true" className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-carmim ring-2 ring-void" />}
+                  </span>
+                </button>
+              )}
               </div>
             </div>
           </div>
