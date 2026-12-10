@@ -38,8 +38,6 @@ export function Hero() {
   const footer = useRef<HTMLDivElement>(null);
 
   const countEl = useRef<HTMLElement>(null);
-  const countMobile = useRef<HTMLElement>(null);
-  const stateMobile = useRef<HTMLElement>(null);
   const xyEl = useRef<HTMLElement>(null);
   const stateEl = useRef<HTMLElement>(null);
   const fpsEl = useRef<HTMLElement>(null);
@@ -49,8 +47,8 @@ export function Hero() {
     if (xyEl.current) xyEl.current.textContent = `X ${fmtAxis(s.x)}  Y ${fmtAxis(s.y)}`;
     if (fpsEl.current) fpsEl.current.textContent = `${s.fps} fps`;
     const hot = s.agitation > 0.3;
-    for (const el of [stateEl.current, stateMobile.current]) {
-      if (!el) continue;
+    const el = stateEl.current;
+    if (el) {
       el.textContent = hot ? "Agitado" : "Estável";
       el.style.color = hot ? "var(--color-carmim-light)" : "";
     }
@@ -59,7 +57,7 @@ export function Hero() {
     if (total.current === count) return;
     total.current = count;
     const show = (v: number) => {
-      for (const el of [countEl.current, countMobile.current]) if (el) el.textContent = fmtCount(v);
+      if (countEl.current) countEl.current.textContent = fmtCount(v);
     };
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return show(count);
     const c = { v: 0 };
@@ -167,7 +165,7 @@ export function Hero() {
   }, []);
 
   return (
-    <section ref={root} id="inicio" data-form="flow" className="relative isolate h-[100svh] min-h-[660px] overflow-hidden" aria-labelledby="hero-titulo">
+    <section ref={root} id="inicio" data-form="flow" className="relative isolate h-[100svh] min-h-[560px] md:min-h-[660px] overflow-hidden" aria-labelledby="hero-titulo">
       <div
         className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
         aria-hidden="true"
@@ -192,7 +190,7 @@ export function Hero() {
       </div>
 
       <div className="pointer-events-none relative z-10 flex h-full flex-col px-4 pt-[80px] pb-[calc(20px+env(safe-area-inset-bottom))] md:px-12 md:pt-[88px] md:pb-10">
-        <div ref={meta} className="mono-label grid grid-cols-2 gap-4 text-ash md:grid-cols-4">
+        <div ref={meta} className="mono-label hidden grid-cols-2 gap-4 text-ash md:grid md:grid-cols-4">
           <span>(BR) Empresa de software</span>
           <span className="hidden md:block">Sistemas / Apps</span>
           <span className="hidden md:block">Sites / IA</span>
@@ -226,25 +224,6 @@ export function Hero() {
           </dd>
         </dl>
 
-        <div className="glass mono-label mt-8 grid grid-cols-3 rounded-2xl px-4 py-3 text-ash md:hidden" aria-hidden="true">
-          <span className="flex flex-col gap-1">
-            Partículas
-            <span ref={countMobile} className="text-bone tabular-nums">
-              000.000
-            </span>
-          </span>
-          <span className="flex flex-col gap-1 border-l border-white/10 pl-3">
-            Estado
-            <span ref={stateMobile} className="text-bone">
-              Estável
-            </span>
-          </span>
-          <span className="flex flex-col gap-1 border-l border-white/10 pl-3">
-            Toque
-            <span className="text-bone">Arraste ←→</span>
-          </span>
-        </div>
-
         <div className="mt-auto grid gap-6 md:grid-cols-12 md:items-end md:gap-10">
           <h1
             id="hero-titulo"
@@ -266,10 +245,13 @@ export function Hero() {
           </h1>
 
           <div ref={side} className="pointer-events-auto min-w-0 max-w-[390px] md:col-span-4 md:col-start-9 md:justify-self-end md:pb-3">
-            <p className="mono-label text-carmim-light">[ Você traz o problema. A gente resolve. ]</p>
-            <p className="mt-4 text-[16px] leading-[1.55] font-light text-bone/85 md:text-[17px]">
-              A gente pensa a solução junto com você e constrói o software do seu negócio, do primeiro rascunho ao
-              suporte depois do lançamento.
+            <p className="mono-label hidden text-carmim-light md:block">[ Você traz o problema. A gente resolve. ]</p>
+            <p className="text-[17px] leading-[1.5] font-light text-bone/85 md:mt-4 md:leading-[1.55]">
+              <span className="md:hidden">Você traz o problema. A gente cria o site, o sistema ou o app que resolve.</span>
+              <span className="hidden md:inline">
+                A gente pensa a solução junto com você e constrói o software do seu negócio, do primeiro rascunho ao
+                suporte depois do lançamento.
+              </span>
             </p>
             <div className="mt-7 flex items-center gap-5 md:mt-8">
               <Link href="/#contato" className="btn-glow flex-1 justify-center py-[17px] md:flex-none md:py-[14px]">
