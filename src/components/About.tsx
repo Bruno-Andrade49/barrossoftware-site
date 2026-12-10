@@ -4,6 +4,7 @@ import { useIdleEffect } from "@/lib/useIdleEffect";
 import { useRef } from "react";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { gsap, prefersReducedMotion } from "@/lib/motion";
+import Image from "next/image";
 import { founder } from "@/content/site";
 import { SectionLabel } from "./SectionLabel";
 
@@ -103,14 +104,26 @@ export function About() {
             estão do seu lado.
           </p>
 
-          <figure className="mt-10 max-w-[460px] border-t border-white/10 pt-8">
-            <blockquote className="text-[15px] leading-[1.6] font-light text-mist">{founder.quote}</blockquote>
-            <figcaption className="mono-label mt-4 text-ash">
-              <span className="text-bone">{founder.name}</span>
-              <span className="block pt-1 text-carmim-light">{founder.role}</span>
-              <span className="block pt-1 text-mist">{founder.education}</span>
-            </figcaption>
-          </figure>
+          {founder.photo && (
+            <figure className="mt-10 flex max-w-[460px] items-start gap-5 border-t border-white/10 pt-8">
+              <Image
+                src={founder.photo}
+                alt={founder.name}
+                width={72}
+                height={72}
+                unoptimized
+                className="size-[72px] shrink-0 rounded-full object-cover ring-1 ring-white/15"
+              />
+              <div>
+                <blockquote className="text-[15px] leading-[1.6] font-light text-mist">{founder.quote}</blockquote>
+                <figcaption className="mono-label mt-4 text-ash">
+                  <span className="text-bone">{founder.name}</span>
+                  <span className="block pt-1 text-carmim-light">{founder.role}</span>
+                  <span className="block pt-1 text-mist">{founder.education}</span>
+                </figcaption>
+              </div>
+            </figure>
+          )}
         </div>
 
         <div data-terminal className="glass overflow-hidden rounded-2xl md:col-span-7">
