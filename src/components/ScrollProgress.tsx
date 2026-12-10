@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { scrollProgress } from "@/lib/scroll-progress";
 
 export function ScrollProgress() {
   const bar = useRef<HTMLDivElement>(null);
@@ -11,9 +12,7 @@ export function ScrollProgress() {
       frame = 0;
       const el = bar.current;
       if (!el) return;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      el.style.transform = `scaleX(${p})`;
+      el.style.transform = `scaleX(${scrollProgress()})`;
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
