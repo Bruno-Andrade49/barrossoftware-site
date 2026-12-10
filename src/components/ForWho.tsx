@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useId, useRef, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { track } from "@vercel/analytics";
 import { segments, whatsappLink, type Segment } from "@/content/site";
-import { gsap } from "@/lib/motion";
+import { gsap, ScrollTrigger } from "@/lib/motion";
 import { useIdleEffect } from "@/lib/useIdleEffect";
 import { SectionLabel } from "./SectionLabel";
 
@@ -124,30 +124,75 @@ function ShopSvg({ seg }: { seg: Segment }) {
   );
 }
 
-function Chat({ seg }: { seg: Segment }) {
+const MONO = /(\{[^}]+\})/;
+
+function Cells({ text }: { text: string }) {
   return (
-    <div className="chat-card absolute bottom-[calc(100%-var(--co))] left-1/2 z-10 w-[var(--cw)] -translate-x-1/2 rounded-2xl border border-white/10 bg-void/70 p-3 backdrop-blur-md">
-      <p className="mono-label border-b border-white/10 pb-2 text-ash">WhatsApp · 23:47</p>
-      <div className="flex flex-col gap-2 pt-3">
-        <p
-          className="chat-in ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-carmim px-3 py-2 text-[length:var(--ct)] leading-[1.4] text-white"
-          style={{ "--d": "0.1s" } as CSSProperties}
-        >
-          {seg.client}
-        </p>
-        <div className="grid">
-          <p className="chat-typing glass-chip col-start-1 row-start-1 mr-auto flex h-9 items-center gap-1 rounded-2xl rounded-bl-sm px-4 [&>i]:size-1.5 [&>i]:rounded-full [&>i]:bg-bone">
-            <i />
-            <i />
-            <i />
-          </p>
+    <>
+      {text.split(MONO).map((part, i) =>
+        part.startsWith("{") ? (
+          <span key={i} className="tabular-nums [font-family:var(--font-mono)]">
+            {part.slice(1, -1)}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
+function Cards({ seg }: { seg: Segment }) {
+  const box = "rounded-2xl border border-white/10 bg-void/70 p-3 backdrop-blur-md col-start-1 row-start-1";
+  return (
+    <div className="cards absolute bottom-[calc(100%-var(--co))] left-1/2 z-10 grid w-[var(--cw)] grid-cols-[minmax(0,1fr)] -translate-x-1/2 md:-translate-x-[calc(50%+146px)] lg:-translate-x-1/2">
+      <div className={`chat-card ${box}`}>
+        <p className="mono-label border-b border-white/10 pb-2 text-ash">WhatsApp · 23:47</p>
+        <div className="flex flex-col gap-2 pt-3">
           <p
-            className="chat-in glass-chip col-start-1 row-start-1 mr-auto max-w-[85%] rounded-2xl rounded-bl-sm px-3 py-2 text-[length:var(--ct)] leading-[1.4] text-bone"
-            style={{ "--d": "1.1s" } as CSSProperties}
+            className="chat-in ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-carmim px-3 py-2 text-[length:var(--ct)] leading-[1.4] text-white"
+            style={{ "--d": "0.1s" } as CSSProperties}
           >
-            {seg.robot}
+            {seg.client}
           </p>
+          <div className="grid">
+            <p className="chat-typing glass-chip col-start-1 row-start-1 mr-auto flex h-9 items-center gap-1 rounded-2xl rounded-bl-sm px-4 [&>i]:size-1.5 [&>i]:rounded-full [&>i]:bg-bone">
+              <i />
+              <i />
+              <i />
+            </p>
+            <p
+              className="chat-in glass-chip col-start-1 row-start-1 mr-auto max-w-[85%] rounded-2xl rounded-bl-sm px-3 py-2 text-[length:var(--ct)] leading-[1.4] text-bone"
+              style={{ "--d": "1.1s" } as CSSProperties}
+            >
+              {seg.robot}
+            </p>
+          </div>
         </div>
+      </div>
+      <span aria-hidden="true" className="panel-link absolute top-[58px] left-full hidden w-8 border-t border-dashed border-carmim/40 md:block" />
+      <div className={`panel-card ${box} md:absolute md:top-6 md:left-[calc(100%+32px)] md:w-[260px]`}>
+        <p className="mono-label flex items-start gap-2 border-b border-white/10 pb-2 text-ash">
+          <span className="sys-dot mt-[3px] size-1.5 shrink-0 rounded-full bg-carmim" />
+          <span>Sistema · {seg.panel.title}</span>
+        </p>
+        <ul className="flex flex-col gap-1 pt-2 text-[length:var(--rt)] text-bone/80">
+          {seg.panel.rows.map((row, i) => (
+            <li
+              key={row}
+              className={`block min-h-7 truncate rounded-sm py-[5px] pr-1 pl-2 leading-[18px] ${i === seg.panel.hot ? "row-hot" : ""}`}
+            >
+              <Cells text={row} />
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="card-dots absolute top-full left-1/2 -mt-3 flex -translate-x-1/2">
+        {(["chat", "panel"] as const).map((v) => (
+          <button key={v} type="button" data-dot={v} aria-label={v === "chat" ? "Ver a conversa" : "Ver o sistema"} className="grid size-11 place-items-center">
+            <span className="dot size-2 rounded-full bg-bone/45 transition-colors" />
+          </button>
+        ))}
       </div>
     </div>
   );
@@ -210,7 +255,7 @@ function StreetHeader() {
         <span className="block text-carmim">atendendo sozinha.</span>
       </h2>
       <p className="mt-8 max-w-[460px] text-body font-light text-mist">
-        Barbearia, farmácia, padaria, academia. A porta fecha, o WhatsApp continua respondendo, a agenda enche e o estoque se ajeita sozinho.
+        Barbearia, farmácia, padaria, academia. A porta fecha, o WhatsApp responde e o sistema organiza sozinho: agenda, estoque, pedidos e cobrança.
       </p>
       <p className="mono-label mt-6 flex items-center gap-2 text-ash">
         <span aria-hidden="true">→</span>
@@ -241,22 +286,45 @@ export function ForWho() {
       centers = stops.map((s) => s.offsetLeft + s.offsetWidth / 2);
     };
     const distance = () => Math.max(0, t.scrollWidth - window.innerWidth);
-    const points = () => {
+    const stopPoints = () => {
       const d = distance() || 1;
       return centers.map((c) => Math.min(1, Math.max(0, (c - window.innerWidth / 2) / d)));
     };
     const nearest = (v: number) => {
-      const pts = points();
+      const points = stopPoints();
       let n = 0;
-      pts.forEach((pt, k) => {
-        if (Math.abs(pt - v) < Math.abs(pts[n] - v)) n = k;
+      points.forEach((pt, k) => {
+        if (Math.abs(pt - v) < Math.abs(points[n] - v)) n = k;
       });
       return n;
     };
+    let timer = 0;
+    let anchor = 0;
+    const onStart = () => {
+      anchor = Math.max(0, current);
+    };
+    ScrollTrigger.addEventListener("scrollStart", onStart);
+    const setView = (i: number, view: string, hold: number) => {
+      window.clearTimeout(timer);
+      stops[i]?.setAttribute("data-view", view);
+      timer = window.setTimeout(() => setView(i, view === "chat" ? "panel" : "chat", 2500), hold);
+    };
+    const onDot = (e: Event) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>("[data-dot]");
+      if (!b || current < 0 || current >= LOT) return;
+      const v = b.dataset.dot === "panel" ? "panel" : "chat";
+      setView(current, v, 4000);
+    };
+    t.addEventListener("click", onDot);
     const setLit = (i: number) => {
       if (i === current && stops[i]?.getAttribute("data-lit") === "true") return;
-      stops.forEach((s, k) => s.setAttribute("data-lit", k === i ? "true" : "false"));
+      stops.forEach((s, k) => {
+        s.setAttribute("data-lit", k === i ? "true" : "false");
+        s.setAttribute("data-view", "chat");
+      });
       current = i;
+      window.clearTimeout(timer);
+      if (i < LOT) timer = window.setTimeout(() => setView(i, "panel", 2500), 2000);
       if (progress.current) progress.current.style.opacity = i < LOT ? "1" : "0";
       if (i < LOT) {
         if (counter.current) counter.current.textContent = pad(i + 1);
@@ -276,7 +344,18 @@ export function ForWho() {
           pin: true,
           scrub: 0.7,
           snap: {
-            snapTo: (v: number) => points()[nearest(v)],
+            snapTo: (v: number) => {
+              const points = stopPoints();
+              const n = nearest(v);
+              if (v <= 0.001 || v >= 0.999) return points[n];
+              const here = points[anchor];
+              const up = points.findIndex((pt, k) => k > anchor && pt > here + 0.0001);
+              const down = points.findLastIndex((pt, k) => k < anchor && pt < here - 0.0001);
+              const hi = up < 0 ? anchor : up;
+              const lo = down < 0 ? anchor : down;
+              return points[Math.min(hi, Math.max(lo, n))];
+            },
+            inertia: false,
             duration: { min: 0.3, max: 0.7 },
             delay: 0.05,
             ease: "power3.inOut",
@@ -289,7 +368,12 @@ export function ForWho() {
         },
       });
     }, st);
-    return () => ctx.revert();
+    return () => {
+      window.clearTimeout(timer);
+      ScrollTrigger.removeEventListener("scrollStart", onStart);
+      t.removeEventListener("click", onDot);
+      ctx.revert();
+    };
   }, [reduced]);
 
   return (
@@ -299,12 +383,12 @@ export function ForWho() {
       </div>
 
       <div ref={stage} data-street-stage
-        className="street relative mt-10 h-[var(--h)] overflow-hidden [--g:0.25] md:[--g:0.22]"
+        className="street relative mt-10 h-[var(--h)] overflow-hidden"
         style={{ "--h": "max(100svh, 560px)" } as CSSProperties}>
         {!reduced && (
           <div
             ref={progress}
-            className="mono-label pointer-events-none absolute inset-x-4 top-[88px] z-10 flex items-center gap-4 text-ash transition-opacity duration-200 md:inset-x-12 md:top-24 lg:top-auto lg:bottom-6"
+            className="mono-label pointer-events-none absolute inset-x-4 top-[var(--pt)] z-10 flex items-center gap-4 text-ash transition-opacity duration-200 md:inset-x-12 md:top-24 lg:top-auto lg:bottom-6"
             aria-hidden="true"
           >
             <span className="text-bone tabular-nums">
@@ -320,11 +404,11 @@ export function ForWho() {
         >
           <div
             ref={track}
-            className="relative flex h-full w-max items-end pr-[calc(50vw-160px)] pb-[calc(var(--h)*var(--g))] pl-[calc(50vw-var(--sw)/2)] md:pr-[calc(50vw-210px)] md:pl-[calc(35vw-var(--sw)/2)] lg:pl-[max(3rem,calc(50vw-720px))]"
+            className="relative flex h-full w-max items-end pr-[calc(50vw-160px)] pb-[calc(var(--h)*var(--g))] pl-[calc(50vw-var(--sw)/2)] md:pr-[calc(50vw-210px)] md:pl-[calc(max(35vw,302px)-var(--sw)/2)] lg:pl-[max(3rem,calc(50vw-720px))]"
           >
             <div aria-hidden="true" className="absolute inset-x-0 bottom-[calc(var(--h)*var(--g))] h-px bg-bone/15" />
             <div aria-hidden="true" className="absolute inset-x-0 bottom-[calc(var(--h)*var(--g)-10px)] border-t border-dashed border-bone/10" />
-            <div className="mr-[4vw] hidden w-[26vw] max-w-[440px] shrink-0 flex-col self-center lg:flex">
+            <div className="mr-[4vw] hidden w-[26vw] max-w-[440px] shrink-0 flex-col self-center pt-24 lg:flex">
               <StreetHeader />
             </div>
             {segments.map((seg, i) => (
@@ -335,7 +419,7 @@ export function ForWho() {
                   className="shop relative h-[var(--sh)] w-[var(--sw)] shrink-0 snap-center"
                 >
                   <ShopSvg seg={seg} />
-                  <Chat seg={seg} />
+                  <Cards seg={seg} />
                   <ul className="shop-tags absolute top-full left-1/2 mt-7 flex w-[340px] -translate-x-1/2 flex-wrap justify-center gap-2">
                     {seg.tags.map((tag) => (
                       <li key={tag} className="mono-label glass-chip rounded-full px-3 py-1.5 text-bone/70">
@@ -355,7 +439,7 @@ export function ForWho() {
       <ul className="sr-only">
         {segments.map((seg) => (
           <li key={seg.id}>
-            {seg.sign}. {seg.tags.join(", ")}. Cliente: {seg.client} Robô: {seg.robot}
+            {seg.sign}. {seg.tags.join(", ")}. Cliente: {seg.client} Robô: {seg.robot} Sistema, {seg.panel.title}: {seg.panel.rows.join("; ").replace(/[{}]/g, "")}
           </li>
         ))}
       </ul>
