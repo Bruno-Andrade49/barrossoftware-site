@@ -52,7 +52,6 @@ export const founder = {
   name: "Bruno Andrade",
   role: "Fundador · design e desenvolvimento",
   education: "Bacharel em Sistemas de Informação · Unifacisa, 2024",
-  photo: "/images/sobre/bruno.webp",
   quote: "Eu desenho e programo cada projeto. Você fala direto comigo, do primeiro rascunho ao suporte depois do lançamento.",
 };
 

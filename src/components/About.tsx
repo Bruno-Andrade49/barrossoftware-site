@@ -4,21 +4,8 @@ import { useIdleEffect } from "@/lib/useIdleEffect";
 import { useRef } from "react";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { gsap, prefersReducedMotion } from "@/lib/motion";
-import Image from "next/image";
 import { founder } from "@/content/site";
 import { SectionLabel } from "./SectionLabel";
-import { Reveal } from "./Reveal";
-
-const SHOTS = [
-  {
-    src: "/images/sobre/bastidores-perfil.webp", w: 1120, h: 1400, alt: "Bruno trabalhando no notebook",
-    caption: "Do rascunho ao ar", fig: "md:col-span-5 md:col-start-2", box: "w-3/4 md:w-auto", sizes: "(min-width: 768px) 40vw, 75vw",
-  },
-  {
-    src: "/images/sobre/bastidores-codigo.webp", w: 1100, h: 1649, alt: "Bruno programando, com o código aberto na tela",
-    caption: "Mão no código", fig: "md:col-span-4 md:col-start-8", box: "ml-auto mt-12 w-2/3 md:mt-40 md:w-auto", sizes: "(min-width: 768px) 32vw, 66vw",
-  },
-];
 
 gsap.registerPlugin(ScrambleTextPlugin);
 
@@ -116,26 +103,14 @@ export function About() {
             estão do seu lado.
           </p>
 
-          {founder.photo && (
-            <figure className="mt-10 flex max-w-[460px] items-start gap-5 border-t border-white/10 pt-8">
-              <Image
-                src={founder.photo}
-                alt={founder.name}
-                width={72}
-                height={72}
-                unoptimized
-                className="size-[72px] shrink-0 rounded-full object-cover ring-1 ring-white/15"
-              />
-              <div>
-                <blockquote className="text-[15px] leading-[1.6] font-light text-mist">{founder.quote}</blockquote>
-                <figcaption className="mono-label mt-4 text-ash">
-                  <span className="text-bone">{founder.name}</span>
-                  <span className="block pt-1 text-carmim-light">{founder.role}</span>
-                  <span className="block pt-1 text-mist">{founder.education}</span>
-                </figcaption>
-              </div>
-            </figure>
-          )}
+          <figure className="mt-10 max-w-[460px] border-t border-white/10 pt-8">
+            <blockquote className="text-[15px] leading-[1.6] font-light text-mist">{founder.quote}</blockquote>
+            <figcaption className="mono-label mt-4 text-ash">
+              <span className="text-bone">{founder.name}</span>
+              <span className="block pt-1 text-carmim-light">{founder.role}</span>
+              <span className="block pt-1 text-mist">{founder.education}</span>
+            </figcaption>
+          </figure>
         </div>
 
         <div data-terminal className="glass overflow-hidden rounded-2xl md:col-span-7">
@@ -177,37 +152,6 @@ export function About() {
         </div>
       </div>
 
-      <Reveal className="mt-16 grid md:mt-28 md:grid-cols-12 md:gap-10">
-        {SHOTS.map((s, i) => (
-          <figure key={s.src} className={`group ${s.box} ${s.fig}`}>
-            <div className="relative overflow-hidden rounded-2xl ring-1 ring-white/10">
-              <Image
-                src={s.src.replace(".webp", "-cor.webp")}
-                alt=""
-                aria-hidden
-                width={s.w}
-                height={s.h}
-                sizes={s.sizes}
-                unoptimized
-                className="h-auto w-full"
-              />
-              <Image
-                src={s.src}
-                alt={s.alt}
-                width={s.w}
-                height={s.h}
-                sizes={s.sizes}
-                unoptimized
-                className="absolute inset-0 h-full w-full transition-opacity duration-700 ease-out group-hover:opacity-0 motion-reduce:transition-none"
-              />
-            </div>
-            <figcaption className="mono-label mt-3 flex flex-col gap-1 text-ash md:flex-row md:gap-2">
-              <span className="whitespace-nowrap text-carmim-light">(fig. 0{i + 1})</span>
-              {s.caption}
-            </figcaption>
-          </figure>
-        ))}
-      </Reveal>
     </section>
   );
 }
