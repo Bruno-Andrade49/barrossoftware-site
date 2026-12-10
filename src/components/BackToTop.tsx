@@ -1,17 +1,34 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getLenis } from "@/lib/lenis";
+import { scrollProgress } from "@/lib/scroll-progress";
+
+const CIRCUMFERENCE = 2 * Math.PI * 22.5;
 
 export function BackToTop() {
   const [past, setPast] = useState(false);
   const [formInView, setFormInView] = useState(false);
+  const arc = useRef<SVGCircleElement>(null);
 
   useEffect(() => {
-    const check = () => setPast(window.scrollY > window.innerHeight);
-    check();
-    window.addEventListener("scroll", check, { passive: true });
-    return () => window.removeEventListener("scroll", check);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setPast(window.scrollY > window.innerHeight);
+      arc.current?.setAttribute("stroke-dashoffset", String(CIRCUMFERENCE * (1 - scrollProgress())));
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {
@@ -40,15 +57,26 @@ export function BackToTop() {
         shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
       }`}
     >
-      <button
-        type="button"
-        onClick={go}
-        aria-label="Voltar ao topo"
-        tabIndex={shown ? 0 : -1}
-        className="glass-chip grid size-12 place-items-center rounded-full text-bone"
-      >
-        <svg viewBox="0 0 20 20" className="size-[18px]" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" />
+      <button type="button" onClick={go} aria-label="Voltar ao topo" tabIndex={shown ? 0 : -1} className="relative block size-12 rounded-full text-bone">
+        <span className="absolute inset-[3px]">
+          <span className="glass-chip grid size-full place-items-center rounded-full">
+            <svg viewBox="0 0 20 20" className="size-[18px]" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" />
+            </svg>
+          </span>
+        </span>
+        <svg viewBox="0 0 48 48" aria-hidden="true" className="pointer-events-none absolute inset-0 size-full -rotate-90" fill="none" strokeWidth="2">
+          <circle cx="24" cy="24" r="22.5" className="stroke-white/15 [:root[data-theme=light]_&]:stroke-black/15" />
+          <circle
+            ref={arc}
+            cx="24"
+            cy="24"
+            r="22.5"
+            className="stroke-carmim"
+            strokeLinecap="round"
+            strokeDasharray={CIRCUMFERENCE}
+            strokeDashoffset={CIRCUMFERENCE}
+          />
         </svg>
       </button>
     </div>
