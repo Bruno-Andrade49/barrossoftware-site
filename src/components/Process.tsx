@@ -6,10 +6,6 @@ import { process as etapas } from "@/content/site";
 import { gsap, prefersReducedMotion } from "@/lib/motion";
 import { SectionLabel } from "./SectionLabel";
 
-/**
- * Processo: quatro etapas lado a lado. Um cabo de linhas (partículas, forma "path") atravessa a seção
- * e se aperta em cada nó; no celular o cabo desce pela lateral. Os nós acendem conforme o scroll.
- */
 export function Process() {
   const list = useRef<HTMLOListElement>(null);
 
@@ -31,12 +27,12 @@ export function Process() {
 
   return (
     <section id="processo" data-form="path" className="relative px-4 py-28 md:px-12 md:py-40" aria-labelledby="processo-titulo">
-      <SectionLabel n="04" label="Processo" desc="Quatro etapas, com entrega para testar toda semana." />
+      <SectionLabel n="05" label="Processo" desc="Quatro etapas, com entrega para testar toda semana." />
 
       <div className="mt-10 grid gap-8 md:grid-cols-12 md:items-end">
         <h2
           id="processo-titulo"
-          className="text-[clamp(40px,5.4vw,92px)] leading-[0.95] font-medium tracking-[-0.045em] md:col-span-7"
+          className="text-[31px] md:text-[clamp(40px,5.4vw,92px)] leading-[0.95] font-medium tracking-[-0.045em] md:col-span-7"
         >
           Sem surpresa
           <br />
@@ -48,7 +44,6 @@ export function Process() {
       </div>
 
       <ol ref={list} className="relative mt-16 grid auto-rows-fr md:mt-24 md:grid-cols-4 md:auto-rows-auto">
-        {/* Área do cabo de partículas: faixa no topo (desktop) ou coluna à esquerda (celular) */}
         <div
           data-anchor
           aria-hidden="true"
@@ -61,7 +56,6 @@ export function Process() {
             data-step
             className="relative flex min-h-[200px] items-center pl-16 md:block md:min-h-0 md:pt-40 md:pr-8 md:pl-0"
           >
-            {/* Nó no caminho */}
             <span
               data-node
               aria-hidden="true"
@@ -74,7 +68,7 @@ export function Process() {
               <p data-text className="mono-label text-ash">
                 Etapa {step.number}
               </p>
-              <h3 data-text className="mt-3 text-[clamp(26px,2.2vw,36px)] leading-none font-medium tracking-[-0.04em]">
+              <h3 data-text className="mt-3 text-[20px] md:text-[clamp(26px,2.2vw,36px)] leading-none font-medium tracking-[-0.04em]">
                 {step.title}
               </h3>
               <p data-text className="mt-4 text-[16px] leading-[1.55] font-light text-mist">

@@ -12,10 +12,10 @@ type Props = {
   label: string;
   className?: string;
   onClick?: () => void;
+  current?: boolean;
 };
 
-/** Link mono que embaralha as letras no hover (estilo terminal). */
-export function ScrambleLink({ href, label, className = "", onClick }: Props) {
+export function ScrambleLink({ href, label, className = "", onClick, current }: Props) {
   const textRef = useRef<HTMLSpanElement>(null);
 
   const scramble = () => {
@@ -28,7 +28,7 @@ export function ScrambleLink({ href, label, className = "", onClick }: Props) {
   };
 
   return (
-    <Link href={href} onMouseEnter={scramble} onFocus={scramble} onClick={onClick} className={className}>
+    <Link href={href} onMouseEnter={scramble} onFocus={scramble} onClick={onClick} aria-current={current ? "page" : undefined} className={className}>
       <span ref={textRef}>{label}</span>
     </Link>
   );

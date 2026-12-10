@@ -9,10 +9,6 @@ const subscribe = (cb: () => void) => {
 };
 const isLight = () => document.documentElement.dataset.theme === "light";
 
-/**
- * Alterna claro/escuro. A troca abre um círculo a partir do botão (View Transitions);
- * sem suporte ou com movimento reduzido, as cores mudam suavemente.
- */
 export function ThemeToggle({ className = "" }: { className?: string }) {
   const light = useSyncExternalStore(subscribe, isLight, () => false);
 

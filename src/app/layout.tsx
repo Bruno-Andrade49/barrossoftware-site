@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter_Tight, Space_Grotesk } from "next/font/google";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { BackToTop } from "@/components/BackToTop";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Cursor } from "@/components/Cursor";
 import { LiquidGlass } from "@/components/LiquidGlass";
@@ -25,7 +27,6 @@ const interTight = Inter_Tight({
   weight: ["300", "400", "500", "600"],
 });
 
-// Títulos: grotesca de desenho técnico (combina com os rótulos mono); texto corrido em Inter Tight
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
@@ -36,15 +37,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "BarrosSoftware | Empresa de software sob medida", template: "%s | BarrosSoftware" },
   description:
-    "Software sob medida feito na Roliúde Nordestina, Cabaceiras-PB: sistemas web, apps, sites e automações com IA para empresas de todo o Brasil.",
+    "Software sob medida feito na Roliúde Nordestina (Cabaceiras, PB): sistemas web, apps, sites e automações com IA para empresas de todo o Brasil.",
   applicationName: "BarrosSoftware",
   creator: "BarrosSoftware",
   publisher: "BarrosSoftware",
-  // indexável de propósito; só a página 404 sai do índice (o Next já marca noindex nela)
   robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+    googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
   openGraph: { siteName: "BarrosSoftware", locale: "pt_BR", type: "website" },
   twitter: { card: "summary_large_image" },
@@ -57,11 +55,9 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: light)", color: "#f3f2ee" },
   ],
   colorScheme: "dark light",
-  // ocupa a tela inteira no iPhone (o dock usa env(safe-area-inset-bottom))
   viewportFit: "cover",
 };
 
-// Aplica o tema salvo antes da primeira pintura (evita piscar no tema errado). Padrão: escuro.
 const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -81,17 +77,20 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteOnly>
           <Boot />
           <SmoothScroll />
+          <ScrollProgress />
           <Cursor />
           <Nav />
         </SiteOnly>
         <main id="conteudo">{children}</main>
         <SiteOnly>
           <Footer />
+          <BackToTop />
         </SiteOnly>
         <div className="grain" aria-hidden="true" />
-        {/* medição de visitas e desempenho sem cookies (Vercel); só envia dados quando publicado na Vercel */}
-        <Analytics />
-        <SpeedInsights />
+        <SiteOnly>
+          <Analytics />
+          <SpeedInsights />
+        </SiteOnly>
       </body>
     </html>
   );

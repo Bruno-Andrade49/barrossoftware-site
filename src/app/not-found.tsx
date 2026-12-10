@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/Button";
 
-// A 404 é a única página fora do índice (o Next também já manda noindex nela).
 export const metadata: Metadata = {
   title: "Página não encontrada",
-  robots: { index: false, follow: true },
 };
 
 export default function NotFound() {

@@ -48,7 +48,7 @@ export function ProjectList({ rows }: { rows: Row[] }) {
         <p className="text-[18px] text-bone">Nenhum projeto no banco ainda.</p>
         <p className="mx-auto mt-2 max-w-[460px] text-[15px] leading-[1.6] text-ash">
           Enquanto isso, o site mostra os três projetos que estão no código.
-          Importe-os para editar tudo por aqui, ou comece um novo.
+          Importe esses projetos para editar tudo por aqui, ou comece um novo.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
@@ -160,10 +160,8 @@ export function ProjectList({ rows }: { rows: Row[] }) {
                 </p>
               </div>
 
-              {/* celular: a ordem fica ao lado do nome, em coluna */}
               {order("flex flex-col md:hidden")}
 
-              {/* ações: no celular, uma linha inteira embaixo; texto nas principais, ícone no resto */}
               <div className="col-span-3 flex items-center gap-2 md:col-span-1 md:justify-end">
                 <Link
                   href={`/painel/projetos/${r.id}`}

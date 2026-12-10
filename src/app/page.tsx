@@ -4,6 +4,7 @@ import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
 import { CodeRain } from "@/components/CodeRain";
 import { Services } from "@/components/Services";
+import { ForWho } from "@/components/ForWho";
 import { Work } from "@/components/Work";
 import { ClientLogos } from "@/components/ClientLogos";
 import { Testimonials } from "@/components/Testimonials";
@@ -16,7 +17,7 @@ import { homeSchema } from "@/lib/schema";
 import { getProjects } from "@/lib/projects";
 
 const description =
-  "Direto da Roliúde Nordestina (Cabaceiras-PB), criamos sistemas web, apps, sites e automações com IA sob medida. Resposta em até 1 dia útil.";
+  "Direto da Roliúde Nordestina (Cabaceiras, PB), criamos sistemas web, apps, sites e automações com IA sob medida. Resposta em até 1 dia útil.";
 
 export const metadata: Metadata = {
   title: { absolute: "BarrosSoftware | Empresa de software sob medida" },
@@ -34,6 +35,7 @@ export default async function Home() {
       <Hero />
       <CodeRain />
       <Services />
+      <ForWho />
       {cases.length > 0 && <Work cases={cases} />}
       <ClientLogos />
       <Testimonials />

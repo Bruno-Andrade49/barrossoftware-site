@@ -12,8 +12,6 @@ gsap.registerPlugin(ScrambleTextPlugin);
 
 const GLYPHS = "01<>/{}[]#_+*";
 
-// O título alterna entre o que a empresa faz (verbo + objeto). O h1 mantém "Move negócios." para
-// buscadores e leitores de tela; a troca é só visual. Palavras com até 8 letras, para caber no celular.
 const HEADLINES: [string, string][] = [
   ["Move", "negócios"],
   ["Cria", "sistemas"],
@@ -25,8 +23,7 @@ const fmtCount = (n: number) => {
   const s = String(Math.round(n)).padStart(6, "0");
   return `${s.slice(0, 3)}.${s.slice(3)}`;
 };
-const fmtAxis = (v: number) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(3)}`;
-
+const fmtAxis = (v: number) => Math.abs(v).toFixed(3);
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -48,7 +45,6 @@ export function Hero() {
   const fpsEl = useRef<HTMLElement>(null);
   const total = useRef(0);
 
-  // Leituras ao vivo do núcleo (escreve direto no DOM, sem re-render)
   const onStats = (s: FlowStats) => {
     if (xyEl.current) xyEl.current.textContent = `X ${fmtAxis(s.x)}  Y ${fmtAxis(s.y)}`;
     if (fpsEl.current) fpsEl.current.textContent = `${s.fps} fps`;
@@ -59,7 +55,6 @@ export function Hero() {
       el.style.color = hot ? "var(--color-carmim-light)" : "";
     }
   };
-  // o palco de partículas carrega depois da página: quando ele anuncia a contagem, o contador sobe até ela
   const onReady = (count: number) => {
     if (total.current === count) return;
     total.current = count;
@@ -71,7 +66,6 @@ export function Hero() {
     whenBooted(() => gsap.to(c, { v: count, duration: 2.4, ease: "power3.out", onUpdate: () => show(c.v) }));
   };
 
-  // O canvas vive fora do hero (palco compartilhado com a seção seguinte); as leituras chegam pelo canal
   useEffect(() => {
     if (flowState.count) onReady(flowState.count);
     const ready = (e: Event) => onReady((e as CustomEvent<number>).detail);
@@ -84,9 +78,6 @@ export function Hero() {
     };
   });
 
-  // Troca do título como num editor: o cursor apaga a frase de trás para a frente e digita a próxima.
-  // O cursor fica parado (aceso) enquanto digita e pisca quando para, como o da marca.
-  // Pausa quando o hero sai da tela ou a aba fica em segundo plano.
   useEffect(() => {
     const el = root.current;
     const w1 = word1.current;
@@ -101,13 +92,11 @@ export function Hero() {
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.25 });
     io.observe(el);
 
-    // cursor na linha 1 ou 2; "typing" segura o cursor aceso
     const caretAt = (line: 1 | 2, typing: boolean) => {
       c1.style.display = line === 1 ? "" : "none";
       c2.style.display = line === 2 ? "" : "none";
       for (const c of [c1, c2]) c.classList.toggle("is-typing", typing);
     };
-    // apaga ou digita trocando o texto letra a letra
     const edit = (t: gsap.core.Timeline, target: HTMLElement, from: string, to: string) => {
       const erase = to.length < from.length;
       const text = erase ? from : to;
@@ -145,7 +134,6 @@ export function Hero() {
       edit(tl, w2, "", nNoun);
       tl.call(() => caretAt(2, false));
     };
-    // começa depois da entrada do hero (que espera a tela de carregamento, na primeira visita)
     const unboot = whenBooted(() => (call = gsap.delayedCall(4.6, next)));
     return () => {
       unboot();
@@ -162,12 +150,10 @@ export function Hero() {
 
     let unboot = () => {};
     const ctx = gsap.context(() => {
-      // na primeira visita, monta pausada (os elementos já ficam no estado inicial, sob a tela de carregamento)
       const tl = gsap.timeline({ defaults: { ease: "expo.out" }, paused: isBooting() });
       unboot = whenBooted(() => tl.play());
       tl.from(frame.current!.children, { scale: 0, opacity: 0, duration: 1.2, stagger: 0.06 }, 0)
         .from(meta.current!.children, { opacity: 0, y: -10, duration: 1, stagger: 0.07 }, 0.2)
-        // o título não sai de cena (é o maior elemento da tela, o LCP): só as letras embaralham
         .to(word1.current, { duration: 1.4, scrambleText: { text: "Move", chars: GLYPHS, revealDelay: 0.35, speed: 0.5 } }, 0.35)
         .to(word2.current, { duration: 1.7, scrambleText: { text: "negócios", chars: GLYPHS, revealDelay: 0.45, speed: 0.5 } }, 0.47)
         .from(readout.current!.children, { opacity: 0, x: -8, duration: 0.8, stagger: 0.04 }, 0.6)
@@ -182,7 +168,6 @@ export function Hero() {
 
   return (
     <section ref={root} id="inicio" data-form="flow" className="relative isolate h-[100svh] min-h-[660px] overflow-hidden" aria-labelledby="hero-titulo">
-      {/* Grade de fundo: some aos poucos antes do fim da seção, para não marcar a divisa */}
       <div
         className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
         aria-hidden="true"
@@ -194,13 +179,11 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Sombra só atrás do título (não toca as bordas da seção) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute bottom-[4%] left-[-10%] h-[60%] w-[75%] bg-[radial-gradient(closest-side,var(--color-void),transparent)] opacity-80"
       />
 
-      {/* Moldura de instrumento */}
       <div ref={frame} aria-hidden="true" className="pointer-events-none absolute inset-x-8 top-[76px] bottom-6 hidden md:block">
         <span className="absolute top-0 left-0 h-4 w-4 origin-top-left border-t border-l border-white/40" />
         <span className="absolute top-0 right-0 h-4 w-4 origin-top-right border-t border-r border-white/40" />
@@ -209,24 +192,22 @@ export function Hero() {
       </div>
 
       <div className="pointer-events-none relative z-10 flex h-full flex-col px-4 pt-[80px] pb-[calc(20px+env(safe-area-inset-bottom))] md:px-12 md:pt-[88px] md:pb-10">
-        {/* Linha de metadados */}
         <div ref={meta} className="mono-label grid grid-cols-2 gap-4 text-ash md:grid-cols-4">
           <span>(BR) Empresa de software</span>
           <span className="hidden md:block">Sistemas / Apps</span>
           <span className="hidden md:block">Sites / IA</span>
           <span className="text-right">
-            Roliúde Nordestina — <LocalClock /> BRT
+            Roliúde Nordestina · <LocalClock /> BRT
           </span>
         </div>
 
-        {/* Leitura ao vivo do núcleo */}
         <dl
           ref={readout}
           aria-hidden="true"
           className="glass mono-label mt-12 hidden w-[300px] grid-cols-[96px_1fr] gap-y-2.5 rounded-2xl px-5 py-4 text-ash md:grid"
         >
           <dt>Sistema</dt>
-          <dd className="text-bone">Estação BS-01</dd>
+          <dd className="text-bone">Estação BS 01</dd>
           <dt>Partículas</dt>
           <dd ref={countEl} className="text-bone tabular-nums">
             000.000
@@ -245,7 +226,6 @@ export function Hero() {
           </dd>
         </dl>
 
-        {/* Leitura compacta do núcleo (celular) */}
         <div className="glass mono-label mt-8 grid grid-cols-3 rounded-2xl px-4 py-3 text-ash md:hidden" aria-hidden="true">
           <span className="flex flex-col gap-1">
             Partículas
@@ -265,12 +245,11 @@ export function Hero() {
           </span>
         </div>
 
-        {/* Título + texto */}
         <div className="mt-auto grid gap-6 md:grid-cols-12 md:items-end md:gap-10">
           <h1
             id="hero-titulo"
             aria-label="Move negócios."
-            className="min-w-0 text-[min(20vw,14svh)] leading-[0.86] font-medium tracking-[-0.05em] md:col-span-8 md:text-[clamp(64px,min(11vw,19vh),188px)] md:leading-[0.84]"
+            className="min-w-0 text-[min(13vw,9.5svh)] leading-[0.86] font-medium tracking-[-0.05em] md:col-span-8 md:text-[clamp(56px,min(8.5vw,15vh),140px)] md:leading-[0.84]"
           >
             <span className="line-mask block">
               <span className="block" aria-hidden="true">
@@ -281,7 +260,6 @@ export function Hero() {
             <span className="line-mask block">
               <span className="block" aria-hidden="true">
                 <span ref={word2}>negócios</span>
-                {/* o cursor da marca no lugar do ponto final */}
                 <span ref={caret2} className="hero-caret logo-caret" />
               </span>
             </span>
@@ -307,7 +285,6 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Rodapé do hero */}
         <div ref={footer} className="mono-label mt-10 hidden items-center justify-between border-t border-white/10 pt-5 text-ash md:flex">
           <span>(01) Início</span>
           <span className="flex items-center gap-3">

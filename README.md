@@ -186,6 +186,19 @@ Variáveis de ambiente: copie `.env.example` para `.env.local`.
 
 Sem as três variáveis do Resend, o formulário avisa que o envio está indisponível e oferece o WhatsApp.
 
+### Ferramentas grátis (`/calculadora` e `/diagnostico`)
+
+- **`/calculadora`** roda toda no navegador; não precisa de configuração.
+- **`/diagnostico`** analisa o site de quem digitar o endereço (rota `src/app/api/diagnostico/route.ts`):
+  - `PAGESPEED_API_KEY` (opcional, **só no servidor**, nunca com prefixo `NEXT_PUBLIC_`): chave da API PageSpeed Insights,
+    criada no Google Cloud (ative a "PageSpeed Insights API"). Sem ela a medição de velocidade usa a cota anônima, que
+    estoura fácil; quando falha, o item aparece como "Não deu para medir agora" e o resto da análise segue.
+  - Limite de 5 análises por IP por hora, guardado no Supabase na tabela `diagnostico_uso` (só o hash do IP e a hora).
+    Rode [`supabase/diagnostico_uso.sql`](supabase/diagnostico_uso.sql) **uma vez** no SQL Editor. Sem a tabela, o limite
+    cai para a memória do servidor. O site apaga registros com mais de 24 h aos poucos; o SQL traz o `delete` para agendar.
+  - A validação do endereço (só http/https, portas 80/443, sem IPs privados) tem um teste sem rede:
+    `node scripts/testar-safe-url.mjs`.
+
 ---
 
 ## 8. Editar o conteúdo
@@ -230,9 +243,18 @@ Os projetos são cadastrados no painel em **`/painel`**, sem mexer no código. O
    | `SUPABASE_URL` | URL do projeto (*Project Settings → API*) |
    | `SUPABASE_SERVICE_ROLE_KEY` | Chave `service_role`. Só no servidor; nunca com prefixo `NEXT_PUBLIC_` |
    | `ADMIN_USER` / `ADMIN_PASSWORD` | Login do painel. Senha com 12+ caracteres (de preferência 20+, gerada por um gerenciador) |
+   | `ADMIN_TOTP_SECRET` | Segredo do 2FA (TOTP), base32 com 32+ caracteres. Gere com `npm run totp:novo` (veja abaixo) |
    | `ADMIN_SESSION_SECRET` | 32+ caracteres aleatórios: `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"` |
 
-4. Faça um novo deploy, entre em `/painel` e clique em **Importar os projetos atuais** para levar os três
+4. **2FA obrigatório.** Sem `ADMIN_TOTP_SECRET` válido o login fica desligado. Ordem de publicação:
+   1. `npm run totp:novo` gera o segredo e a URI (não grava nada em arquivo);
+   2. cadastre no app autenticador (*Inserir chave de configuração*);
+   3. coloque `ADMIN_TOTP_SECRET` na Vercel (Production) e no `.env.local`;
+   4. só então faça o merge/deploy.
+
+   Perdeu o celular: gere um segredo novo com `npm run totp:novo`, cadastre no autenticador e troque a env.
+
+5. Faça um novo deploy, entre em `/painel` e clique em **Importar os projetos atuais** para levar os três
    projetos de `src/content/cases.ts` para o banco.
 
 ### No dia a dia
@@ -259,8 +281,10 @@ ffmpeg -i projeto-mobile.webm -an -vf "fps=30,crop=780:1660:20:20,scale=540:-2" 
 - Limite de tentativas guardado no Supabase (vale em todas as instâncias da Vercel): 5 erros em 15 minutos
   bloqueiam o IP, e 30 erros somando todos os IPs travam o login por 15 minutos. Cada erro ainda leva ~1 s
   para responder. O IP é guardado só como hash; registros com mais de 1 dia são apagados.
-- Sessão de 7 dias num cookie assinado (HMAC-SHA256), `HttpOnly`, `SameSite=Strict` e `Secure`.
-  Trocar `ADMIN_SESSION_SECRET` ou `ADMIN_USER` desloga todo mundo.
+- Login com usuário, senha e código do autenticador (TOTP, RFC 6238). Um código já usado não entra de novo.
+  Código errado conta no mesmo limite de tentativas.
+- Sessão de 12 horas num cookie assinado (HMAC-SHA256), `HttpOnly`, `SameSite=Strict` e `Secure`.
+  Trocar `ADMIN_SESSION_SECRET` derruba todas as sessões ("sair de todos os aparelhos"); trocar `ADMIN_USER` também.
 - O `proxy.ts` barra `/painel` sem sessão, e cada página e Server Action confere a sessão de novo.
 - A tabela tem RLS ligado e nenhuma política: só o servidor (chave de serviço) lê e grava. Rascunhos ficam privados.
 - Os arquivos vão do navegador direto ao Supabase por URL assinada, gerada pelo servidor para um único arquivo,

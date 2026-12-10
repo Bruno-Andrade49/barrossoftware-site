@@ -19,13 +19,6 @@ const GLYPHS =
   "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789<>/{}[]=+*#";
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/**
- * Faixa entre o hero e Serviços: uma chuva de código (colunas de caracteres caindo, com a
- * cabeça clara e o rastro em carmim) e, no meio, o que a empresa faz sendo "decifrado".
- * Guiada pelo scroll: a faixa trava na tela, cada trecho de scroll decifra o próximo serviço, a palavra
- * cresce aos poucos e a chuva acelera com a velocidade da rolagem.
- * Canvas 2D leve (~24 quadros/s), pausa fora da tela; com movimento reduzido fica um quadro parado.
- */
 export function CodeRain() {
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -33,10 +26,9 @@ export function CodeRain() {
   const word = useRef<HTMLSpanElement>(null);
   const center = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
-  const boost = useRef(1); // velocidade da chuva: sobe com a velocidade do scroll e volta a 1
+  const boost = useRef(1);
   const [index, setIndex] = useState(0);
 
-  // chuva de código
   useIdleEffect(() => {
     const el = stage.current;
     const cv = canvas.current;
@@ -48,7 +40,6 @@ export function CodeRain() {
     let w = 0;
     let h = 0;
     let colors = { bg: "#000", head: "#fff", trail: "#f0465e" };
-    // o canvas não entende var(): lê o nome real da fonte mono carregada pelo next/font
     const mono =
       getComputedStyle(document.documentElement)
         .getPropertyValue("--font-plex-mono")
@@ -77,7 +68,6 @@ export function CodeRain() {
       ctx.fillRect(0, 0, w, h);
     };
     const draw = () => {
-      // rastro: cobre o quadro anterior com o fundo quase transparente
       ctx.globalAlpha = 0.14;
       ctx.fillStyle = colors.bg;
       ctx.fillRect(0, 0, w, h);
@@ -87,7 +77,6 @@ export function CodeRain() {
       for (let i = 0; i < cols.length; i++) {
         const y = cols[i] * size;
         const ch = GLYPHS[(Math.random() * GLYPHS.length) | 0];
-        // o caractere de cima do rastro em carmim, a cabeça clara
         ctx.fillStyle = colors.trail;
         ctx.globalAlpha = 0.55;
         ctx.fillText(
@@ -132,11 +121,10 @@ export function CodeRain() {
     let last = 0;
     const loop = (t: number) => {
       raf = requestAnimationFrame(loop);
-      if (!visible || t - last < 42) return; // ~24 quadros/s: o ritmo "de terminal" e menos gasto de bateria
+      if (!visible || t - last < 42) return;
       last = t;
       draw();
     };
-    // threshold acima de zero: só encostar na borda da tela (logo abaixo do hero) não conta como visível
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting && e.intersectionRatio > 0), {
       threshold: [0, 0.01],
     });
@@ -150,7 +138,6 @@ export function CodeRain() {
     };
   }, []);
 
-  // Scroll: trava a faixa, decifra um serviço por trecho, cresce a palavra e acelera a chuva
   useIdleEffect(() => {
     const st = stage.current;
     const target = word.current;
@@ -159,7 +146,6 @@ export function CodeRain() {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         scrollTrigger: {
-          // fixa o palco interno (não a <section>, que o React precisa conseguir remover ao trocar de página)
           trigger: st,
           start: "top top",
           end: () => `+=${window.innerHeight * (ITEMS.length * 0.55)}`,
@@ -188,7 +174,6 @@ export function CodeRain() {
             }
             if (bar.current)
               bar.current.style.transform = `scaleX(${self.progress})`;
-            // quanto mais rápido o scroll, mais rápido o código cai
             boost.current = Math.max(
               boost.current,
               1 + Math.min(Math.abs(self.getVelocity()) / 500, 3.5),
@@ -213,8 +198,6 @@ export function CodeRain() {
 
   return (
     <section ref={section} aria-label="O que fazemos" className="relative">
-      {/* Divisas esfumadas: o palco da chuva é opaco; sem isto as partículas da seção vizinha
-          (Serviços, embaixo) começariam num corte reto na borda dele */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 -top-[24svh] -z-[1] h-[24svh] bg-gradient-to-b from-transparent to-void"
@@ -233,7 +216,6 @@ export function CodeRain() {
           aria-hidden="true"
           className="absolute inset-0 size-full [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)]"
         />
-        {/* sombra no meio para a palavra ler bem sobre a chuva */}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-[radial-gradient(55%_40%_at_50%_50%,var(--color-void)_30%,transparent_100%)] opacity-90"
@@ -246,7 +228,7 @@ export function CodeRain() {
           <p className="mono-label text-ash">
             <span className="text-carmim-light">&gt;</span> barros --stack
           </p>
-          <p className="mt-6 text-[clamp(40px,8vw,132px)] leading-[0.95] font-medium tracking-[-0.05em] [font-family:var(--font-display)]">
+          <p className="mt-6 text-[31px] md:text-[clamp(40px,8vw,132px)] leading-[0.95] font-medium tracking-[-0.05em] [font-family:var(--font-display)]">
             <span ref={word}>{ITEMS[0]}</span>
             <span className="text-carmim">.</span>
           </p>

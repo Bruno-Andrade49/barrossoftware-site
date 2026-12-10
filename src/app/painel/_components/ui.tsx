@@ -2,17 +2,14 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { logout } from "../actions";
 
-/** Campos do painel: mesma linguagem do formulário de contato do site. 16 px no celular (o iPhone não dá zoom). */
 export const inputClass =
   "w-full rounded-xl border border-white/12 bg-white/[0.03] px-4 py-3 text-[16px] text-bone outline-none transition-colors placeholder:text-ash/70 focus:border-carmim-light/70 focus:bg-white/[0.05] md:text-[15px]";
 
-/** Área de texto com altura fixa: não estica pela alça; o texto longo rola por dentro. */
 export const textareaClass = `${inputClass} resize-none leading-[1.55]`;
 
 export const chipClass =
   "mono-label inline-flex h-9 shrink-0 items-center whitespace-nowrap justify-center gap-2 rounded-full border border-white/15 px-3.5 text-ash transition-colors hover:border-white/30 hover:text-bone disabled:pointer-events-none disabled:opacity-35";
 
-/** Botão só com ícone (setas, ver, apagar): quadrado de 36 px, fácil de tocar. */
 export const iconChipClass = `${chipClass} w-9 !px-0`;
 
 export function PainelHeader({ children }: { children?: ReactNode }) {

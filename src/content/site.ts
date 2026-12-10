@@ -1,10 +1,4 @@
-// Dados do site num lugar só. Troque os PREENCHER antes de publicar.
 
-/**
- * NAP (nome, endereço, telefone) da empresa. Precisa ser IDÊNTICO ao do Perfil da Empresa no Google
- * (Google Meu Negócio): mesma grafia, mesmo formato de telefone. Aparece no rodapé e no JSON-LD.
- * Campos vazios ficam de fora dos dois.
- */
 type Business = {
   name: string;
   legalName: string;
@@ -16,31 +10,28 @@ type Business = {
 };
 
 export const business: Business = {
-  name: "BarrosSoftware", // PREENCHER: nome exatamente como no Google
-  /** Nome empresarial exatamente como no Cartão CNPJ; aparece no rodapé e nas páginas legais quando preenchido. */
+  name: "BarrosSoftware",
   legalName: "55.342.833 Bruno Emanuel de Barros Andrade",
-  cnpj: "55.342.833/0001-22", // aparece no rodapé e na política de privacidade
-  /** Domínio oficial, sem barra no fim. Também é o destino do redirecionamento 301 do www. */
-  domain: "https://barrossoftware.com.br", // PREENCHER
-  phone: "+55 83 98212-1351", // igual ao perfil do Google, quando existir
+  cnpj: "55.342.833/0001-22",
+  domain: "https://barrossoftware.com.br",
+  phone: "+55 83 98212-1351",
   address: {
-    street: "", // PREENCHER (deixe vazio se o perfil esconde o endereço)
+    street: "",
     district: "",
     city: "Cabaceiras",
     region: "PB",
     postalCode: "58480-000",
     country: "BR",
   },
-  /** Link do perfil no Google Maps (fica no sameAs do JSON-LD). */
-  mapsUrl: "", // PREENCHER
+  mapsUrl: "",
 };
 
 export const site = {
   name: business.name,
   tagline: "Empresa de software · Brasil",
   contact: {
-    email: "contato@barrossoftware.com.br", // PREENCHER
-    whatsapp: "5583982121351", // DDI + DDD + número, só dígitos
+    email: "contato@barrossoftware.com.br",
+    whatsapp: "5583982121351",
   },
   social: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/bruno-andrade-386b331b6/" },
@@ -49,7 +40,6 @@ export const site = {
   ],
 } as const;
 
-/** Perfis oficiais para o sameAs (ignora os links genéricos que ainda não foram preenchidos). */
 export const sameAs = [...site.social.map((s): string => s.href), business.mapsUrl].filter(
   (href) => href && new URL(href).pathname.replace(/\/$/, "") !== "",
 );
@@ -58,10 +48,28 @@ export const whatsappUrl = `https://wa.me/${site.contact.whatsapp}?text=${encode
   "Olá! Vim pelo site e quero conversar sobre um projeto.",
 )}`;
 
-/**
- * Fundador, na seção A empresa. O bloco só aparece com a foto preenchida
- * (arquivo em /public/images, ex.: "/images/bruno.webp", de preferência quadrado e com pelo menos 400 px).
- */
+export const whatsappLink = (text: string) => `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(text)}`;
+
+export type Segment = {
+  id: string;
+  sign: string;
+  client: string;
+  robot: string;
+  tags: readonly [string, string, string];
+  panel: { title: string; rows: readonly [string, string, string]; hot: 0 | 1 | 2 };
+};
+
+export const segments: readonly Segment[] = [
+  { id: "barbearia", sign: "BARBEARIA", client: "Tem horário amanhã às 15h?", robot: "Tem sim! Prefere com o Lucas ou com o Rafa?", tags: ["AGENDA NO WHATSAPP", "LEMBRETE DO HORÁRIO", "CARTÃO FIDELIDADE"], panel: { title: "AGENDA · AMANHÃ", rows: ["{14:00} Corte · Carlos", "{15:00} Corte com Lucas · via WhatsApp", "{16:00} Livre"], hot: 1 } },
+  { id: "farmacia", sign: "FARMÁCIA", client: "Vocês têm dipirona gotas?", robot: "Temos! Entrega em 30 minutos ou retirada amanhã?", tags: ["PEDIDO COM RECEITA", "AVISO DE RECOMPRA", "ESTOQUE COM VALIDADE"], panel: { title: "ESTOQUE", rows: ["Dipirona gotas · {11 un} · 1 saiu para entrega", "Amoxicilina · vence em {20 dias}", "Repor: {3} itens abaixo do mínimo"], hot: 0 } },
+  { id: "padaria", sign: "PADARIA", client: "Quero um bolo de ninho para sábado", robot: "Anotado! O sinal pode ser no Pix.", tags: ["ENCOMENDA COM PIX", "CARDÁPIO DO DIA", "ESTOQUE AUTOMÁTICO"], panel: { title: "ENCOMENDAS · SÁBADO", rows: ["Bolo de ninho · sinal pago no Pix", "Torta de limão · aguardando sinal", "Hoje: {18} pães vendidos até agora"], hot: 0 } },
+  { id: "clinica", sign: "CLÍNICA", client: "Queria marcar com a dermatologista", robot: "Tenho terça às 9h ou quinta às 14h.", tags: ["MARCAÇÃO ONLINE", "CONFIRMAÇÃO AUTOMÁTICA", "MENOS FALTAS"], panel: { title: "AGENDA · DERMATOLOGIA", rows: ["Terça {9:00} · marcado e confirmado", "Quinta {14:00} · livre", "Faltas este mês: {2}"], hot: 0 } },
+  { id: "petshop", sign: "PET SHOP", client: "Tem banho e tosa sábado de manhã?", robot: "Tem às 9h! Te aviso quando o pet ficar pronto.", tags: ["BANHO E TOSA", "LEMBRETE DE VACINA", "LOJA ONLINE"], panel: { title: "BANHO E TOSA · SÁBADO", rows: ["{9:00} · porte médio · agendado", "{10:30} · porte pequeno · pronto, aviso enviado", "Vacinas da semana: {4} lembretes"], hot: 0 } },
+  { id: "restaurante", sign: "RESTAURANTE", client: "Me vê 2 X tudo e uma coca", robot: "Fechado! Total R$ 42,00. Pix ou dinheiro?", tags: ["PEDIDO SEM TAXA", "COMANDA NA COZINHA", "RELATÓRIO DE VENDAS"], panel: { title: "COZINHA · PEDIDO 043", rows: ["{2} X tudo, {1} coca · impresso na cozinha", "Pix recebido · {R$ 42,00}", "Mais vendido hoje: X tudo"], hot: 0 } },
+  { id: "loja-roupas", sign: "LOJA DE ROUPAS", client: "Chegou a blusa preta no M?", robot: "Chegou hoje! Separo uma para você?", tags: ["CATÁLOGO ONLINE", "AVISO DE REPOSIÇÃO", "INSTAGRAM INTEGRADO"], panel: { title: "ESTOQUE · BLUSA PRETA", rows: ["{P} · {3 un}", "{M} · {1 un} · reservada pelo WhatsApp", "{G} · {4 un}"], hot: 1 } },
+  { id: "academia", sign: "ACADEMIA", client: "Quanto é a mensalidade?", robot: "R$ 89,90. Quer marcar uma aula experimental?", tags: ["COBRANÇA NO PIX", "AVISO PARA QUEM SUMIU", "TREINO NO CELULAR"], panel: { title: "MENSALIDADES · DEZEMBRO", rows: ["{42} pagas no Pix", "{3} lembretes enviados hoje", "{5} alunos sumidos · mensagem enviada"], hot: 0 } },
+];
+
 export const founder = {
   name: "Bruno Andrade",
   role: "Fundador · design e desenvolvimento",
@@ -70,30 +78,20 @@ export const founder = {
   quote: "Eu desenho e programo cada projeto. Você fala direto comigo, do primeiro rascunho ao suporte depois do lançamento.",
 };
 
-/**
- * Clientes na faixa "Quem já confiou" (logo de cada um em /public/images/clientes, SVG ou WebP,
- * com autorização do cliente). A faixa só aparece com dois ou mais logos.
- */
 export const clients: { name: string; logo: string }[] = [
-  // { name: "Geoparque Cariri", logo: "/images/clientes/geoparque.svg" },
 ];
 
-/** Depoimentos dos clientes. A seção só aparece quando houver pelo menos um. */
 export const testimonials: { quote: string; name: string; role: string; company: string }[] = [
-  // { quote: "…", name: "Nome", role: "Cargo", company: "Empresa" },
 ];
 
 export const nav = [
   { label: "Serviços", href: "/#servicos" },
   { label: "Trabalhos", href: "/#trabalhos" },
+  { label: "Exemplos", href: "/exemplos" },
   { label: "Processo", href: "/#processo" },
   { label: "Sobre", href: "/#sobre" },
 ] as const;
 
-/**
- * Serviços na ordem do que o portfólio já mostra. As tags dizem o que o cliente recebe (as tecnologias
- * ficam nos cases); "audience" é para quem aquele serviço é.
- */
 export const services = [
   {
     number: "01",
@@ -125,6 +123,15 @@ export const services = [
   },
 ] as const;
 
+export const serviceExamples: Record<string, string> = {
+  "02": "/exemplos#sistema",
+  "03": "/exemplos#whatsapp",
+};
+
+export const serviceTools: Record<string, { label: string; href: string }> = {
+  "01": { label: "Diagnóstico grátis", href: "/diagnostico" },
+};
+
 export const process = [
   { number: "01", title: "Descoberta", text: "Entendemos o problema, quem usa e o que precisa dar certo. Sai daqui um escopo claro, com prazo e preço." },
   { number: "02", title: "Design", text: "Protótipo navegável antes de qualquer linha de código. Você aprova as telas, nós ajustamos." },
@@ -132,7 +139,6 @@ export const process = [
   { number: "04", title: "Entrega e suporte", text: "Publicação, treinamento da equipe e acompanhamento depois do lançamento." },
 ] as const;
 
-/** Perguntas frequentes: aparecem na home e no JSON-LD FAQPage (o texto precisa ser o mesmo nos dois). */
 export const faq = [
   {
     q: "Quanto custa um projeto?",
@@ -148,7 +154,7 @@ export const faq = [
   },
   {
     q: "Vocês atendem fora da Paraíba?",
-    a: "Sim. Estamos em Cabaceiras-PB, a Roliúde Nordestina, onde O Auto da Compadecida foi filmado. Daqui atendemos empresas de todo o Brasil, de forma remota.",
+    a: "Sim. Daqui de Cabaceiras, PB, atendemos empresas de todo o Brasil, de forma remota.",
   },
   {
     q: "Tem suporte depois do lançamento?",
@@ -160,6 +166,6 @@ export const faq = [
   },
   {
     q: "Como eu começo?",
-    a: "Chame no WhatsApp ou mande um e-mail contando o que você precisa. A resposta chega em até um dia útil, com os próximos passos.",
+    a: "Chame no WhatsApp ou mande um email contando o que você precisa. A resposta chega em até um dia útil, com os próximos passos.",
   },
 ] as const;

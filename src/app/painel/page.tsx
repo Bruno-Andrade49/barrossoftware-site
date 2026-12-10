@@ -76,7 +76,6 @@ export default async function PainelPage() {
           <ProjectList rows={rows} />
         )}
       </main>
-      {/* celular: o botão principal fica ao alcance do polegar */}
       <Link
         href="/painel/projetos/novo"
         className="btn-glow fixed right-4 bottom-[calc(16px+env(safe-area-inset-bottom))] z-30 md:hidden"

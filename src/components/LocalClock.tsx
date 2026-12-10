@@ -8,7 +8,6 @@ const fmt = new Intl.DateTimeFormat("pt-BR", {
   timeZone: "America/Fortaleza",
 });
 
-/** Hora local da empresa, atualizada a cada 15 s. */
 export function LocalClock() {
   const [time, setTime] = useState<string | null>(null);
 
@@ -19,5 +18,5 @@ export function LocalClock() {
     return () => clearInterval(id);
   }, []);
 
-  return <span suppressHydrationWarning>{time ?? "--:--"}</span>;
+  return <span suppressHydrationWarning>{time ?? "00:00"}</span>;
 }

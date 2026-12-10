@@ -1,12 +1,6 @@
 import { useEffect, type DependencyList } from "react";
 import { ScrollTrigger } from "./motion";
 
-/*
- * Animações das seções abaixo da dobra: em vez de montarem todas juntas logo depois da hidratação
- * (uma tarefa longa que trava a página), entram numa fila e montam uma por vez, quando o navegador
- * fica livre. A fila roda na ordem da página (os pins de cima são criados antes dos de baixo) e,
- * no fim, o ScrollTrigger recalcula as posições uma única vez.
- */
 const queue: Array<() => void> = [];
 let pending = false;
 

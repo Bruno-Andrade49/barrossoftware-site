@@ -1,8 +1,3 @@
-/**
- * Tela de carregamento (Boot): só na primeira visita da sessão, no site público e sem prefers-reduced-motion.
- * O script do <head> decide antes da primeira pintura e marca <html data-boot="run">; o CSS mostra a tela.
- * Se o JavaScript falhar, o próprio script libera a página em 8 s.
- */
 export const BOOT_EVENT = "bs:boot-done";
 export const BOOT_KEY = "bs_boot";
 
@@ -10,7 +5,6 @@ export const bootScript = `try{var d=document.documentElement;if(!/^\\/painel(\\
 
 export const isBooting = () => typeof document !== "undefined" && document.documentElement.dataset.boot === "run";
 
-/** Roda `cb` quando a tela de carregamento abre caminho (ou na hora, se ela não aparecer). */
 export function whenBooted(cb: () => void) {
   if (!isBooting()) {
     cb();

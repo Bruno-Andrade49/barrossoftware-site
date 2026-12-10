@@ -13,7 +13,6 @@ import { ParticleStage } from "@/components/ParticleStageLazy";
 import { caseSchema } from "@/lib/schema";
 import { clip } from "@/lib/seo";
 
-// Projetos publicados depois do build (pelo painel) também abrem: a página é gerada na primeira visita.
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
@@ -29,8 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const item = await getProject(slug);
   if (!item) return {};
   const path = `/trabalhos/${item.slug}`;
-  // "Geoparque Cariri — Portal institucional | BarrosSoftware"
-  const title = `${item.name} — ${item.type}`;
+  const title = `${item.name} · ${item.type}`;
   const [aw, ah] = item.aspect.desktop.split("/").map(Number);
   const description = clip(item.description);
   return {
@@ -49,11 +47,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/**
- * Case enxuto, de ponta a ponta: o que é e link para o site no ar → o site rodando
- * (computador e celular) → desafio, o que foi construído e resultado → as telas principais → contato.
- * Blocos ainda marcados com PREENCHER ficam de fora.
- */
+const isPhone = (g: { width?: number; height?: number }) => Boolean(g.width && g.height && g.height > g.width);
+
+function ShotCaption({ number, caption }: { number: number; caption: string }) {
+  return (
+    <figcaption className="mono-label mt-4 flex gap-3 text-ash">
+      <span className="text-carmim-light">{pad(number)}</span>
+      {caption}
+    </figcaption>
+  );
+}
+
 export default async function CasePage({ params }: PageProps) {
   const { slug } = await params;
   const cases = await getProjects();
@@ -64,6 +68,9 @@ export default async function CasePage({ params }: PageProps) {
   const next = cases[(index + 1) % cases.length];
   const [aw, ah] = item.aspect.desktop.split("/").map(Number);
   const results = item.results.filter(isFilled);
+  const wide = item.gallery.filter((g) => !isPhone(g));
+  const phones = item.gallery.filter(isPhone);
+  const shotAlt = (caption: string, number: number) => `${item.name}: ${caption || `tela ${number}`}`;
 
   const blocks = [
     isFilled(item.challenge) && { label: "O desafio", body: <p>{item.challenge}</p> },
@@ -75,7 +82,7 @@ export default async function CasePage({ params }: PageProps) {
           {results.map((r) => (
             <li key={r} className="flex gap-3">
               <span aria-hidden="true" className="text-carmim-light">
-                —
+                ·
               </span>
               {r}
             </li>
@@ -88,16 +95,12 @@ export default async function CasePage({ params }: PageProps) {
   return (
     <article className="relative">
       <JsonLd data={caseSchema(item)} />
-      {/* Fundo vivo: o mesmo palco de partículas da home (corrente na abertura, campo calmo no resto
-          e o BARROS no rodapé), mais um brilho carmim no topo */}
       <ParticleStage />
       <div
         aria-hidden="true"
         className="case-glow pointer-events-none absolute inset-x-0 top-0 -z-[1] h-[110svh] bg-[radial-gradient(60%_55%_at_70%_0%,rgb(200_16_46/0.22),transparent_70%),radial-gradient(45%_40%_at_10%_20%,rgb(200_16_46/0.08),transparent_70%)]"
       />
-      {/* Abertura */}
       <header data-form="flow" className="relative px-4 pt-32 md:px-12 md:pt-40">
-        {/* Trilha de navegação (a mesma do JSON-LD BreadcrumbList) */}
         <nav aria-label="Trilha de navegação" className="mono-label text-ash">
           <ol className="flex flex-wrap items-center gap-2">
             <li>
@@ -152,7 +155,6 @@ export default async function CasePage({ params }: PageProps) {
         </dl>
       </header>
 
-      {/* O site rodando: computador com o celular sobreposto */}
       <section data-form="drift" aria-label="O site em funcionamento" className="px-4 pt-12 md:px-12 md:pt-16">
         <div className="relative">
           <ProjectClip item={item} variant="desktop" className="w-full rounded-2xl ring-1 ring-white/10 md:rounded-3xl" />
@@ -167,7 +169,6 @@ export default async function CasePage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Desafio, solução, resultado */}
       {blocks.length > 0 && (
         <section data-form="drift" aria-label="Sobre o projeto" className="px-4 pt-24 md:px-12 md:pt-40">
           <Reveal className="grid gap-12 border-t border-white/10 pt-12 md:grid-cols-3 md:gap-10">
@@ -182,7 +183,6 @@ export default async function CasePage({ params }: PageProps) {
         </section>
       )}
 
-      {/* Telas principais */}
       {item.gallery.length > 0 && (
         <section data-form="drift" aria-labelledby="telas-titulo" className="px-4 pt-24 md:px-12 md:pt-40">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -196,32 +196,70 @@ export default async function CasePage({ params }: PageProps) {
             </h2>
             <p className="mono-label text-ash">As telas principais</p>
           </div>
-          <Reveal as="ul" className="mt-12 grid gap-x-8 gap-y-12 md:mt-16 md:grid-cols-2">
-            {item.gallery.map((g, i) => (
-              <li key={g.src}>
-                <figure>
-                  <div className="overflow-hidden rounded-2xl ring-1 ring-white/10">
-                    <Image
-                      src={g.src}
-                      alt={`${item.name}: ${g.caption}`}
-                      width={g.width ?? 1600}
-                      height={g.height ?? Math.round((1600 * ah) / aw)}
-                      sizes="(min-width: 768px) 46vw, 92vw"
-                      className="h-auto w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02]"
-                    />
-                  </div>
-                  <figcaption className="mono-label mt-4 flex gap-3 text-ash">
-                    <span className="text-carmim-light">{pad(i + 1)}</span>
-                    {g.caption}
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </Reveal>
+          {wide.length > 0 && (
+            <Reveal as="ul" className="mt-12 grid gap-x-8 gap-y-12 md:mt-16 md:grid-cols-2">
+              {wide.map((g, i) => (
+                <li key={g.src}>
+                  <figure>
+                    <div className="overflow-hidden rounded-2xl ring-1 ring-white/10">
+                      <Image
+                        src={g.src}
+                        alt={shotAlt(g.caption, i + 1)}
+                        width={g.width ?? 1600}
+                        height={g.height ?? Math.round((1600 * ah) / aw)}
+                        sizes="(min-width: 768px) 46vw, 92vw"
+                        className="h-auto w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02]"
+                      />
+                    </div>
+                    <ShotCaption number={i + 1} caption={g.caption} />
+                  </figure>
+                </li>
+              ))}
+            </Reveal>
+          )}
+          {phones.length > 0 && (
+            <Reveal as="ul" className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:mt-16 md:grid-cols-3 md:gap-x-8 lg:grid-cols-4">
+              {phones.map((g, i) => {
+                const number = wide.length + i + 1;
+                const fullPage = g.height! / g.width! > 6;
+                return (
+                  <li key={g.src} className="mx-auto w-full max-w-[320px]">
+                    <figure>
+                      <a
+                        href={g.src}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Abrir a tela inteira: ${g.caption || `tela ${number}`} (abre em nova aba)`}
+                        className="relative block aspect-[9/19.5] overflow-hidden rounded-[22px] ring-1 ring-white/10"
+                      >
+                        <Image
+                          src={g.src}
+                          alt={shotAlt(g.caption, number)}
+                          width={g.width}
+                          height={g.height}
+                          sizes="(min-width: 1024px) 320px, (min-width: 768px) 30vw, 46vw"
+                          unoptimized={fullPage}
+                          className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02]"
+                        />
+                        {fullPage && (
+                          <span
+                            aria-hidden="true"
+                            className="mono-label absolute inset-x-2 bottom-2 rounded-full bg-black/75 py-2 text-center text-bone"
+                          >
+                            Ver inteira ↗
+                          </span>
+                        )}
+                      </a>
+                      <ShotCaption number={number} caption={g.caption} />
+                    </figure>
+                  </li>
+                );
+              })}
+            </Reveal>
+          )}
         </section>
       )}
 
-      {/* Contato */}
       <section data-form="drift" className="px-4 py-28 text-center md:px-12 md:py-40">
         <h2 className="text-[clamp(36px,4.8vw,80px)] leading-[0.98] font-medium tracking-[-0.045em]">
           Quer um projeto
@@ -248,7 +286,6 @@ export default async function CasePage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Próximo */}
       <Link
         href={`/trabalhos/${next.slug}`}
         data-cursor="Próximo"

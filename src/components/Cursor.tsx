@@ -3,10 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/motion";
 
-/**
- * Cursor redondo que segue o mouse. Sobre elementos com data-cursor="Texto"
- * vira um círculo carmim grande com o texto dentro.
- */
 export function Cursor() {
   const ref = useRef<HTMLDivElement>(null);
   const [label, setLabel] = useState<string | null>(null);

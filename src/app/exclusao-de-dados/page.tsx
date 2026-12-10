@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
 import { site } from "@/content/site";
 
-// Texto-base escrito para o que a empresa faz hoje. REVISAR com um advogado antes de publicar
-// e sempre que os sistemas passarem a guardar outros dados.
-
 export const metadata: Metadata = {
   title: "Exclusão de dados",
   description: "Como pedir a exclusão dos seus dados pessoais tratados pela BarrosSoftware.",
@@ -18,7 +15,7 @@ const sections: LegalSection[] = [
     title: "Como pedir",
     body: (
       <p>
-        Envie um e-mail para{" "}
+        Envie um email para{" "}
         <a href={`mailto:${site.contact.email}?subject=${encodeURIComponent("Exclusão de dados")}`}>{site.contact.email}</a>{" "}
         com o assunto “Exclusão de dados”. Você também pode pedir por mensagem à empresa que atendeu você.
       </p>
@@ -29,7 +26,7 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <li>Seu nome.</li>
-        <li>O número de telefone com DDD usado na conversa ou o e-mail usado no formulário.</li>
+        <li>O número de telefone com DDD usado na conversa ou o email usado no formulário.</li>
         <li>A empresa com quem você conversou, se for o caso.</li>
       </ul>
     ),

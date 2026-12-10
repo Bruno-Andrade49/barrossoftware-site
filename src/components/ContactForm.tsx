@@ -10,7 +10,6 @@ const BUDGETS = ["Até R$ 10 mil", "R$ 10 a 30 mil", "R$ 30 a 80 mil", "Acima de
 const field =
   "w-full rounded-xl border border-white/12 bg-white/[0.03] px-4 py-3.5 text-[16px] font-light text-bone outline-none transition-colors placeholder:text-ash/70 focus:border-carmim-light/70 focus:bg-white/[0.05]";
 
-/** Formulário curto de pedido de projeto: envia para /api/contato, que manda por e-mail. */
 export function ContactForm() {
   const [state, setState] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -39,7 +38,7 @@ export function ContactForm() {
     return (
       <div role="status" className="glass rounded-3xl px-6 py-10 text-center">
         <p className="mono-label text-carmim-light">Pedido enviado</p>
-        <p className="mt-4 text-[clamp(24px,3vw,34px)] leading-tight font-medium tracking-[-0.03em] [font-family:var(--font-display)]">
+        <p className="mt-4 text-[18px] md:text-[clamp(24px,3vw,34px)] leading-tight font-medium tracking-[-0.03em] [font-family:var(--font-display)]">
           Recebemos. Respondemos em até um dia útil<span className="text-carmim">.</span>
         </p>
       </div>
@@ -57,7 +56,7 @@ export function ContactForm() {
           <input name="nome" required autoComplete="name" maxLength={120} className={field} />
         </label>
         <label className="flex flex-col gap-2">
-          <span className="mono-label text-ash">E-mail *</span>
+          <span className="mono-label text-ash">Email *</span>
           <input name="email" type="email" required autoComplete="email" maxLength={160} className={field} />
         </label>
         <label className="flex flex-col gap-2">
@@ -100,9 +99,8 @@ export function ContactForm() {
         </label>
         <label className="flex flex-col gap-2 md:col-span-2">
           <span className="mono-label text-ash">O que você precisa? *</span>
-          <textarea name="mensagem" required minLength={10} maxLength={4000} rows={4} className={`${field} resize-y`} />
+          <textarea name="mensagem" required minLength={10} maxLength={4000} rows={4} className={`${field} resize-none`} />
         </label>
-        {/* campo-isca contra robôs: escondido de pessoas e leitores de tela */}
         <input name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       </div>
 

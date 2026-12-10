@@ -1,7 +1,5 @@
-// Trechos GLSL compartilhados pelos shaders de partículas.
 
-/** Ruído simplex 3D (Ashima Arts / Stefan Gustavson, licença MIT). */
-export const snoise = /* glsl */ `
+export const snoise = `
   vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
   vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
   vec4 permute(vec4 x) { return mod289(((x * 34.0) + 1.0) * x); }
@@ -47,25 +45,18 @@ export const snoise = /* glsl */ `
   }
 `;
 
-/** Corrente luminosa do hero. */
-export const river = /* glsl */ `
+export const river = `
   float riverY(float x, float t) {
     return 0.06 + sin(x * 1.1 + t * 0.18) * 0.12 + sin(x * 2.3 - t * 0.11) * 0.05;
   }
 `;
 
-/**
- * Formas por seção. Todas devolvem vec4(x, y, profundidade -1..1, brilho 0..1) em coordenadas
- * do mundo (y de -1 a 1, x de -aspecto a +aspecto).
- * uGeo[f] = centro (x, y) e tamanho (largura, altura) da área da forma f na tela.
- */
-export const forms = /* glsl */ `
+export const forms = `
   uniform vec4 uGeo[10];
   uniform sampler2D uWord;
 
   float hsh(float s, float k) { return fract(sin(s * k) * 43758.5453); }
 
-  // esfera de órbitas: latitudes de três planos inclinados que se cruzam
   vec3 orbitSphere(float seed, float t, vec2 c, float R) {
     float h1 = hsh(seed, 91.7);
     float h2 = hsh(seed, 47.3);
@@ -85,19 +76,16 @@ export const forms = /* glsl */ `
   vec4 formAt(int f, float seed, vec2 uv, float t) {
     vec4 g = uGeo[f];
     if (f == 1) {
-      // esfera da seção A empresa
       vec3 s = orbitSphere(seed, t, g.xy, min(g.z, g.w) * 0.36);
       return vec4(s, mix(0.1, 1.0, smoothstep(-0.9, 0.9, s.z)));
     }
     if (f == 4) {
-      // cabo trançado que atravessa as etapas do processo (horizontal; vertical se a área for alta)
       bool vert = g.w > g.z;
       float len = vert ? g.w : g.z;
       float wid = vert ? g.z : g.w;
       float sp = 0.035 + hsh(seed, 5.3) * 0.03;
       float s = fract(hsh(seed, 12.9) + t * sp);
       float lane = hsh(seed, 7.7);
-      // os fios se apertam em cada etapa (s = 1/8, 3/8, 5/8, 7/8) e abrem entre elas
       float env = abs(cos(s * 12.5664));
       float off = env * sin(t * 0.5 + lane * 6.2831) * wid * 0.45 * (0.35 + lane * 0.65);
       off += (hsh(seed, 3.1) - 0.5) * 0.012;
@@ -108,7 +96,6 @@ export const forms = /* glsl */ `
       return vec4(pos, z, fade * mix(0.05, 0.22, smoothstep(-1.0, 1.0, z)));
     }
     if (f == 5) {
-      // moldura: linhas correndo pelo contorno da foto
       float per = 2.0 * (g.z + g.w);
       float dir = hsh(seed, 8.8) > 0.5 ? 1.0 : -1.0;
       float d = fract(hsh(seed, 4.4) + t * (0.02 + hsh(seed, 6.6) * 0.025) * dir) * per;
@@ -123,15 +110,12 @@ export const forms = /* glsl */ `
       return vec4(g.xy + q, 0.0, mix(0.35, 0.8, 1.0 - ofs / 0.062));
     }
     if (f == 6) {
-      // contato: horizonte de linhas — fileiras que ondulam como um relevo, mais altas no centro
-      // e mais juntas ao fundo (perspectiva); cada partícula corre ao longo da sua fileira
       float rows = 22.0;
       float row = floor(hsh(seed, 4.1) * rows);
-      float depth = row / (rows - 1.0); // 0 = frente (embaixo), 1 = fundo (em cima)
+      float depth = row / (rows - 1.0);
       float u = fract(hsh(seed, 2.7) + t * (0.012 + hsh(seed, 6.2) * 0.012));
       float cx = u * 2.0 - 1.0;
       float env = exp(-cx * cx * 2.2);
-      // fases que mudam pouco de uma fileira para a outra: as linhas formam uma superfície contínua
       float wave = sin(u * 5.5 + row * 0.42 + t * 0.28) * 0.6 + sin(u * 11.0 - row * 0.3 + t * 0.4) * 0.25
                  + sin(u * 2.2 + row * 0.18 - t * 0.2) * 0.15;
       float yRow = g.y - g.w * 0.5 + pow(depth, 0.75) * g.w * 0.92;
@@ -141,10 +125,8 @@ export const forms = /* glsl */ `
       return vec4(pos, depth, fade * mix(0.3, 0.05, depth) * (0.2 + env * 0.8));
     }
     if (f == 7) {
-      // BARROS: pontos amostrados do texto, com um leve tremor para as linhas aparecerem
       vec4 w = texture2D(uWord, uv);
       float j = seed * 40.0;
-      // tremor proporcional ao tamanho das letras (no celular a palavra é menor e o tremor borrava)
       vec2 jit = vec2(cos(t * 5.0 + j), sin(t * 4.3 + j)) * 0.004 * clamp(g.w / 0.6, 0.25, 1.0);
       vec2 pos = vec2(g.x - g.z * 0.5 + w.x * g.z, g.y + g.w * 0.5 - w.y * g.w) + jit;
       return vec4(pos, 0.0, 1.7);
@@ -153,20 +135,12 @@ export const forms = /* glsl */ `
   }
 `;
 
-/**
- * Travessia entre seções: ao trocar de forma, cada partícula sai pela lateral (direita ao descer,
- * esquerda ao subir), dá a volta pela borda e entra pelo outro lado até a forma nova.
- * O estado vive na textura de velocidade: z = id da travessia em que a partícula já deu a volta
- * (parte inteira) + instante da volta (fração × 8 s); w = x do quadro anterior (para detectar a volta).
- * Precisa de `forms` antes (usa hsh).
- */
-export const transit = /* glsl */ `
+export const transit = `
   uniform float uTransStart;
   uniform float uTransId;
   uniform float uDir;
   uniform vec2 uHalf;
 
-  // quem está do lado da saída parte primeiro; um pouco de acaso para não sair em bloco
   float departAt(float x, float seed) {
     float edge = clamp(uDir * x / uHalf.x * 0.5 + 0.5, 0.0, 1.0);
     return (1.0 - edge) * 0.35 + hsh(seed, 9.1) * 0.3;
@@ -174,7 +148,6 @@ export const transit = /* glsl */ `
   bool wrappedNow(float z) { return abs(floor(z + 0.001) - uTransId) < 0.5; }
   float wrapAge(float z, float tt) { return tt - (fract(z + 0.001) - 0.001) * 8.0; }
 
-  // 0 = ainda na forma de saída; 1 = atravessando; 2 = chegou (ou não há travessia)
   float phaseOf(float moving, float tt, float dep, float z) {
     if (moving < 0.5 || wrappedNow(z) || tt > dep + 3.6) return 2.0;
     return tt > dep ? 1.0 : 0.0;

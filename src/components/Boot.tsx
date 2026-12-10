@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/motion";
 import { BOOT_EVENT, BOOT_KEY, isBooting } from "@/lib/boot";
 
-// Registro de inicialização: cada linha acende quando o progresso passa do ponto dela.
 const LOG: { at: number; tag: string; text: string }[] = [
   { at: 2, tag: "init", text: "runtime" },
   { at: 18, tag: "load", text: "fontes e estilos" },
@@ -15,7 +14,6 @@ const LOG: { at: number; tag: string; text: string }[] = [
 ];
 const WORD = ["Barros", "Software"] as const;
 
-/** Espera fontes e página carregadas, com teto: ninguém fica preso na tela de carregamento. */
 const pageReady = (cap: number) =>
   Promise.race([
     Promise.all([
@@ -27,11 +25,6 @@ const pageReady = (cap: number) =>
     new Promise<void>((r) => setTimeout(r, cap)),
   ]);
 
-/**
- * Tela de carregamento: a marca é digitada com o cursor, o registro de inicialização sobe linha a linha
- * e o contador vai de 000 a 100 seguindo o carregamento real (fontes + página). No fim, a tela sobe
- * e a barra vermelha do progresso vira a linha de varredura que revela o site.
- */
 export function Boot() {
   const [done, setDone] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -46,7 +39,7 @@ export function Boot() {
   const lines = useRef<(HTMLLIElement | null)[]>([]);
 
   useEffect(() => {
-    if (!isBooting()) return; // sem a marca no <html>, o CSS já esconde a tela
+    if (!isBooting()) return;
     const el = root.current!;
     const box = inner.current!;
     const t0 = performance.now();
@@ -62,8 +55,6 @@ export function Boot() {
       while (lit < LOG.length && v >= LOG[lit].at) lines.current[lit++]?.setAttribute("data-on", "");
     };
 
-    // a marca é digitada letra a letra; o cursor fica aceso enquanto digita e pisca quando para.
-    // Ao digitar "software" o cursor vai para o fim; pronto, volta para o meio, como na logo.
     const mid = caret.current!;
     const end = caretEnd.current!;
     const type = gsap.timeline({ delay: 0.15 });
@@ -105,7 +96,7 @@ export function Boot() {
         })
         .to(p, { v: 100, duration: 0.45, ease: "power3.out", onUpdate: render })
         .to(box, { opacity: 0, y: -24, duration: 0.45, ease: "power2.in" }, "+=0.3")
-        .call(() => void window.dispatchEvent(new Event(BOOT_EVENT)), [], "<0.15") // o hero começa enquanto a tela sobe
+        .call(() => void window.dispatchEvent(new Event(BOOT_EVENT)), [], "<0.15")
         .to(el, { yPercent: -100, duration: 1, ease: "expo.inOut" }, "<");
     };
     finish();
@@ -127,7 +118,6 @@ export function Boot() {
       aria-hidden="true"
       data-lenis-prevent
     >
-      {/* mesma grade de quatro colunas do hero */}
       <div className="pointer-events-none absolute inset-0 grid grid-cols-4 px-4 md:px-8">
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className={`border-l border-white/[0.05] ${i === 3 ? "border-r" : ""}`} />
@@ -146,8 +136,7 @@ export function Boot() {
 
         <div className="flex flex-1 flex-col items-center justify-center">
           <div className="flex max-w-full flex-col">
-            {/* a marca completa, invisível, reserva a largura: o bloco não se desloca enquanto ela é digitada */}
-            <p className="grid text-[clamp(44px,11vw,104px)] leading-none tracking-[-0.035em] [font-family:var(--font-display)]">
+            <p className="grid text-[33px] md:text-[clamp(44px,11vw,104px)] leading-none tracking-[-0.035em] [font-family:var(--font-display)]">
               <span className="invisible col-start-1 row-start-1 flex h-[1em] items-center" aria-hidden="true">
                 <span className="font-bold">{WORD[0]}</span>
                 <span className="mx-[0.07em] inline-block h-[0.8em] w-[0.075em] shrink-0" />
@@ -190,7 +179,7 @@ export function Boot() {
         <div className="flex items-end justify-between pb-5 md:pb-7">
           <span className="mono-label text-ash">Carregando a experiência</span>
           <span className="flex items-baseline gap-1 leading-none [font-family:var(--font-display)]">
-            <span ref={pct} className="text-[clamp(40px,8vw,72px)] font-light tracking-[-0.04em] tabular-nums">
+            <span ref={pct} className="text-[31px] md:text-[clamp(40px,8vw,72px)] font-light tracking-[-0.04em] tabular-nums">
               000
             </span>
             <span className="mono-label text-carmim-light">%</span>
@@ -198,7 +187,6 @@ export function Boot() {
         </div>
       </div>
 
-      {/* barra de progresso; no fim vira a linha de varredura que revela o site */}
       <div className="relative h-[2px] w-full bg-white/10">
         <div
           ref={bar}

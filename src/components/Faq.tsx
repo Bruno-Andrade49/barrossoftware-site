@@ -8,7 +8,6 @@ import { SectionLabel } from "./SectionLabel";
 
 const D = { duration: 0.55, ease: "power3.inOut" };
 
-/** Fecha um item animando a altura da resposta até zero. */
 function closeItem(d: HTMLDetailsElement) {
   const body = d.querySelector<HTMLElement>("[data-answer]");
   if (!body || prefersReducedMotion()) {
@@ -26,12 +25,6 @@ function closeItem(d: HTMLDetailsElement) {
   });
 }
 
-/**
- * Perguntas frequentes. Cada item é um <details>: o texto vai no HTML do servidor
- * (legível por buscadores e robôs de IA) e funciona mesmo sem JavaScript. Com JavaScript, a resposta
- * abre e fecha deslizando, e abrir uma pergunta fecha a que estava aberta.
- * O mesmo conteúdo alimenta o JSON-LD FAQPage da home.
- */
 export function Faq() {
   const list = useRef<HTMLDivElement>(null);
 
@@ -61,10 +54,10 @@ export function Faq() {
     >
       <div className="grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
-          <SectionLabel n="06" label="Perguntas" desc="O que mais perguntam antes de começar." rule={false} />
+          <SectionLabel n="07" label="Perguntas" desc="O que mais perguntam antes de começar." rule={false} />
           <h2
             id="perguntas-titulo"
-            className="mt-8 text-[clamp(40px,4.6vw,80px)] leading-[0.98] font-medium tracking-[-0.042em]"
+            className="mt-8 text-[31px] md:text-[clamp(40px,4.6vw,80px)] leading-[0.98] font-medium tracking-[-0.042em]"
           >
             Antes de
             <br />
@@ -87,7 +80,7 @@ export function Faq() {
                   <span className="mono-label mt-2 w-6 shrink-0 text-carmim-light">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="flex-1 text-[clamp(20px,1.8vw,28px)] leading-[1.2] font-medium tracking-[-0.03em]">
+                  <h3 className="flex-1 text-[15px] md:text-[clamp(20px,1.8vw,28px)] leading-[1.2] font-medium tracking-[-0.03em]">
                     {f.q}
                   </h3>
                   <span
