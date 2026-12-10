@@ -169,6 +169,10 @@ export function Hero() {
   return (
     <section ref={root} id="inicio" data-form="flow" className="relative isolate h-[100svh] min-h-[660px] overflow-hidden" aria-labelledby="hero-titulo">
       <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-[5] h-[30svh] min-h-[200px] bg-gradient-to-t from-void to-transparent"
+      />
+      <div
         className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
         aria-hidden="true"
       >
