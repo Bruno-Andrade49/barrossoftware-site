@@ -36,7 +36,7 @@ export const site = {
   social: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/bruno-andrade-386b331b6/" },
     { label: "GitHub", href: "https://github.com/Bruno-Andrade49" },
-    { label: "Instagram", href: "https://www.instagram.com/barros_software/" },
+    { label: "Instagram", href: "https://www.instagram.com/barrossoftware__/" },
   ],
 } as const;
 
