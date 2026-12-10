@@ -192,12 +192,20 @@ export function Hero() {
       </div>
 
       <div className="pointer-events-none relative z-10 flex h-full flex-col px-4 pt-[80px] pb-[calc(20px+env(safe-area-inset-bottom))] md:px-12 md:pt-[88px] md:pb-10">
-        <div ref={meta} className="mono-label grid grid-cols-[auto_auto] justify-between gap-2 text-[10px] tracking-[0.04em] text-ash md:grid-cols-4 md:justify-normal md:gap-4 md:text-[11px] md:tracking-[0.06em]">
-          <span>(BR) Empresa de software</span>
+        <div ref={meta} className="mono-label grid grid-cols-[auto_auto] justify-between gap-2 text-[10px] leading-[1.6] tracking-[0.04em] text-ash md:grid-cols-4 md:justify-normal md:gap-4 md:text-[11px] md:leading-[1.4] md:tracking-[0.06em]">
+          <span className="whitespace-nowrap">
+            <span className="block md:inline">(BR) Empresa</span>
+            <span className="hidden md:inline"> </span>
+            <span className="block md:inline">de software</span>
+          </span>
           <span className="hidden md:block">Sistemas / Apps</span>
           <span className="hidden md:block">Sites / IA</span>
-          <span className="text-right">
-            Roliúde Nordestina · <LocalClock /> BRT
+          <span className="text-right whitespace-nowrap">
+            <span className="block md:inline">Roliúde Nordestina</span>
+            <span className="hidden md:inline"> · </span>
+            <span className="block md:inline">
+              <LocalClock /> BRT
+            </span>
           </span>
         </div>
 
@@ -226,7 +234,7 @@ export function Hero() {
           </dd>
         </dl>
 
-        <div className="glass mono-label mt-6 grid grid-cols-3 rounded-2xl px-4 py-2.5 text-[10px] tracking-[0.04em] text-ash md:hidden" aria-hidden="true">
+        <div className="glass mono-label mt-3.5 grid grid-cols-3 rounded-2xl px-4 py-2.5 text-[10px] tracking-[0.04em] text-ash md:hidden" aria-hidden="true">
           <span className="flex flex-col gap-1">
             Partículas
             <span ref={countMobile} className="text-bone tabular-nums">
