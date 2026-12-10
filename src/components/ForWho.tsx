@@ -4,9 +4,12 @@ import Link from "next/link";
 import { useId, useRef, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { track } from "@vercel/analytics";
 import { segments, whatsappLink, type Segment } from "@/content/site";
+import { Observer } from "gsap/Observer";
 import { gsap, ScrollTrigger } from "@/lib/motion";
 import { useIdleEffect } from "@/lib/useIdleEffect";
 import { SectionLabel } from "./SectionLabel";
+
+gsap.registerPlugin(Observer);
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const LOT = segments.length;
@@ -259,7 +262,7 @@ function StreetHeader() {
       </p>
       <p className="mono-label mt-6 flex items-center gap-2 text-ash">
         <span aria-hidden="true">→</span>
-        <span className="md:hidden">Role para andar pela rua</span>
+        <span className="md:hidden">Role ou arraste para andar pela rua</span>
         <span className="hidden md:inline">Role para descer a rua</span>
       </p>
     </>
@@ -349,6 +352,7 @@ export function ForWho() {
         if (label.current) label.current.textContent = segments[i].sign;
       }
     };
+    let swipe: Observer | undefined;
     const ctx = gsap.context(() => {
       measure();
       setLit(0);
@@ -389,9 +393,30 @@ export function ForWho() {
         },
       });
       pin = tween.scrollTrigger;
+      let stepped = false;
+      const go = (dir: 1 | -1) => {
+        if (stepped) return;
+        stepped = true;
+        const trigger = tween.scrollTrigger;
+        const target = Math.min(LOT, Math.max(0, current + dir));
+        if (!trigger || target === current) return;
+        window.scrollTo({ top: trigger.start + stopPoints()[target] * (trigger.end - trigger.start), behavior: "smooth" });
+      };
+      swipe = Observer.create({
+        target: st,
+        type: "touch",
+        tolerance: 30,
+        lockAxis: true,
+        onPress: () => {
+          stepped = false;
+        },
+        onLeft: () => go(1),
+        onRight: () => go(-1),
+      });
     }, st);
     return () => {
       window.clearTimeout(timer);
+      swipe?.kill();
       ScrollTrigger.removeEventListener("scrollStart", onStart);
       t.removeEventListener("click", onDot);
       ctx.revert();
@@ -405,7 +430,7 @@ export function ForWho() {
       </div>
 
       <div ref={stage} data-street-stage
-        className="street relative mt-10 h-[var(--h)] overflow-hidden"
+        className={`street relative mt-10 h-[var(--h)] overflow-hidden ${reduced ? "" : "touch-pan-y"}`}
         style={{ "--h": "max(100svh, 560px)" } as CSSProperties}>
         {!reduced && (
           <div
