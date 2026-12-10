@@ -241,8 +241,20 @@ export function ForWho() {
       centers = stops.map((s) => s.offsetLeft + s.offsetWidth / 2);
     };
     const distance = () => Math.max(0, t.scrollWidth - window.innerWidth);
+    const points = () => {
+      const d = distance() || 1;
+      return centers.map((c) => Math.min(1, Math.max(0, (c - window.innerWidth / 2) / d)));
+    };
+    const nearest = (v: number) => {
+      const pts = points();
+      let n = 0;
+      pts.forEach((pt, k) => {
+        if (Math.abs(pt - v) < Math.abs(pts[n] - v)) n = k;
+      });
+      return n;
+    };
     const setLit = (i: number) => {
-      if (i === current) return;
+      if (i === current && stops[i]?.getAttribute("data-lit") === "true") return;
       stops.forEach((s, k) => s.setAttribute("data-lit", k === i ? "true" : "false"));
       current = i;
       if (progress.current) progress.current.style.opacity = i < LOT ? "1" : "0";
@@ -264,10 +276,7 @@ export function ForWho() {
           pin: true,
           scrub: 0.7,
           snap: {
-            snapTo: (v: number) => {
-              const d = distance() || 1;
-              return centers.map((c) => Math.min(1, Math.max(0, (c - window.innerWidth / 2) / d))).reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a));
-            },
+            snapTo: (v: number) => points()[nearest(v)],
             duration: { min: 0.3, max: 0.7 },
             delay: 0.05,
             ease: "power3.inOut",
@@ -275,16 +284,8 @@ export function ForWho() {
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onRefresh: measure,
-          onUpdate: (self) => {
-            const center = self.progress * distance() + window.innerWidth / 2;
-            let best = 0;
-            let bestD = Infinity;
-            centers.forEach((c, k) => {
-              const d = Math.abs(c - center);
-              if (d < bestD) [best, bestD] = [k, d];
-            });
-            setLit(best);
-          },
+          onLeaveBack: () => setLit(0),
+          onUpdate: (self) => setLit(nearest(self.progress)),
         },
       });
     }, st);
@@ -319,7 +320,7 @@ export function ForWho() {
         >
           <div
             ref={track}
-            className="relative flex h-full w-max items-end pr-[calc(50vw-160px)] pb-[calc(var(--h)*var(--g))] pl-[calc(50vw-var(--sw)/2)] md:pr-[calc(50vw-210px)] md:pl-[calc(35vw-var(--sw)/2)] lg:pl-12"
+            className="relative flex h-full w-max items-end pr-[calc(50vw-160px)] pb-[calc(var(--h)*var(--g))] pl-[calc(50vw-var(--sw)/2)] md:pr-[calc(50vw-210px)] md:pl-[calc(35vw-var(--sw)/2)] lg:pl-[max(3rem,calc(50vw-720px))]"
           >
             <div aria-hidden="true" className="absolute inset-x-0 bottom-[calc(var(--h)*var(--g))] h-px bg-bone/15" />
             <div aria-hidden="true" className="absolute inset-x-0 bottom-[calc(var(--h)*var(--g)-10px)] border-t border-dashed border-bone/10" />
