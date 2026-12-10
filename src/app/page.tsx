@@ -4,6 +4,7 @@ import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
 import { CodeRain } from "@/components/CodeRain";
 import { Services } from "@/components/Services";
+import { ForWho } from "@/components/ForWho";
 import { Work } from "@/components/Work";
 import { ClientLogos } from "@/components/ClientLogos";
 import { Testimonials } from "@/components/Testimonials";
@@ -34,6 +35,7 @@ export default async function Home() {
       <Hero />
       <CodeRain />
       <Services />
+      <ForWho />
       {cases.length > 0 && <Work cases={cases} />}
       <ClientLogos />
       <Testimonials />

@@ -27,7 +27,7 @@ export function Process() {
 
   return (
     <section id="processo" data-form="path" className="relative px-4 py-28 md:px-12 md:py-40" aria-labelledby="processo-titulo">
-      <SectionLabel n="04" label="Processo" desc="Quatro etapas, com entrega para testar toda semana." />
+      <SectionLabel n="05" label="Processo" desc="Quatro etapas, com entrega para testar toda semana." />
 
       <div className="mt-10 grid gap-8 md:grid-cols-12 md:items-end">
         <h2

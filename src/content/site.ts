@@ -48,6 +48,92 @@ export const whatsappUrl = `https://wa.me/${site.contact.whatsapp}?text=${encode
   "Olá! Vim pelo site e quero conversar sobre um projeto.",
 )}`;
 
+export const whatsappLink = (text: string) => `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(text)}`;
+
+export type Segment = {
+  id: string;
+  label: string;
+  phrase: string;
+  chatName: string;
+  client: string;
+  robot: string;
+  items: readonly { title: string; text: string }[];
+  cta: string;
+  message: string;
+};
+
+const segment = (
+  id: string,
+  label: string,
+  phrase: string,
+  chatName: string,
+  client: string,
+  robot: string,
+  items: [string, string][],
+): Segment => ({
+  id,
+  label,
+  phrase,
+  chatName,
+  client,
+  robot,
+  items: items.map(([title, text]) => ({ title, text })),
+  cta: `Quero isso para ${phrase}`,
+  message: `Oi! Tenho ${phrase} e quero saber como vocês podem ajudar.`,
+});
+
+export const segments: readonly Segment[] = [
+  segment("barbearia", "Barbearia", "uma barbearia", "Barbearia do Zé", "Tem horário amanhã às 15h?", "Tem sim! Prefere com o Lucas ou com o Rafa?", [
+    ["Agenda pelo WhatsApp", "o cliente marca sozinho, sem você parar o corte."],
+    ["Lembrete automático", "um dia antes, para ninguém esquecer o horário."],
+    ["Cartão fidelidade digital", "no décimo corte, o próximo é por conta da casa."],
+  ]),
+  segment("farmacia", "Farmácia", "uma farmácia", "Farmácia Bem Estar", "Vocês têm dipirona gotas?", "Temos! Entrega em 30 minutos ou retirada no balcão?", [
+    ["Pedido pelo WhatsApp", "com foto da receita e entrega no bairro."],
+    ["Aviso de recompra", "lembra o cliente quando o remédio de uso contínuo está acabando."],
+    ["Estoque com validade", "alerta antes de vencer e na hora de repor."],
+  ]),
+  segment("padaria", "Padaria", "uma padaria", "Padaria Pão Quente", "Quero um bolo de ninho para sábado", "Anotado! Qual o tamanho? O sinal pode ser no Pix.", [
+    ["Encomendas com sinal no Pix", "o pedido só entra na fila depois de pago."],
+    ["Cardápio do dia", "enviado cedo para a sua lista de clientes."],
+    ["Caixa e estoque", "cada venda baixa o estoque sozinha."],
+  ]),
+  segment("clinica", "Clínica", "uma clínica", "Clínica Vida", "Queria marcar com a dermatologista", "Temos terça às 9h ou quinta às 14h. Qual prefere?", [
+    ["Marcação pelo WhatsApp", "a agenda mostra só os horários livres."],
+    ["Confirmação automática", "menos faltas e menos buraco na agenda."],
+    ["Site com especialidades", "o paciente encontra você no Google."],
+  ]),
+  segment("petshop", "Pet shop", "um pet shop", "Pet Amigo", "O Thor já está pronto?", "Está cheiroso e esperando você! Pode vir buscar.", [
+    ["Agenda de banho e tosa", "com aviso quando o pet estiver pronto."],
+    ["Lembrete de vacina", "o tutor recebe a data certa no WhatsApp."],
+    ["Loja de ração online", "pedido pelo site com entrega."],
+  ]),
+  segment("restaurante", "Restaurante", "um restaurante", "Sabor da Terra", "Me vê 2 X tudo e uma coca", "Fechado! Total R$ 42,00. Pix ou dinheiro?", [
+    ["Pedido direto no WhatsApp", "sem pagar taxa de aplicativo."],
+    ["Comanda na cozinha", "o pedido sai impresso na hora."],
+    ["Relatório de vendas", "você vê o que mais vende e em qual horário."],
+  ]),
+  segment("loja-roupas", "Loja de roupas", "uma loja de roupas", "Loja Estilo", "Chegou a blusa preta no M?", "Chegou hoje! Separo uma para você?", [
+    ["Catálogo online", "ligado ao estoque da loja."],
+    ["Aviso de reposição", "o cliente é avisado quando chega o tamanho dele."],
+    ["Vendas num lugar só", "loja física e Instagram no mesmo painel."],
+  ]),
+  segment("academia", "Academia", "uma academia", "Academia Força", "Quanto é a mensalidade?", "É R$ 89,90. Quer agendar uma aula experimental?", [
+    ["Cobrança automática no Pix", "a mensalidade é lembrada e cobrada sozinha."],
+    ["Aviso para quem sumiu", "mensagem para quem não aparece há 7 dias."],
+    ["Treino no celular", "o aluno vê a ficha dele quando quiser."],
+  ]),
+  {
+    ...segment("outro", "Outro negócio", "o seu negócio", "Seu negócio", "Dá para automatizar o meu atendimento?", "Conta o que mais toma o seu tempo. Se é repetido, dá!", [
+      ["Conversa sem compromisso", "você conta a rotina e a gente aponta o que dá para automatizar."],
+      ["Proposta clara", "escopo, prazo e preço antes de começar."],
+      ["Feito sob medida", "nada de sistema pronto que não serve para você."],
+    ]),
+    cta: "Quero conversar sobre o meu negócio",
+    message: "Oi! Quero saber o que dá para automatizar no meu negócio.",
+  },
+];
+
 export const founder = {
   name: "Bruno Andrade",
   role: "Fundador · design e desenvolvimento",

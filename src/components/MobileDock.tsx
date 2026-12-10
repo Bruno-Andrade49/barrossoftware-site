@@ -6,10 +6,11 @@ import { useEffect, useState } from "react";
 const SECTIONS: [string, string | null][] = [
   ["inicio", null],
   ["servicos", "02 · Serviços"],
-  ["trabalhos", "03 · Trabalhos"],
-  ["processo", "04 · Processo"],
-  ["sobre", "05 · A empresa"],
-  ["perguntas", "06 · Perguntas"],
+  ["para-quem", "03 · Para quem"],
+  ["trabalhos", "04 · Trabalhos"],
+  ["processo", "05 · Processo"],
+  ["sobre", "06 · A empresa"],
+  ["perguntas", "07 · Perguntas"],
   ["contato", null],
   ["rodape", null],
 ];

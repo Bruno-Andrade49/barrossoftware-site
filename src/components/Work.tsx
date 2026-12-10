@@ -134,7 +134,7 @@ export function Work({ cases }: { cases: Case[] }) {
           className="flex h-full items-center overflow-x-auto [scrollbar-width:none] motion-safe:overflow-visible [&::-webkit-scrollbar]:hidden"
         >
           <div className="hidden shrink-0 flex-col justify-center md:flex md:w-[42vw] md:pr-0 md:pl-12">
-            <SectionLabel n="03" label="Trabalhos" desc="Sites e lojas feitos do zero." rule={false} />
+            <SectionLabel n="04" label="Trabalhos" desc="Sites e lojas feitos do zero." rule={false} />
             <h2
               className="mt-8 text-[33px] md:text-[clamp(44px,4.6vw,80px)] leading-[0.98] font-medium tracking-[-0.042em]"
             >
@@ -216,7 +216,7 @@ export function Work({ cases }: { cases: Case[] }) {
         </div>
 
         <div className="pointer-events-none absolute inset-x-6 top-[112px] z-10 md:hidden">
-          <SectionLabel n="03" label="Trabalhos" desc="Sites e lojas feitos do zero." rule={false} />
+          <SectionLabel n="04" label="Trabalhos" desc="Sites e lojas feitos do zero." rule={false} />
           <h2 className="mt-3 text-[24px] leading-[1.05] font-medium tracking-[-0.042em]">
             Trabalhos recentes<span className="text-carmim">.</span>
           </h2>
