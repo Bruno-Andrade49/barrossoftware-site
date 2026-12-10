@@ -13,7 +13,7 @@ gsap.registerPlugin(Observer);
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const LOT = segments.length;
-const MESSAGE = "Oi! Vi a rua do site e quero colocar o meu negócio nela.";
+const MESSAGE = "Oi! Vi a rua do site e quero informatizar o meu negócio.";
 
 const subscribeMotion = (cb: () => void) => {
   const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -231,7 +231,7 @@ function Lot({ lit }: { lit: boolean }) {
         onClick={() => track("para_quem", { segmento: "lote" })}
         className="btn-glow min-h-11 w-full justify-center py-[17px] text-center md:w-auto md:py-[14px]"
       >
-        Colocar meu negócio na rua <span aria-hidden="true">→</span>
+        Informatizar meu negócio <span aria-hidden="true">→</span>
       </a>
       <Link href="/exemplos" className="mono-label inline-flex min-h-11 items-center text-ash underline-offset-4 transition-colors hover:text-bone hover:underline">
         Ver exemplos funcionando
