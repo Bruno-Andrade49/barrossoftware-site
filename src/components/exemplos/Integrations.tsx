@@ -43,6 +43,18 @@ const nodes = [
     ),
   },
   {
+    name: "Maquininha de cartão",
+    text: "O valor da venda vai direto para a maquininha, sem digitar duas vezes.",
+    event: "15:13 · Cartão aprovado na maquininha · R$ 27,50",
+    icon: icon(
+      <>
+        <rect x="6" y="2.5" width="12" height="19" rx="2" />
+        <path d="M9 6h6v4H9z" />
+        <path d="M9 14h.01M12 14h.01M15 14h.01M9 17.5h.01M12 17.5h.01M15 17.5h.01" />
+      </>,
+    ),
+  },
+  {
     name: "Instagram",
     text: "O mesmo robô responde as mensagens do Direct.",
     event: "18:20 · Nova conversa no Direct respondida",
@@ -62,6 +74,41 @@ const nodes = [
       <>
         <path d="M5 8h14l-1 12H6z" />
         <path d="M9 8a3 3 0 0 1 6 0" />
+      </>,
+    ),
+  },
+  {
+    name: "Mercado Livre e Shopee",
+    text: "Vendeu no marketplace, o estoque da loja baixa junto.",
+    event: "10:42 · Venda no Mercado Livre, estoque atualizado",
+    icon: icon(
+      <>
+        <path d="M4.5 9.5L6 4h12l1.5 5.5" />
+        <path d="M4.5 9.5a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0" />
+        <path d="M6 12v8h12v-8M10 20v-4.5h4V20" />
+      </>,
+    ),
+  },
+  {
+    name: "Correios e Melhor Envio",
+    text: "Calcula o frete na hora e gera a etiqueta do pedido.",
+    event: "16:20 · Etiqueta do pedido nº 051 gerada",
+    icon: icon(
+      <>
+        <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" />
+        <path d="M4 7.5l8 4.5 8-4.5M12 12v9" />
+      </>,
+    ),
+  },
+  {
+    name: "Google Agenda",
+    text: "Encomenda com dia marcado entra na sua agenda, com lembrete.",
+    event: "17:30 · Retirada de sábado às 9:00 agendada",
+    icon: icon(
+      <>
+        <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
+        <path d="M3.5 10h17M8 3v4M16 3v4" />
+        <path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01" />
       </>,
     ),
   },
@@ -108,7 +155,7 @@ const nodes = [
 ];
 
 const pos = nodes.map((_, i) => {
-  const a = ((-90 + 45 * i) * Math.PI) / 180;
+  const a = ((-90 + (360 / nodes.length) * i) * Math.PI) / 180;
   return { x: 50 + 40 * Math.cos(a), y: 50 + 37 * Math.sin(a) };
 });
 
@@ -145,7 +192,7 @@ export function Integrations() {
         </p>
 
         <div className="mt-14 hidden items-center gap-10 lg:grid lg:grid-cols-[minmax(0,1fr)_320px]">
-          <div className={`relative mx-auto aspect-[4/3] w-full max-w-[720px] ${inView ? "hub-flow" : ""}`}>
+          <div className={`relative mx-auto aspect-square w-full max-w-[720px] ${inView ? "hub-flow" : ""}`}>
             <svg
               viewBox="0 0 100 100"
               preserveAspectRatio="none"
