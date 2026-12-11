@@ -130,7 +130,7 @@ export function Work({ cases }: { cases: Case[] }) {
         className="pointer-events-none absolute inset-x-0 -bottom-[30svh] -z-[1] h-[30svh] bg-gradient-to-t from-transparent to-void"
       />
       <div ref={wrap} className="work-wrap" style={{ "--n": cases.length } as CSSProperties}>
-        <div ref={stage} className="sticky top-0 h-[100svh] min-h-[620px] overflow-hidden bg-void">
+        <div ref={stage} data-work-stage className="sticky top-0 h-[100svh] min-h-[620px] overflow-hidden bg-void">
           <div
             ref={track}
             className="flex h-full items-center overflow-x-auto [scrollbar-width:none] motion-safe:overflow-visible [&::-webkit-scrollbar]:hidden"
@@ -160,7 +160,7 @@ export function Work({ cases }: { cases: Case[] }) {
                 key={c.slug}
                 data-panel
                 aria-label={c.name}
-                className="flex h-full w-screen shrink-0 flex-col justify-center px-6 pt-[212px] pb-16 md:w-[94vw] md:flex-row md:items-center md:px-12 md:pt-24 md:pb-20"
+                className="flex h-full w-screen shrink-0 flex-col justify-center px-6 pt-[212px] pb-16 max-md:pb-[calc(100px+env(safe-area-inset-bottom))] md:w-[94vw] md:flex-row md:items-center md:px-12 md:pt-24 md:pb-20"
               >
                 <div className="flex w-full flex-col gap-6 md:grid md:grid-cols-12 md:items-center md:gap-12">
                   <div className="relative md:col-span-8">
@@ -169,7 +169,7 @@ export function Work({ cases }: { cases: Case[] }) {
                     </div>
                     <div
                       data-phone
-                      className="mx-auto h-[min(36svh,400px)] w-fit drop-shadow-[0_30px_50px_rgb(0_0_0/0.7)] md:absolute md:-right-6 md:-bottom-12 md:mx-0 md:h-[80%]"
+                      className="mx-auto h-[min(26svh,400px)] w-fit drop-shadow-[0_30px_50px_rgb(0_0_0/0.7)] md:absolute md:-right-6 md:-bottom-12 md:mx-0 md:h-[80%]"
                     >
                       <ProjectClip item={c} variant="mobile" className="h-full" />
                     </div>

@@ -6,6 +6,7 @@ import { track } from "@vercel/analytics";
 import { segments, whatsappLink, type Segment } from "@/content/site";
 import { Observer } from "gsap/Observer";
 import { gsap, ScrollTrigger } from "@/lib/motion";
+import { getLenis } from "@/lib/lenis";
 import { refreshWhenQuiet, useIdleEffect } from "@/lib/useIdleEffect";
 import { SectionLabel } from "./SectionLabel";
 
@@ -298,10 +299,12 @@ export function ForWho() {
     if (!w || !t || reduced) return;
     let lastW = -1;
     let lastH = 0;
+    let lastIW = -1;
     const apply = (width: number, height: number) => {
-      if (width === lastW && Math.abs(height - lastH) < 150) return;
+      if (width === lastW && window.innerWidth === lastIW && Math.abs(height - lastH) < 150) return;
       lastW = width;
       lastH = height;
+      lastIW = window.innerWidth;
       w.style.setProperty("--dist", `${Math.max(0, t.scrollWidth - window.innerWidth)}px`);
     };
     apply(t.offsetWidth, t.offsetHeight);
@@ -316,7 +319,16 @@ export function ForWho() {
       if (lastW !== before) refreshWhenQuiet();
     });
     ro.observe(t);
-    return () => ro.disconnect();
+    const onResize = () => {
+      if (window.innerWidth === lastIW) return;
+      apply(t.offsetWidth, t.offsetHeight);
+      refreshWhenQuiet();
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", onResize);
+    };
   }, [reduced]);
 
   useIdleEffect(() => {
@@ -398,6 +410,7 @@ export function ForWho() {
       }
     };
     let swipe: Observer | undefined;
+    let stopSettle = () => {};
     const ctx = gsap.context(() => {
       measure();
       setLit(0);
@@ -456,8 +469,63 @@ export function ForWho() {
         onLeft: () => go(1),
         onRight: () => go(-1),
       });
+      if (coarse) {
+        const trigger = tween.scrollTrigger;
+        let debounce = 0;
+        let settling = false;
+        let down = false;
+        const settle = () => {
+          if (!trigger || down || settling) return;
+          const span = trigger.end - trigger.start;
+          const p = (window.scrollY - trigger.start) / span;
+          if (p <= 0.01 || p >= 0.99) return;
+          const target = trigger.start + stopPoints()[nearest(p)] * span;
+          if (Math.abs(target - window.scrollY) < 2) return;
+          settling = true;
+          const done = () => {
+            settling = false;
+          };
+          window.setTimeout(done, 520);
+          const lenis = getLenis();
+          if (lenis) lenis.scrollTo(target, { duration: 0.45, easing: (x) => 1 - Math.pow(1 - x, 3), lock: false });
+          else window.scrollTo({ top: target, behavior: "smooth" });
+        };
+        const queue = () => {
+          window.clearTimeout(debounce);
+          if (!settling) debounce = window.setTimeout(settle, 150);
+        };
+        const onDown = () => {
+          down = true;
+          window.clearTimeout(debounce);
+          if (settling) {
+            settling = false;
+            const lenis = getLenis();
+            if (lenis) lenis.scrollTo(window.scrollY, { immediate: true });
+            else window.scrollTo({ top: window.scrollY, behavior: "instant" });
+          }
+        };
+        const onUp = () => {
+          down = false;
+          queue();
+        };
+        const supportsEnd = "onscrollend" in window;
+        if (supportsEnd) window.addEventListener("scrollend", queue);
+        else window.addEventListener("scroll", queue, { passive: true });
+        window.addEventListener("touchstart", onDown, { passive: true });
+        window.addEventListener("touchend", onUp, { passive: true });
+        window.addEventListener("touchcancel", onUp, { passive: true });
+        stopSettle = () => {
+          window.clearTimeout(debounce);
+          window.removeEventListener("scrollend", queue);
+          window.removeEventListener("scroll", queue);
+          window.removeEventListener("touchstart", onDown);
+          window.removeEventListener("touchend", onUp);
+          window.removeEventListener("touchcancel", onUp);
+        };
+      }
     }, st);
     return () => {
+      stopSettle();
       window.clearTimeout(timer);
       swipe?.kill();
       ScrollTrigger.removeEventListener("scrollStart", onStart);
@@ -512,7 +580,7 @@ export function ForWho() {
                       <ShopSvg seg={seg} />
                     </div>
                     <Cards seg={seg} />
-                    <ul className="shop-tags absolute top-full left-1/2 mt-7 flex w-[340px] -translate-x-1/2 flex-wrap justify-center gap-2 max-md:static max-md:order-3 max-md:mt-3 max-md:h-[var(--tr)] max-md:shrink-0 max-md:translate-x-0 max-md:content-start">
+                    <ul className="shop-tags absolute top-full left-1/2 mt-7 flex w-[340px] -translate-x-1/2 flex-wrap justify-center gap-2 max-md:static max-md:w-[min(340px,calc(100vw-32px))] max-md:order-3 max-md:mt-3 max-md:h-[var(--tr)] max-md:shrink-0 max-md:translate-x-0 max-md:content-start">
                       {seg.tags.map((tag) => (
                         <li key={tag} className="mono-label glass-chip rounded-full px-3 py-1.5 text-bone/70">
                           {tag}
