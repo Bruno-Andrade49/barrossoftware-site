@@ -479,7 +479,10 @@ export function ForWho() {
           const span = trigger.end - trigger.start;
           const p = (window.scrollY - trigger.start) / span;
           if (p <= 0.01 || p >= 0.99) return;
-          const target = trigger.start + stopPoints()[nearest(p)] * span;
+          const points = stopPoints();
+          const n = nearest(p);
+          if ((n === 0 && p < 0.05) || (n === points.length - 1 && p > 0.95)) return;
+          const target = trigger.start + points[n] * span;
           if (Math.abs(target - window.scrollY) < 2) return;
           settling = true;
           const done = () => {
