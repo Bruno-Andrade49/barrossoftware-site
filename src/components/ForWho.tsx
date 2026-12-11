@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useRef, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { track } from "@vercel/analytics";
 import { segments, whatsappLink, type Segment } from "@/content/site";
 import { Observer } from "gsap/Observer";
 import { gsap, ScrollTrigger } from "@/lib/motion";
-import { useIdleEffect } from "@/lib/useIdleEffect";
+import { refreshWhenQuiet, useIdleEffect } from "@/lib/useIdleEffect";
 import { SectionLabel } from "./SectionLabel";
 
 gsap.registerPlugin(Observer);
@@ -164,9 +164,9 @@ function Dots() {
 }
 
 function Cards({ seg }: { seg: Segment }) {
-  const box = "rounded-2xl border border-white/10 bg-void/70 p-3 backdrop-blur-md col-start-1 row-start-1";
+  const box = "rounded-2xl border border-white/10 bg-void/70 p-3 pointer-fine:backdrop-blur-md pointer-coarse:bg-void/90 col-start-1 row-start-1";
   return (
-    <div className="cards absolute bottom-[calc(100%-var(--co))] left-1/2 z-10 grid w-[var(--cw)] grid-cols-[minmax(0,1fr)] -translate-x-1/2 md:-translate-x-[calc(50%+146px)] lg:-translate-x-1/2">
+    <div className="cards absolute bottom-[calc(100%-var(--co))] left-1/2 z-10 grid max-md:static max-md:order-1 max-md:mb-[calc(var(--co)*-1)] max-md:min-h-0 max-md:flex-1 max-md:translate-x-0 max-md:content-end w-[var(--cw)] grid-cols-[minmax(0,1fr)] -translate-x-1/2 md:-translate-x-[calc(50%+146px)] lg:-translate-x-1/2">
       <div className={`chat-card ${box}`}>
         <p className="mono-label border-b border-white/10 pb-2 text-ash">WhatsApp · 23:47</p>
         <div className="flex flex-col gap-2 pt-3">
@@ -216,7 +216,7 @@ function Cards({ seg }: { seg: Segment }) {
 
 function Lamp() {
   return (
-    <div aria-hidden="true" className="relative flex w-[18vw] shrink-0 items-end justify-center md:w-[8vw]">
+    <div aria-hidden="true" className="relative flex w-[18vw] shrink-0 items-end justify-center max-md:mb-[calc(var(--bot)+var(--tr)+12px)] md:w-[8vw]">
       <div className="absolute bottom-[100px] size-[170px] rounded-full bg-[radial-gradient(circle,rgb(200_16_46/0.15),transparent_70%)] md:size-[220px]" />
       <svg viewBox="0 0 30 190" className="relative h-[190px] w-[30px] overflow-visible">
         <path d="M15 190V28" className="shop-line" />
@@ -232,7 +232,7 @@ function Lot({ lit }: { lit: boolean }) {
     <div
       data-stop
       data-lit={lit ? "true" : "false"}
-      className="shop relative flex w-[320px] shrink-0 snap-center flex-col items-center gap-3 md:w-[420px]"
+      className="shop relative flex w-[320px] shrink-0 snap-center flex-col items-center gap-3 max-md:mb-[calc(var(--bot)+var(--tr)+12px)] md:w-[420px]"
     >
       <h3 className="text-heading-sm text-bone">
         Falta o seu<span className="text-carmim">.</span>
@@ -284,6 +284,7 @@ function StreetHeader() {
 
 export function ForWho() {
   const reduced = useSyncExternalStore(subscribeMotion, reducedNow, () => false);
+  const wrap = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const counter = useRef<HTMLSpanElement>(null);
@@ -291,18 +292,48 @@ export function ForWho() {
   const progress = useRef<HTMLDivElement>(null);
   const lit = reduced ? "true" : "false";
 
+  useLayoutEffect(() => {
+    const w = wrap.current;
+    const t = track.current;
+    if (!w || !t || reduced) return;
+    let lastW = -1;
+    let lastH = 0;
+    const apply = (width: number, height: number) => {
+      if (width === lastW && Math.abs(height - lastH) < 150) return;
+      lastW = width;
+      lastH = height;
+      w.style.setProperty("--dist", `${Math.max(0, t.scrollWidth - window.innerWidth)}px`);
+    };
+    apply(t.offsetWidth, t.offsetHeight);
+    let first = true;
+    const ro = new ResizeObserver(() => {
+      if (first) {
+        first = false;
+        return;
+      }
+      const before = lastW;
+      apply(t.offsetWidth, t.offsetHeight);
+      if (lastW !== before) refreshWhenQuiet();
+    });
+    ro.observe(t);
+    return () => ro.disconnect();
+  }, [reduced]);
+
   useIdleEffect(() => {
-    const st = stage.current;
+    const st = wrap.current;
     const t = track.current;
     if (!st || !t || reduced) return;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
     const stops = Array.from(t.querySelectorAll<HTMLElement>("[data-stop]"));
     let centers: number[] = [];
     let current = -1;
     const measure = () => {
       centers = stops.map((s) => s.offsetLeft + s.offsetWidth / 2);
+      pts = computePoints();
     };
     const distance = () => Math.max(0, t.scrollWidth - window.innerWidth);
-    const stopPoints = () => {
+    let pts: number[] = [];
+    const computePoints = () => {
       const d = distance() || 1;
       const out = centers.map((c) => Math.min(1, Math.max(0, (c - window.innerWidth / 2) / d)));
       const n = out.length;
@@ -321,6 +352,7 @@ export function ForWho() {
       }
       return out;
     };
+    const stopPoints = () => pts;
     const nearest = (v: number) => {
       const points = stopPoints();
       let n = 0;
@@ -375,17 +407,16 @@ export function ForWho() {
         scrollTrigger: {
           trigger: st,
           start: "top top",
-          end: () => `+=${distance()}`,
-          pin: true,
+          end: "bottom bottom",
           scrub: 0.7,
-          snap: {
+          snap: coarse ? undefined : {
             snapTo: (v: number) => {
               const points = stopPoints();
               let n = nearest(v);
               const dir = Math.abs(v - startV) > 0.003 ? Math.sign(v - startV) : 0;
               if (dir > 0 && points[n] < v - 0.0001) n = Math.min(points.length - 1, n + 1);
               if (dir < 0 && points[n] > v + 0.0001) n = Math.max(0, n - 1);
-              if (v <= 0.001 || v >= 0.999) return points[n];
+              if (v <= 0.01 || v >= 0.99) return v;
               const here = points[anchor];
               const up = points.findIndex((pt, k) => k > anchor && pt > here + 0.0001);
               const down = points.findLastIndex((pt, k) => k < anchor && pt < here - 0.0001);
@@ -398,7 +429,6 @@ export function ForWho() {
             delay: 0.05,
             ease: "power3.inOut",
           },
-          anticipatePin: 1,
           invalidateOnRefresh: true,
           onRefresh: measure,
           onLeaveBack: () => setLit(0),
@@ -416,7 +446,7 @@ export function ForWho() {
         window.scrollTo({ top: trigger.start + stopPoints()[target] * (trigger.end - trigger.start), behavior: "smooth" });
       };
       swipe = Observer.create({
-        target: st,
+        target: stage.current,
         type: "touch",
         tolerance: 30,
         lockAxis: true,
@@ -442,56 +472,59 @@ export function ForWho() {
         <StreetHeader />
       </div>
 
-      <div ref={stage} data-street-stage
-        className={`street relative mt-10 h-[var(--h)] overflow-hidden ${reduced ? "" : "touch-pan-y"}`}
-        style={{ "--h": "max(100svh, 560px)" } as CSSProperties}>
-        {!reduced && (
-          <div
-            ref={progress}
-            className="mono-label pointer-events-none absolute inset-x-4 top-[var(--pt)] z-10 flex items-center gap-4 text-ash transition-opacity duration-200 md:inset-x-12 md:top-24 lg:top-auto lg:bottom-6"
-            aria-hidden="true"
-          >
-            <span className="text-bone tabular-nums">
-              <span ref={counter}>01</span> / {pad(LOT)}
-            </span>
-            <span ref={label} className="truncate text-carmim-light">
-              {segments[0].sign}
-            </span>
-          </div>
-        )}
-        <div
-          className={`h-full ${reduced ? "snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : ""}`}
-        >
-          <div
-            ref={track}
-            className="relative flex h-full w-max items-end pr-[calc(50vw-160px)] pb-[calc(var(--h)*var(--g))] pl-[calc(50vw-var(--sw)/2)] md:pr-[calc(50vw-210px)] md:pl-[calc(max(35vw,302px)-var(--sw)/2)] lg:pl-12"
-          >
-            <div aria-hidden="true" className="absolute inset-x-0 bottom-[calc(var(--h)*var(--g))] h-px bg-bone/15" />
-            <div aria-hidden="true" className="absolute inset-x-0 bottom-[calc(var(--h)*var(--g)-10px)] border-t border-dashed border-bone/10" />
-            <div className="mr-[4vw] hidden w-[26vw] max-w-[440px] shrink-0 flex-col self-center pt-24 lg:flex">
-              <StreetHeader />
+      <div ref={wrap} className="street street-wrap mt-10" style={{ "--h": "max(100svh, 560px)", "--n": LOT } as CSSProperties}>
+        <div ref={stage} data-street-stage
+          className={`sticky top-0 h-[var(--h)] overflow-hidden max-md:flex max-md:flex-col max-md:pt-[var(--pt)] ${reduced ? "" : "touch-pan-y"}`}>
+          {!reduced && (
+            <div
+              ref={progress}
+              className="mono-label pointer-events-none absolute inset-x-4 top-[var(--pt)] z-10 flex items-center gap-4 text-ash transition-opacity duration-200 max-md:static max-md:mx-4 max-md:mb-4 max-md:shrink-0 md:inset-x-12 md:top-24 lg:top-auto lg:bottom-6"
+              aria-hidden="true"
+            >
+              <span className="text-bone tabular-nums">
+                <span ref={counter}>01</span> / {pad(LOT)}
+              </span>
+              <span ref={label} className="truncate text-carmim-light">
+                {segments[0].sign}
+              </span>
             </div>
-            {segments.map((seg, i) => (
-              <div key={seg.id} className="contents">
-                <div
-                  data-stop
-                  data-lit={i === 0 && !reduced ? "true" : lit}
-                  className="shop relative h-[var(--sh)] w-[var(--sw)] shrink-0 snap-center"
-                >
-                  <ShopSvg seg={seg} />
-                  <Cards seg={seg} />
-                  <ul className="shop-tags absolute top-full left-1/2 mt-7 flex w-[340px] -translate-x-1/2 flex-wrap justify-center gap-2">
-                    {seg.tags.map((tag) => (
-                      <li key={tag} className="mono-label glass-chip rounded-full px-3 py-1.5 text-bone/70">
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <Lamp />
+          )}
+          <div
+            className={`h-full max-md:min-h-0 max-md:flex-1 ${reduced ? "snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : ""}`}
+          >
+            <div
+              ref={track}
+              className="relative flex h-full w-max items-end pr-[calc(50vw-160px)] pb-[calc(var(--h)*var(--g))] pl-[calc(50vw-var(--sw)/2)] max-md:pb-0 md:pr-[calc(50vw-210px)] md:pl-[calc(max(35vw,302px)-var(--sw)/2)] lg:pl-12"
+            >
+              <div aria-hidden="true" className="absolute inset-x-0 bottom-[calc(var(--h)*var(--g))] max-md:bottom-[calc(var(--bot)+var(--tr)+12px)] h-px bg-bone/15" />
+              <div aria-hidden="true" className="absolute inset-x-0 bottom-[calc(var(--h)*var(--g)-10px)] max-md:bottom-[calc(var(--bot)+var(--tr)+2px)] border-t border-dashed border-bone/10" />
+              <div className="mr-[4vw] hidden w-[26vw] max-w-[440px] shrink-0 flex-col self-center pt-24 lg:flex">
+                <StreetHeader />
               </div>
-            ))}
-            <Lot lit={reduced} />
+              {segments.map((seg, i) => (
+                <div key={seg.id} className="contents">
+                  <div
+                    data-stop
+                    data-lit={i === 0 && !reduced ? "true" : lit}
+                    className="shop relative w-[var(--sw)] shrink-0 snap-center max-md:flex max-md:h-full max-md:flex-col max-md:items-center max-md:pb-[var(--bot)] md:h-[var(--sh)]"
+                  >
+                    <div className="relative max-md:order-2 max-md:h-[var(--sh)] max-md:w-full max-md:shrink-0 md:contents">
+                      <ShopSvg seg={seg} />
+                    </div>
+                    <Cards seg={seg} />
+                    <ul className="shop-tags absolute top-full left-1/2 mt-7 flex w-[340px] -translate-x-1/2 flex-wrap justify-center gap-2 max-md:static max-md:order-3 max-md:mt-3 max-md:h-[var(--tr)] max-md:shrink-0 max-md:translate-x-0 max-md:content-start">
+                      {seg.tags.map((tag) => (
+                        <li key={tag} className="mono-label glass-chip rounded-full px-3 py-1.5 text-bone/70">
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <Lamp />
+                </div>
+              ))}
+              <Lot lit={reduced} />
+            </div>
           </div>
         </div>
       </div>
