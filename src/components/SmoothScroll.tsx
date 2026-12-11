@@ -3,11 +3,8 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap, ScrollTrigger } from "@/lib/motion";
 import { setLenis } from "@/lib/lenis";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function SmoothScroll() {
   const lenisRef = useRef<Lenis | null>(null);
