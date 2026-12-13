@@ -170,7 +170,7 @@ export function Work({ cases }: { cases: Case[] }) {
                     </div>
                     <div
                       data-phone
-                      className="mx-auto h-[min(calc(var(--vh-eff)*0.26),400px)] w-fit drop-shadow-[0_30px_50px_rgb(0_0_0/0.7)] md:absolute md:-right-6 md:-bottom-12 md:mx-0 md:h-[80%]"
+                      className="mx-auto h-[max(100px,min(calc(var(--vh-eff)*0.34),320px,calc(var(--vh-eff)*1.18-604px)))] w-fit drop-shadow-[0_30px_50px_rgb(0_0_0/0.7)] md:absolute md:-right-6 md:-bottom-12 md:mx-0 md:h-[80%]"
                     >
                       <ProjectClip item={c} variant="mobile" className="h-full" />
                     </div>
