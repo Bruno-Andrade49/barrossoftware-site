@@ -125,6 +125,19 @@
     border-radius: 6px;
   }
 
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  button,
+  [role="tab"],
+  .btn-glow,
+  .glass-chip {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
   section[id] {
     scroll-margin-top: 96px;
   }
@@ -320,6 +333,16 @@
 }
 @keyframes terminal-cursor {
   50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-cursor { animation: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .proc-line { animation: proc-line 0.14s ease-out both; }
+}
+@keyframes proc-line {
+  from { opacity: 0; transform: translateX(-4px); }
 }
 
 .logo-caret {
@@ -768,4 +791,10 @@ html.theme-fade, html.theme-fade * {
   .chat-card { opacity: 1 !important; transform: none !important; }
   .panel-link, .card-tabs { display: none; }
   .row-hot, .sys-dot { animation: none !important; }
+}
+
+.installer-win {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02) 55%, rgb(255 255 255 / 0.04)),
+    color-mix(in oklab, var(--c-void) 88%, transparent);
 }

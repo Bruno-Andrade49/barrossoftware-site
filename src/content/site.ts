@@ -132,11 +132,62 @@ export const serviceTools: Record<string, { label: string; href: string }> = {
 };
 
 export const process = [
-  { number: "01", title: "Descoberta", text: "Entendemos o problema, quem usa e o que precisa dar certo. Sai daqui um escopo claro, com prazo e preço." },
-  { number: "02", title: "Design", text: "Protótipo navegável antes de qualquer linha de código. Você aprova as telas, nós ajustamos." },
-  { number: "03", title: "Desenvolvimento", text: "Entregas semanais que você testa de verdade, num link próprio, enquanto o projeto avança." },
-  { number: "04", title: "Entrega e suporte", text: "Publicação, treinamento da equipe e acompanhamento depois do lançamento." },
+  {
+    number: "01",
+    title: "Descoberta",
+    short: "Descoberta",
+    text: "Entendemos o problema, quem usa e o que precisa dar certo. Sai daqui um escopo claro, com prazo e preço.",
+    log: [
+      ["lendo", "o seu problema"],
+      ["mapeando", "quem vai usar"],
+    ],
+    got: ["escopo do projeto", "prazo fechado", "preço fechado"],
+  },
+  {
+    number: "02",
+    title: "Design",
+    short: "Design",
+    text: "Protótipo navegável antes de qualquer linha de código. Você aprova as telas, nós ajustamos.",
+    log: [
+      ["desenhando", "as telas"],
+      ["enviando", "protótipo para você"],
+    ],
+    got: ["protótipo navegável", "aprovado por você"],
+  },
+  {
+    number: "03",
+    title: "Desenvolvimento",
+    short: "Código",
+    text: "Entregas semanais que você testa de verdade, num link próprio, enquanto o projeto avança.",
+    log: [
+      ["compilando", "versão da semana"],
+      ["publicando", "no seu link de teste"],
+    ],
+    got: ["link de teste", "versão nova toda semana"],
+  },
+  {
+    number: "04",
+    title: "Entrega e suporte",
+    short: "Entrega",
+    text: "Publicação, treinamento da equipe e acompanhamento depois do lançamento.",
+    log: [
+      ["publicando", "em produção"],
+      ["treinando", "a sua equipe"],
+    ],
+    got: ["projeto no ar", "equipe treinada", "suporte ativo"],
+  },
 ] as const;
+
+export const processInstaller = {
+  windowName: "instalar /",
+  windowFile: "seu_projeto",
+  version: "v1.0",
+  doneKicker: "Instalação concluída",
+  doneTitle: ["Seu projeto", "está no ar"],
+  doneText: "Quatro etapas, nenhuma surpresa. E o suporte continua depois do lançamento.",
+  donePrompt: "C:\\> qual o seu problema?",
+  status: "prazo e preço fechados",
+} as const;
 
 export const faq = [
   {
