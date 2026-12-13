@@ -1,7 +1,7 @@
 "use client";
 
 import { useIdleEffect } from "@/lib/useIdleEffect";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { gsap, prefersReducedMotion } from "@/lib/motion";
 
@@ -21,13 +21,14 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 export function CodeRain() {
   const section = useRef<HTMLElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const word = useRef<HTMLSpanElement>(null);
   const center = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
+  const count = useRef<HTMLSpanElement>(null);
   const boost = useRef(1);
-  const [index, setIndex] = useState(0);
 
   useIdleEffect(() => {
     const el = stage.current;
@@ -52,10 +53,14 @@ export function CodeRain() {
         trail: cs.getPropertyValue("--c-carmim-light").trim() || "#f0465e",
       };
     };
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio, 2);
-      w = el.clientWidth;
-      h = el.clientHeight;
+      const dpr = Math.min(window.devicePixelRatio, coarse ? 1.5 : 2);
+      const nw = el.clientWidth;
+      const nh = el.clientHeight;
+      if (w && nw === w && Math.abs(nh - h) < 150) return;
+      w = nw;
+      h = nh;
       cv.width = w * dpr;
       cv.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -125,8 +130,8 @@ export function CodeRain() {
       last = t;
       draw();
     };
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting && e.intersectionRatio > 0), {
-      threshold: [0, 0.01],
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), {
+      rootMargin: "50% 0px 50% 0px",
     });
     io.observe(el);
     raf = requestAnimationFrame(loop);
@@ -139,7 +144,7 @@ export function CodeRain() {
   }, []);
 
   useIdleEffect(() => {
-    const st = stage.current;
+    const st = wrap.current;
     const target = word.current;
     if (!st || !target || prefersReducedMotion()) return;
     let current = 0;
@@ -148,11 +153,8 @@ export function CodeRain() {
         scrollTrigger: {
           trigger: st,
           start: "top top",
-          end: () => `+=${window.innerHeight * (ITEMS.length * 0.55)}`,
-          pin: true,
+          end: "bottom bottom",
           scrub: 0.6,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
           onUpdate: (self) => {
             const next = Math.min(
               ITEMS.length - 1,
@@ -160,7 +162,7 @@ export function CodeRain() {
             );
             if (next !== current) {
               current = next;
-              setIndex(next);
+              if (count.current) count.current.textContent = pad(next + 1);
               gsap.to(target, {
                 duration: 0.9,
                 overwrite: true,
@@ -203,40 +205,42 @@ export function CodeRain() {
         className="pointer-events-none absolute inset-x-0 -bottom-[36svh] -z-[1] h-[36svh] bg-gradient-to-t from-transparent via-void/70 to-void"
       />
       <p className="sr-only">{ITEMS.join(", ")}</p>
-      <div
-        ref={stage}
-        className="relative isolate h-[100svh] min-h-[480px] overflow-hidden bg-[linear-gradient(to_bottom,transparent,var(--color-void)_28%)]"
-      >
-        <canvas
-          ref={canvas}
-          aria-hidden="true"
-          className="absolute inset-0 size-full [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)]"
-        />
+      <div ref={wrap} className="code-wrap">
         <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(55%_40%_at_50%_50%,var(--color-void)_30%,transparent_100%)] opacity-90"
-        />
-        <div
-          ref={center}
-          aria-hidden="true"
-          className="relative flex h-full flex-col items-center justify-center px-4 text-center"
+          ref={stage}
+          className="sticky top-0 isolate h-[100svh] min-h-[480px] overflow-hidden bg-[linear-gradient(to_bottom,transparent,var(--color-void)_28%)]"
         >
-          <p className="mono-label text-ash">
-            <span className="text-carmim-light">&gt;</span> barros --stack
-          </p>
-          <p className="mt-6 text-[31px] md:text-[clamp(40px,8vw,132px)] leading-[0.95] font-medium tracking-[-0.05em] [font-family:var(--font-display)]">
-            <span ref={word}>{ITEMS[0]}</span>
-            <span className="text-carmim">.</span>
-          </p>
-          <p className="mono-label mt-6 text-ash tabular-nums">
-            [ {pad(index + 1)} / {pad(ITEMS.length)} ]
-          </p>
-          <span className="relative mt-5 block h-px w-40 overflow-hidden bg-white/15">
-            <span
-              ref={bar}
-              className="absolute inset-0 origin-left scale-x-0 bg-carmim-light"
-            />
-          </span>
+          <canvas
+            ref={canvas}
+            aria-hidden="true"
+            className="absolute inset-0 size-full will-change-transform [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[radial-gradient(55%_40%_at_50%_50%,var(--color-void)_30%,transparent_100%)] opacity-90"
+          />
+          <div
+            ref={center}
+            aria-hidden="true"
+            className="relative flex h-full flex-col items-center justify-center px-4 text-center will-change-transform"
+          >
+            <p className="mono-label text-ash">
+              <span className="text-carmim-light">&gt;</span> barros --stack
+            </p>
+            <p className="mt-6 text-[31px] md:text-[clamp(40px,8vw,132px)] leading-[0.95] font-medium tracking-[-0.05em] [font-family:var(--font-display)]">
+              <span ref={word}>{ITEMS[0]}</span>
+              <span className="text-carmim">.</span>
+            </p>
+            <p className="mono-label mt-6 text-ash tabular-nums">
+              [ <span ref={count}>{pad(1)}</span> / {pad(ITEMS.length)} ]
+            </p>
+            <span className="relative mt-5 block h-px w-40 overflow-hidden bg-white/15">
+              <span
+                ref={bar}
+                className="absolute inset-0 origin-left scale-x-0 bg-carmim-light"
+              />
+            </span>
+          </div>
         </div>
       </div>
     </section>

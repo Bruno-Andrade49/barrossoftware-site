@@ -3,11 +3,37 @@ import { ScrollTrigger } from "./motion";
 
 const queue: Array<() => void> = [];
 let pending = false;
+let touching = false;
+let lastScroll = 0;
+let watching = false;
 
 const later = (cb: () => void) =>
   typeof window.requestIdleCallback === "function"
     ? window.requestIdleCallback(cb, { timeout: 1000 })
     : window.setTimeout(cb, 16);
+
+function watch() {
+  if (watching) return;
+  watching = true;
+  const down = () => {
+    touching = true;
+  };
+  const up = () => {
+    touching = false;
+  };
+  window.addEventListener("touchstart", down, { passive: true });
+  window.addEventListener("touchend", up, { passive: true });
+  window.addEventListener("touchcancel", up, { passive: true });
+  window.addEventListener("scroll", () => (lastScroll = performance.now()), { passive: true });
+}
+
+export function refreshWhenQuiet() {
+  if (touching || performance.now() - lastScroll < 250) {
+    window.setTimeout(refreshWhenQuiet, 250);
+    return;
+  }
+  ScrollTrigger.refresh();
+}
 
 function pump() {
   const job = queue.shift();
@@ -17,11 +43,12 @@ function pump() {
     return;
   }
   pending = false;
-  ScrollTrigger.refresh();
+  refreshWhenQuiet();
 }
 
 export function useIdleEffect(effect: () => void | (() => void), deps: DependencyList) {
   useEffect(() => {
+    watch();
     let alive = true;
     let cleanup: void | (() => void);
     queue.push(() => {

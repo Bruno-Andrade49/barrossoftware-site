@@ -634,6 +634,36 @@ html.theme-fade, html.theme-fade * {
 @media (max-height: 760px) and (min-width: 768px) {
   .street { --co: 44px; --cw: 280px; }
 }
+@media (max-width: 767px) {
+  .street {
+    --bot: calc(84px + env(safe-area-inset-bottom, 0px));
+    --tr: 76px;
+    --cr: 200px;
+    --sh: clamp(120px, calc(var(--h) - var(--pt) - 44px - var(--cr) - var(--tr) - var(--bot)), 300px);
+    --sw: calc(var(--sh) * 0.8667);
+  }
+}
+@media (pointer: coarse) {
+  .street .glass-chip {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.04)), color-mix(in oklab, var(--c-void) 70%, transparent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .code-wrap { height: calc(max(100svh, 480px) + 330svh); }
+  .work-wrap { height: calc(max(100svh, 620px) + var(--wd)); }
+  .street-wrap { height: calc(var(--h) + var(--dist)); }
+}
+.work-wrap { --wd: calc((var(--n) - 0.12) * 100vw); }
+.street { --dist: calc(var(--n) * (var(--sw) + 18vw) - var(--sw) / 2 + 160px); }
+@media (min-width: 768px) {
+  .work-wrap { --wd: calc((94 * var(--n) - 18) * 1vw); }
+  .street { --dist: calc(max(35vw, 302px) - var(--sw) / 2 + var(--n) * (var(--sw) + 8vw) + 210px - 50vw); }
+}
+@media (min-width: 1024px) {
+  .street { --dist: calc(48px + min(26vw, 440px) + 4vw + var(--n) * (var(--sw) + 8vw) + 210px - 50vw); }
+}
 .panel-card { opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity 0.35s, transform 0.35s; }
 .shop:not([data-lit="true"]) .card-dots { pointer-events: none; }
 .shop[data-view="panel"] [data-dot="panel"] .dot,
