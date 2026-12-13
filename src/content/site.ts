@@ -135,6 +135,7 @@ export const process = [
   {
     number: "01",
     title: "Descoberta",
+    short: "Descoberta",
     text: "Entendemos o problema, quem usa e o que precisa dar certo. Sai daqui um escopo claro, com prazo e preço.",
     log: [
       ["lendo", "o seu problema"],
@@ -145,6 +146,7 @@ export const process = [
   {
     number: "02",
     title: "Design",
+    short: "Design",
     text: "Protótipo navegável antes de qualquer linha de código. Você aprova as telas, nós ajustamos.",
     log: [
       ["desenhando", "as telas"],
@@ -155,6 +157,7 @@ export const process = [
   {
     number: "03",
     title: "Desenvolvimento",
+    short: "Código",
     text: "Entregas semanais que você testa de verdade, num link próprio, enquanto o projeto avança.",
     log: [
       ["compilando", "versão da semana"],
@@ -165,6 +168,7 @@ export const process = [
   {
     number: "04",
     title: "Entrega e suporte",
+    short: "Entrega",
     text: "Publicação, treinamento da equipe e acompanhamento depois do lançamento.",
     log: [
       ["publicando", "em produção"],

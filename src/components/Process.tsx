@@ -14,11 +14,28 @@ const pill =
 const pillGhost = `${pill} border-white/15 bg-white/5 text-bone hover:bg-white/10`;
 const pillPrimary = `${pill} border-transparent bg-carmim text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12),0_10px_30px_-10px_rgb(200_16_46/0.9)] hover:bg-carmim-light`;
 
+function Progress({ pct }: { pct: number }) {
+  return (
+    <div className="mono-label mt-4 flex items-center gap-3" aria-hidden="true">
+      <div className="grid flex-1 grid-cols-[repeat(20,1fr)] gap-[3px]">
+        {Array.from({ length: BLOCKS }, (_, i) => (
+          <i
+            key={i}
+            className={`h-2 rounded-[2px] transition-colors duration-300 ${
+              i < pct / 5 ? "bg-carmim-light shadow-[0_0_8px_rgb(200_16_46/0.8)]" : "bg-white/10"
+            }`}
+          />
+        ))}
+      </div>
+      <span className="text-mist tabular-nums">{pct}%</span>
+    </div>
+  );
+}
+
 export function Process() {
   const [k, setK] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const done = k >= LAST;
-  const pct = done ? 100 : (k + 1) * 25;
 
   const go = (i: number, focus = false) => {
     const next = Math.max(0, Math.min(LAST, i));
@@ -54,7 +71,7 @@ export function Process() {
           </p>
         </div>
 
-        <div className="glass overflow-hidden rounded-[20px]">
+        <div data-installer className="glass overflow-hidden rounded-[20px]">
           <div className="mono-label flex items-center gap-2 border-b border-white/10 px-4 py-3.5" aria-hidden="true">
             <span className="size-2.5 rounded-full bg-carmim/80" />
             <span className="size-2.5 rounded-full bg-white/20" />
@@ -84,10 +101,11 @@ export function Process() {
                     role="tab"
                     id={`proc-tab-${i}`}
                     aria-selected={i === k}
+                    aria-label={s.title}
                     aria-controls="proc-panel"
                     tabIndex={i === Math.min(k, LAST - 1) ? 0 : -1}
                     onClick={() => go(i)}
-                    className={`mono-label flex min-h-[52px] min-w-0 flex-1 flex-col items-center justify-center gap-[3px] rounded-xl border select-none transition-colors min-[900px]:min-h-11 min-[900px]:flex-none min-[900px]:flex-row min-[900px]:justify-start min-[900px]:gap-2.5 min-[900px]:px-3 ${
+                    className={`mono-label flex min-h-[52px] min-w-0 flex-[1_1_auto] flex-col items-center justify-center gap-[3px] rounded-xl border select-none transition-colors min-[900px]:min-h-11 min-[900px]:flex-none min-[900px]:flex-row min-[900px]:justify-start min-[900px]:gap-2.5 min-[900px]:px-3 ${
                       state === "now"
                         ? "border-white/20 bg-white/10 text-bone shadow-[inset_0_1px_0_rgb(255_255_255/0.15)]"
                         : "border-white/10 text-ash hover:bg-white/5"
@@ -96,7 +114,8 @@ export function Process() {
                     <span className={`font-medium ${state === "done" ? "text-carmim-light" : ""}`} aria-hidden="true">
                       {state === "done" ? "✓" : pad(i + 1)}
                     </span>
-                    <span className="max-w-full truncate px-1">{s.title.split(" ")[0]}</span>
+                    <span className="px-0.5 text-[10px] tracking-[0.04em] max-[359px]:hidden min-[900px]:hidden">{s.short}</span>
+                    <span className="hidden min-[900px]:inline">{s.title}</span>
                   </button>
                 );
               })}
@@ -138,6 +157,7 @@ export function Process() {
                       </div>
                     ))}
                   </div>
+                  <Progress pct={(i + 1) * 25} />
                 </div>
               ))}
               <div aria-hidden={!done} className={`col-start-1 row-start-1 ${done ? "" : "invisible"}`}>
@@ -152,22 +172,9 @@ export function Process() {
                 <div className="mt-4 rounded-xl border border-white/10 bg-void/50 px-3.5 py-3 font-mono text-[12.5px] leading-[1.8] text-bone">
                   {inst.donePrompt} <span className="terminal-cursor text-carmim-light">_</span>
                 </div>
+                <Progress pct={100} />
               </div>
             </div>
-          </div>
-
-          <div className="mono-label flex items-center gap-3 px-4 pb-4 min-[900px]:px-[26px]">
-            <div className="grid flex-1 grid-cols-[repeat(20,1fr)] gap-[3px]" aria-hidden="true">
-              {Array.from({ length: BLOCKS }, (_, i) => (
-                <i
-                  key={i}
-                  className={`h-2 rounded-[2px] transition-colors duration-300 ${
-                    i < pct / 5 ? "bg-carmim-light shadow-[0_0_8px_rgb(200_16_46/0.8)]" : "bg-white/10"
-                  }`}
-                />
-              ))}
-            </div>
-            <span className="text-mist tabular-nums">{pct}%</span>
           </div>
 
           <div className="flex justify-end gap-2 border-t border-white/10 px-4 py-3.5">
