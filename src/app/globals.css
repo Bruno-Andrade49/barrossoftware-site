@@ -732,6 +732,25 @@ html.theme-fade, html.theme-fade * {
 @media (min-width: 1024px) {
   .street { --dist: calc(48px + min(26vw, 440px) + 4vw + var(--n) * (var(--sw) + 8vw) + 210px - 50vw); }
 }
+.swipe-hint { display: none; }
+@media (pointer: coarse), (max-width: 767px) {
+  .street-wrap { height: var(--h); }
+  .work-wrap { height: max(var(--vh-eff), 620px); }
+  .swipe-stage { position: static; touch-action: auto; }
+  .swipe-track {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .swipe-track::-webkit-scrollbar { display: none; }
+  .work-wrap .swipe-track { gap: 12px; padding-inline: 24px; }
+  .work-wrap .swipe-track [data-panel] { width: calc(100vw - 72px); padding-inline: 0; }
+  .swipe-hint { display: block; transition: opacity 0.4s; }
+  .swipe-hint[data-gone="true"] { opacity: 0; }
+}
 .panel-card { opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity 0.35s, transform 0.35s; }
 .card-tabs { transition: opacity 0.3s; }
 .shop:not([data-lit="true"]) .card-tabs { opacity: 0; pointer-events: none; }
