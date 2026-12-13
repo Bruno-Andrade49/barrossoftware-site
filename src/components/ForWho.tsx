@@ -244,11 +244,38 @@ function Cards({ seg }: { seg: Segment }) {
 function Lamp() {
   return (
     <div aria-hidden="true" className="relative flex w-[18vw] shrink-0 items-end justify-center max-md:mb-[calc(var(--bot)+var(--tr)+12px)] md:w-[8vw]">
-      <div className="absolute bottom-[100px] size-[170px] rounded-full bg-[radial-gradient(circle,rgb(200_16_46/0.15),transparent_70%)] md:size-[220px]" />
-      <svg viewBox="0 0 30 190" className="relative h-[190px] w-[30px] overflow-visible">
+      <div className="absolute bottom-[100px] size-[170px] rounded-full bg-[radial-gradient(circle,rgb(200_16_46/0.15),transparent_70%)] max-md:hidden md:size-[220px]" />
+      <svg viewBox="0 0 30 190" className="relative h-[190px] w-[30px] overflow-visible max-md:hidden">
         <path d="M15 190V28" className="shop-line" />
         <path d="M15 28H24" className="shop-line" />
         <rect x="20" y="24" width="10" height="6" rx="2" className="shop-line" />
+      </svg>
+    </div>
+  );
+}
+
+function BlueprintShop() {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <div className="relative h-[var(--sh)] w-[var(--sw)] shrink-0">
+      <svg viewBox="0 0 260 300" className="absolute inset-0 size-full overflow-visible" aria-hidden="true">
+        <ellipse cx="130" cy="99" rx="104" ry="30" className="bp-glow" fill={`url(#${uid}-glow)`} />
+        <defs>
+          <radialGradient id={`${uid}-glow`}>
+            <stop offset="0" stopColor="rgb(200 16 46)" stopOpacity="0.45" />
+            <stop offset="1" stopColor="rgb(200 16 46)" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <rect x="18" y="64" width="224" height="8" className="bp" />
+        <path d="M30 72V300M230 72V300" className="bp" />
+        <rect x="44" y="82" width="172" height="34" rx="3" className="bp" />
+        <rect x="128" y="90" width="3.5" height="18" rx="1" className="bp-caret" />
+        <path d="M36 124H224L232 152H28Z" className="bp" />
+        <path d="M73.6 124L68.8 152M111.2 124L109.6 152M148.8 124L150.4 152M186.4 124L191.2 152" className="bp" />
+        <rect x="44" y="170" width="50" height="129" className="bp" />
+        <circle cx="84" cy="236" r="2.5" className="bp" />
+        <rect x="112" y="168" width="104" height="98" rx="2" className="bp" />
+        <path d="M108 270H220" className="bp" />
       </svg>
     </div>
   );
@@ -276,15 +303,7 @@ function Lot({ lit }: { lit: boolean }) {
       <Link href="/exemplos" className="mono-label inline-flex min-h-11 items-center text-ash underline-offset-4 transition-colors hover:text-bone hover:underline">
         Ver exemplos funcionando
       </Link>
-      <svg viewBox="0 0 300 150" className="h-[150px] w-[300px] overflow-visible md:h-[193px] md:w-[386px]" aria-hidden="true">
-        <path d="M10 80V150M29 80V150M48 80V150M67 80V150M86 80V150" className="shop-line" />
-        <path d="M6 100H90M6 128H90" className="shop-line" />
-        <rect x="100" y="30" width="190" height="52" rx="3" className="shop-sign" />
-        <text x="195" y="60" textAnchor="middle" className="shop-name text-[11px] md:text-[9.75px] [font-family:var(--font-mono)]">
-          SEU NEGÓCIO AQUI
-        </text>
-        <path d="M130 82V150M260 82V150" className="shop-line" />
-      </svg>
+      <BlueprintShop />
     </div>
   );
 }
@@ -578,6 +597,10 @@ export function ForWho() {
       <div ref={wrap} className="street street-wrap mt-10" style={{ "--h": "max(100svh, 560px)", "--n": LOT } as CSSProperties}>
         <div ref={stage} data-street-stage
           className={`sticky top-0 h-[var(--h)] overflow-hidden max-md:flex max-md:flex-col max-md:pt-[var(--pt)] ${reduced ? "" : "touch-pan-y"}`}>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-[calc(var(--bot)+var(--tr)+12px)] z-[5] h-[var(--sh)] bg-[linear-gradient(to_right,var(--color-void),transparent_14%,transparent_86%,var(--color-void))] md:hidden"
+          />
           {!reduced && (
             <div
               ref={progress}

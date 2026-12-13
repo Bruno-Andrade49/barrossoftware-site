@@ -550,6 +550,24 @@ html.theme-fade, html.theme-fade * {
   fill: color-mix(in oklab, var(--color-bone) 30%, transparent);
   transition: fill 0.4s;
 }
+.bp {
+  fill: none;
+  stroke: rgb(200 16 46 / 0.7);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 6 4;
+}
+.bp-glow { opacity: 0.6; filter: blur(10px); }
+.bp-caret { fill: var(--color-carmim); animation: terminal-cursor 1s steps(1) infinite; }
+.shop[data-lit="true"] .bp { animation: bp-draw 1.2s ease-out both; }
+@keyframes bp-draw {
+  from { stroke-dashoffset: 80; opacity: 0.2; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shop[data-lit="true"] .bp, .bp-caret { animation: none; }
+}
 .shop-glow { fill: transparent; transition: fill 0.5s; }
 .shop[data-lit="true"] .shop-line { stroke: color-mix(in oklab, var(--color-bone) 60%, transparent); }
 .shop[data-lit="true"] .shop-sign {
