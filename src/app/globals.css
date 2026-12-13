@@ -125,6 +125,19 @@
     border-radius: 6px;
   }
 
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  button,
+  [role="tab"],
+  .btn-glow,
+  .glass-chip {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
   section[id] {
     scroll-margin-top: 96px;
   }
@@ -320,6 +333,16 @@
 }
 @keyframes terminal-cursor {
   50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-cursor { animation: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .proc-line { animation: proc-line 0.14s ease-out both; }
+}
+@keyframes proc-line {
+  from { opacity: 0; transform: translateX(-4px); }
 }
 
 .logo-caret {
