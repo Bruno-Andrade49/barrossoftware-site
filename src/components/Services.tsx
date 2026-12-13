@@ -85,34 +85,36 @@ export function Services() {
               </span>
             </div>
 
-            <h3 className="display relative mt-auto pt-16 text-[clamp(23px,6.4vw,29px)] text-bone md:pt-24 md:text-[clamp(26px,2.1vw,34px)]">
+            <h3 className="display relative pt-16 max-md:mt-auto text-[clamp(23px,6.4vw,29px)] text-bone md:pt-24 md:text-[clamp(26px,2.1vw,34px)]">
               {s.title}
             </h3>
             <p className="mono-label relative mt-3 text-carmim-light">{s.audience}</p>
             <p className="relative mt-4 max-w-[340px] text-[16px] leading-[1.55] font-light text-mist md:mt-5">{s.text}</p>
-            <ul className="relative mt-6 flex flex-wrap gap-2" aria-label="O que você recebe">
-              {s.tags.map((t) => (
-                <li key={t} className="mono-label rounded-full border border-white/15 px-3 py-1.5 text-ash">
-                  {t}
-                </li>
-              ))}
-            </ul>
-            {serviceExamples[s.number] && (
-              <Link
-                href={serviceExamples[s.number]}
-                className="mono-label relative mt-5 inline-flex min-h-11 items-center self-start text-carmim-light transition-colors hover:text-bone"
-              >
-                Ver exemplo ↗
-              </Link>
-            )}
-            {serviceTools[s.number] && (
-              <Link
-                href={serviceTools[s.number].href}
-                className="mono-label relative mt-5 inline-flex min-h-11 items-center self-start text-carmim-light transition-colors hover:text-bone"
-              >
-                {serviceTools[s.number].label} ↗
-              </Link>
-            )}
+            <div className="relative flex flex-col md:mt-auto">
+              <ul className="relative mt-6 flex flex-wrap gap-2" aria-label="O que você recebe">
+                {s.tags.map((t) => (
+                  <li key={t} className="mono-label rounded-full border border-white/15 px-3 py-1.5 text-ash">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              {serviceExamples[s.number] && (
+                <Link
+                  href={serviceExamples[s.number]}
+                  className="mono-label relative mt-5 inline-flex min-h-11 items-center self-start text-carmim-light transition-colors hover:text-bone"
+                >
+                  Ver exemplo ↗
+                </Link>
+              )}
+              {serviceTools[s.number] && (
+                <Link
+                  href={serviceTools[s.number].href}
+                  className="mono-label relative mt-5 inline-flex min-h-11 items-center self-start text-carmim-light transition-colors hover:text-bone"
+                >
+                  {serviceTools[s.number].label} ↗
+                </Link>
+              )}
+            </div>
 
             <span data-dim aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black opacity-0 md:hidden" />
           </li>

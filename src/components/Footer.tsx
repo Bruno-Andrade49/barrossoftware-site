@@ -9,7 +9,7 @@ export function Footer() {
 
   return (
     <footer id="rodape" className="relative overflow-hidden border-t border-white/10 px-4 pt-16 pb-10 md:px-8">
-      <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-5 md:gap-10">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 md:gap-10 lg:grid-cols-[repeat(4,minmax(0,1fr))_minmax(0,1.5fr)] lg:gap-x-6">
         <address className="mono-label col-span-2 flex flex-col gap-2 text-ash not-italic md:col-span-1">
           <span className="text-bone">{business.name}</span>
           <span>Empresa de software</span>
@@ -56,9 +56,9 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mono-label col-span-2 flex flex-col md:col-span-1 md:items-end">
+        <div className="mono-label col-span-2 flex flex-col md:col-span-2 lg:col-span-1 md:items-start lg:items-end lg:text-right">
           <span className="mb-1 text-carmim-light">Contato</span>
-          <a href={`mailto:${site.contact.email}`} className="inline-flex min-h-11 items-center text-ash transition-colors hover:text-bone">
+          <a href={`mailto:${site.contact.email}`} className="inline-flex min-h-11 items-center [overflow-wrap:anywhere] text-ash transition-colors hover:text-bone">
             {site.contact.email}
           </a>
           <a href="#conteudo" className="mt-4 inline-flex min-h-11 items-center text-bone transition-colors hover:text-carmim-light">

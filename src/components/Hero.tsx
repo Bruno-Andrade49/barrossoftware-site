@@ -188,15 +188,15 @@ export function Hero() {
         className="pointer-events-none absolute bottom-[4%] left-[-10%] h-[60%] w-[75%] bg-[radial-gradient(closest-side,var(--color-void),transparent)] opacity-80"
       />
 
-      <div ref={frame} aria-hidden="true" className="pointer-events-none absolute inset-x-8 top-[76px] bottom-6 hidden md:block">
+      <div ref={frame} aria-hidden="true" className="pointer-events-none absolute inset-x-8 top-[calc(var(--nav-bottom)+24px)] bottom-6 hidden md:block">
         <span className="absolute top-0 left-0 h-4 w-4 origin-top-left border-t border-l border-white/40" />
         <span className="absolute top-0 right-0 h-4 w-4 origin-top-right border-t border-r border-white/40" />
         <span className="absolute bottom-0 left-0 h-4 w-4 origin-bottom-left border-b border-l border-white/40" />
         <span className="absolute right-0 bottom-0 h-4 w-4 origin-bottom-right border-r border-b border-white/40" />
       </div>
 
-      <div className="pointer-events-none relative z-10 flex h-full flex-col px-4 pt-[80px] pb-[calc(72px+env(safe-area-inset-bottom))] md:px-12 md:pt-[88px] md:pb-10">
-        <div ref={meta} className="mono-label grid grid-cols-[auto_auto] justify-between gap-2 text-[10px] leading-[1.6] tracking-[0.04em] text-ash md:grid-cols-4 md:justify-normal md:gap-4 md:text-[11px] md:leading-[1.4] md:tracking-[0.06em]">
+      <div className="pointer-events-none relative z-10 flex h-full flex-col px-4 pt-[80px] pb-[calc(72px+env(safe-area-inset-bottom))] md:px-12 md:pt-[calc(var(--nav-bottom)+40px)] md:pb-10">
+        <div ref={meta} className="mono-label grid grid-cols-[auto_auto] justify-between gap-2 text-[10px] leading-[1.6] tracking-[0.04em] text-ash md:grid-cols-[auto_auto_auto_auto] md:justify-between md:gap-6 md:text-[11px] md:leading-[1.4] md:tracking-[0.06em]">
           <span className="whitespace-nowrap">
             <span className="block md:inline">(BR) Empresa</span>
             <span className="hidden md:inline"> </span>
@@ -216,7 +216,7 @@ export function Hero() {
         <dl
           ref={readout}
           aria-hidden="true"
-          className="glass mono-label mt-12 hidden w-[300px] grid-cols-[96px_1fr] gap-y-2.5 rounded-2xl px-5 py-4 text-ash md:grid"
+          className="glass mono-label mt-6 hidden w-[264px] grid-cols-[88px_1fr] gap-y-1.5 rounded-2xl px-4 py-3 text-ash md:grid lg:mt-12 lg:w-[300px] lg:grid-cols-[96px_1fr] lg:gap-y-2.5 lg:px-5 lg:py-4"
         >
           <dt>Sistema</dt>
           <dd className="text-bone">Estação BS 01</dd>
@@ -257,11 +257,11 @@ export function Hero() {
           </span>
         </div>
 
-        <div className="mt-auto grid gap-6 md:grid-cols-12 md:items-end md:gap-10">
+        <div className="mt-auto grid gap-6 md:gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
           <h1
             id="hero-titulo"
             aria-label="Move negócios."
-            className="min-w-0 text-[min(13vw,9.5svh)] leading-[0.86] font-medium tracking-[-0.05em] md:col-span-8 md:text-[clamp(56px,min(8.5vw,15vh),140px)] md:leading-[0.84]"
+            className="min-w-0 text-[min(13vw,9.5svh)] leading-[0.86] font-medium tracking-[-0.05em] lg:col-span-8 md:text-[clamp(56px,min(8.5vw,15vh),140px)] md:leading-[0.84]"
           >
             <span className="line-mask block">
               <span className="block" aria-hidden="true">
@@ -277,19 +277,19 @@ export function Hero() {
             </span>
           </h1>
 
-          <div ref={side} className="pointer-events-auto min-w-0 max-w-[390px] md:col-span-4 md:col-start-9 md:justify-self-end md:pb-3">
+          <div ref={side} className="pointer-events-auto min-w-0 max-w-[390px] md:max-w-[460px] lg:max-w-[390px] lg:col-span-4 lg:col-start-9 lg:justify-self-end lg:pb-3">
             <p className="mono-label text-carmim-light">[ Você traz o problema. A gente resolve. ]</p>
             <p className="mt-4 text-[16px] leading-[1.55] font-light text-bone/85 md:text-[17px]">
               A gente pensa a solução junto com você e constrói o software do seu negócio, do primeiro rascunho ao
               suporte depois do lançamento.
             </p>
             <div className="mt-7 flex items-center gap-5 md:mt-8">
-              <Link href="/#contato" className="btn-glow flex-1 justify-center py-[17px] md:flex-none md:py-[14px]">
+              <Link href="/#contato" className="btn-glow flex-1 justify-center py-[17px] lg:flex-none lg:py-[14px]">
                 Iniciar projeto <span aria-hidden="true">→</span>
               </Link>
               <Link
                 href="/#trabalhos"
-                className="mono-label inline-flex min-h-11 shrink-0 items-center text-ash underline decoration-white/20 underline-offset-[6px] md:hidden"
+                className="mono-label inline-flex min-h-11 shrink-0 items-center text-ash underline decoration-white/20 underline-offset-[6px] lg:hidden"
               >
                 Ver trabalhos
               </Link>

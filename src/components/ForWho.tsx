@@ -321,7 +321,7 @@ function StreetHeader() {
   return (
     <>
       <SectionLabel n="03" label="Para quem" desc="Negócios que a gente atende." />
-      <h2 className="display text-heading-lg mt-8">
+      <h2 className="display text-heading-lg mt-8 lg:text-[clamp(44px,5vw,78px)]">
         <span className="block">Uma rua inteira</span>
         <span className="block text-carmim">atendendo sozinha.</span>
       </h2>

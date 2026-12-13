@@ -351,6 +351,12 @@ html[data-boot="run"] { overflow: hidden; }
   background: var(--color-carmim);
 }
 
+:root {
+  --nav-bottom: 68px;
+}
+@media (min-width: 768px) {
+  :root { --nav-bottom: 76px; }
+}
 html {
   scrollbar-gutter: stable;
   overflow-x: clip;
