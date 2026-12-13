@@ -6,7 +6,7 @@ import { track } from "@vercel/analytics";
 import { segments, whatsappLink, type Segment } from "@/content/site";
 import { Observer } from "gsap/Observer";
 import { gsap, ScrollTrigger } from "@/lib/motion";
-import { getLenis } from "@/lib/lenis";
+import { getLenis, isProgrammaticScroll } from "@/lib/lenis";
 import { refreshWhenQuiet, useIdleEffect } from "@/lib/useIdleEffect";
 import { SectionLabel } from "./SectionLabel";
 
@@ -429,7 +429,7 @@ export function ForWho() {
               const dir = Math.abs(v - startV) > 0.003 ? Math.sign(v - startV) : 0;
               if (dir > 0 && points[n] < v - 0.0001) n = Math.min(points.length - 1, n + 1);
               if (dir < 0 && points[n] > v + 0.0001) n = Math.max(0, n - 1);
-              if (v <= 0.01 || v >= 0.99) return v;
+              if (isProgrammaticScroll() || v <= 0.01 || v >= 0.99) return v;
               const here = points[anchor];
               const up = points.findIndex((pt, k) => k > anchor && pt > here + 0.0001);
               const down = points.findLastIndex((pt, k) => k < anchor && pt < here - 0.0001);
@@ -475,7 +475,7 @@ export function ForWho() {
         let settling = false;
         let down = false;
         const settle = () => {
-          if (!trigger || down || settling) return;
+          if (!trigger || down || settling || isProgrammaticScroll()) return;
           const span = trigger.end - trigger.start;
           const p = (window.scrollY - trigger.start) / span;
           if (p <= 0.01 || p >= 0.99) return;
