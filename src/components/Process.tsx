@@ -54,7 +54,7 @@ export function Process() {
           <li
             key={step.number}
             data-step
-            className="relative flex min-h-[200px] items-center pl-16 md:block md:min-h-0 md:pt-40 md:pr-8 md:pl-0"
+            className="relative flex min-h-[200px] items-center pl-16 md:block md:min-h-0 md:pt-40 md:pr-4 md:pl-0 lg:pr-8"
           >
             <span
               data-node
@@ -68,7 +68,7 @@ export function Process() {
               <p data-text className="mono-label text-ash">
                 Etapa {step.number}
               </p>
-              <h3 data-text className="mt-3 text-[20px] md:text-[clamp(26px,2.2vw,36px)] leading-none font-medium tracking-[-0.04em]">
+              <h3 data-text className="mt-3 text-[20px] md:text-[clamp(20px,2.4vw,36px)] leading-none font-medium tracking-[-0.04em]">
                 {step.title}
               </h3>
               <p data-text className="mt-4 text-[16px] leading-[1.55] font-light text-mist">
