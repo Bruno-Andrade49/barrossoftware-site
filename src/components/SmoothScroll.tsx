@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/motion";
-import { setLenis } from "@/lib/lenis";
+import { scrollToProgrammatic, setLenis } from "@/lib/lenis";
 
 export function SmoothScroll() {
   const lenisRef = useRef<Lenis | null>(null);
@@ -17,7 +17,7 @@ export function SmoothScroll() {
     const timers = [350, 1000, 2200].map((ms) =>
       setTimeout(() => {
         const el = document.getElementById(decodeURIComponent(hash));
-        if (el && Math.abs(el.getBoundingClientRect().top - 80) > 2) lenis.scrollTo(el, { offset: -80, immediate: true });
+        if (el && Math.abs(el.getBoundingClientRect().top - 80) > 2) scrollToProgrammatic(lenis, el, { offset: -80, immediate: true });
       }, ms),
     );
     return () => timers.forEach(clearTimeout);
@@ -44,13 +44,12 @@ export function SmoothScroll() {
       const el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
       if (!el) return;
       e.preventDefault();
-      e.stopPropagation();
       history.pushState(history.state, "", url.hash);
-      lenis.scrollTo(el, {
+      scrollToProgrammatic(lenis, el, {
         offset: OFFSET,
         onComplete: () => {
           if (Math.abs(el.getBoundingClientRect().top + OFFSET) > 2) {
-            lenis.scrollTo(el, { offset: OFFSET, immediate: true });
+            scrollToProgrammatic(lenis, el, { offset: OFFSET, immediate: true });
           }
         },
       });

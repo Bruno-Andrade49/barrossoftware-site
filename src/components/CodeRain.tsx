@@ -202,13 +202,13 @@ export function CodeRain() {
     <section ref={section} aria-label="O que fazemos" className="relative">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -bottom-[36svh] -z-[1] h-[36svh] bg-gradient-to-t from-transparent via-void/70 to-void"
+        className="pointer-events-none absolute inset-x-0 top-full -z-[1] h-[30svh] min-h-[200px] bg-gradient-to-b from-void to-transparent"
       />
       <p className="sr-only">{ITEMS.join(", ")}</p>
       <div ref={wrap} className="code-wrap">
         <div
           ref={stage}
-          className="sticky top-0 isolate h-[100svh] min-h-[480px] overflow-hidden bg-[linear-gradient(to_bottom,transparent,var(--color-void)_28%)]"
+          className="sticky top-0 isolate h-[100lvh] min-h-[480px] overflow-hidden bg-void"
         >
           <canvas
             ref={canvas}

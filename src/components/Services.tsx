@@ -100,7 +100,7 @@ export function Services() {
             {serviceExamples[s.number] && (
               <Link
                 href={serviceExamples[s.number]}
-                className="mono-label relative mt-5 self-start text-carmim-light transition-colors hover:text-bone"
+                className="mono-label relative mt-5 inline-flex min-h-11 items-center self-start text-carmim-light transition-colors hover:text-bone"
               >
                 Ver exemplo ↗
               </Link>
@@ -108,7 +108,7 @@ export function Services() {
             {serviceTools[s.number] && (
               <Link
                 href={serviceTools[s.number].href}
-                className="mono-label relative mt-5 self-start text-carmim-light transition-colors hover:text-bone"
+                className="mono-label relative mt-5 inline-flex min-h-11 items-center self-start text-carmim-light transition-colors hover:text-bone"
               >
                 {serviceTools[s.number].label} ↗
               </Link>

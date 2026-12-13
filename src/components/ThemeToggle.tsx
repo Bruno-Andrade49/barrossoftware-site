@@ -46,7 +46,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       onClick={toggle}
       aria-label={light ? "Mudar para o modo escuro" : "Mudar para o modo claro"}
       aria-pressed={light}
-      className={`glass-chip grid size-10 place-items-center rounded-full text-bone ${className}`}
+      className={`glass-chip grid size-11 place-items-center rounded-full text-bone ${className}`}
     >
       <svg
         viewBox="0 0 20 20"

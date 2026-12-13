@@ -195,7 +195,7 @@ export function Hero() {
         <span className="absolute right-0 bottom-0 h-4 w-4 origin-bottom-right border-r border-b border-white/40" />
       </div>
 
-      <div className="pointer-events-none relative z-10 flex h-full flex-col px-4 pt-[80px] pb-[calc(20px+env(safe-area-inset-bottom))] md:px-12 md:pt-[88px] md:pb-10">
+      <div className="pointer-events-none relative z-10 flex h-full flex-col px-4 pt-[80px] pb-[calc(72px+env(safe-area-inset-bottom))] md:px-12 md:pt-[88px] md:pb-10">
         <div ref={meta} className="mono-label grid grid-cols-[auto_auto] justify-between gap-2 text-[10px] leading-[1.6] tracking-[0.04em] text-ash md:grid-cols-4 md:justify-normal md:gap-4 md:text-[11px] md:leading-[1.4] md:tracking-[0.06em]">
           <span className="whitespace-nowrap">
             <span className="block md:inline">(BR) Empresa</span>
@@ -289,7 +289,7 @@ export function Hero() {
               </Link>
               <Link
                 href="/#trabalhos"
-                className="mono-label shrink-0 text-ash underline decoration-white/20 underline-offset-[6px] md:hidden"
+                className="mono-label inline-flex min-h-11 shrink-0 items-center text-ash underline decoration-white/20 underline-offset-[6px] md:hidden"
               >
                 Ver trabalhos
               </Link>

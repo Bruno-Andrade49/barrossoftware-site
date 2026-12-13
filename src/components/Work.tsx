@@ -6,6 +6,7 @@ import { useRef, type CSSProperties } from "react";
 import { Observer } from "gsap/Observer";
 import type { Case } from "@/content/cases";
 import { gsap, prefersReducedMotion } from "@/lib/motion";
+import { isProgrammaticScroll } from "@/lib/lenis";
 import { ProjectClip } from "./ProjectClip";
 import { SectionLabel } from "./SectionLabel";
 
@@ -57,7 +58,7 @@ export function Work({ cases }: { cases: Case[] }) {
           start: "top top",
           end: "bottom bottom",
           scrub: phone ? 0.7 : 1,
-          snap: phone && !coarse ? { snapTo: nearest, duration: { min: 0.3, max: 0.7 }, delay: 0.05, ease: "power3.inOut" } : undefined,
+          snap: phone && !coarse ? { snapTo: (v: number) => (isProgrammaticScroll() ? v : nearest(v)), duration: { min: 0.3, max: 0.7 }, delay: 0.05, ease: "power3.inOut" } : undefined,
           invalidateOnRefresh: true,
         },
         onUpdate() {
@@ -195,7 +196,7 @@ export function Work({ cases }: { cases: Case[] }) {
                     <Link
                       href={`/trabalhos/${c.slug}`}
                       data-cursor="Ver case"
-                      className="mono-label mt-5 inline-flex items-center gap-2 text-bone underline decoration-white/20 underline-offset-[6px] transition-colors hover:decoration-carmim-light md:mt-8"
+                      className="mono-label mt-5 inline-flex min-h-11 items-center gap-2 text-bone underline decoration-white/20 underline-offset-[6px] transition-colors hover:decoration-carmim-light md:mt-8"
                     >
                       Ver case completo <span aria-hidden="true">→</span>
                     </Link>

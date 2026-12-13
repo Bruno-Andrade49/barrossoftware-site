@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Exclusão de dados",
   description: "Como pedir a exclusão dos seus dados pessoais tratados pela BarrosSoftware.",
   alternates: { canonical: "/exclusao-de-dados" },
+  openGraph: { url: "/exclusao-de-dados", siteName: "BarrosSoftware", locale: "pt_BR", type: "website" },
 };
 
 const updated = "7 de dezembro de 2026";

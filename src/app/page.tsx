@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   title: { absolute: "BarrosSoftware | Empresa de software sob medida" },
   description,
   alternates: { canonical: "/" },
-  openGraph: { url: "/", title: "BarrosSoftware | Software sob medida", description },
+  openGraph: { url: "/", title: "BarrosSoftware | Software sob medida", description, siteName: "BarrosSoftware", locale: "pt_BR", type: "website" },
 };
 
 export default async function Home() {

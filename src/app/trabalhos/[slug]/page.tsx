@@ -96,21 +96,20 @@ export default async function CasePage({ params }: PageProps) {
     <article className="relative">
       <JsonLd data={caseSchema(item)} />
       <ParticleStage />
-      <div
-        aria-hidden="true"
-        className="case-glow pointer-events-none absolute inset-x-0 top-0 -z-[1] h-[110svh] bg-[radial-gradient(60%_55%_at_70%_0%,rgb(200_16_46/0.22),transparent_70%),radial-gradient(45%_40%_at_10%_20%,rgb(200_16_46/0.08),transparent_70%)]"
-      />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-[1] h-[110svh] overflow-hidden">
+        <div className="case-glow absolute inset-0 bg-[radial-gradient(60%_55%_at_70%_0%,rgb(200_16_46/0.22),transparent_70%),radial-gradient(45%_40%_at_10%_20%,rgb(200_16_46/0.08),transparent_70%)]" />
+      </div>
       <header data-form="flow" className="relative px-4 pt-32 md:px-12 md:pt-40">
         <nav aria-label="Trilha de navegação" className="mono-label text-ash">
           <ol className="flex flex-wrap items-center gap-2">
             <li>
-              <Link href="/" className="transition-colors hover:text-bone">
+              <Link href="/" className="inline-flex min-h-11 items-center transition-colors hover:text-bone">
                 Início
               </Link>
             </li>
             <li aria-hidden="true">/</li>
             <li>
-              <Link href="/#trabalhos" className="transition-colors hover:text-bone">
+              <Link href="/#trabalhos" className="inline-flex min-h-11 items-center transition-colors hover:text-bone">
                 Trabalhos
               </Link>
             </li>
