@@ -208,7 +208,7 @@ export function CodeRain() {
       <div ref={wrap} className="code-wrap">
         <div
           ref={stage}
-          className="sticky top-0 isolate h-[100lvh] min-h-[480px] overflow-hidden bg-void"
+          className="sticky top-0 isolate h-[calc(var(--vh-eff)+100px)] min-h-[480px] overflow-hidden bg-void"
         >
           <canvas
             ref={canvas}

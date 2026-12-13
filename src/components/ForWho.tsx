@@ -560,8 +560,10 @@ export function ForWho() {
         let debounce = 0;
         let settling = false;
         let down = false;
+        let touched = false;
         const settle = () => {
-          if (!trigger || down || settling || isProgrammaticScroll()) return;
+          if (!trigger || down || settling || isProgrammaticScroll() || !touched) return;
+          touched = false;
           const span = trigger.end - trigger.start;
           const p = (window.scrollY - trigger.start) / span;
           if (p <= 0.001 || p >= 0.999) return;
@@ -594,6 +596,7 @@ export function ForWho() {
         };
         const onUp = () => {
           down = false;
+          touched = true;
           queue();
         };
         const supportsEnd = "onscrollend" in window;

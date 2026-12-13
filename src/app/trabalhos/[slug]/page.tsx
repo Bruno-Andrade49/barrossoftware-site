@@ -162,7 +162,7 @@ export default async function CasePage({ params }: PageProps) {
           </div>
         </div>
         <div className="mt-8 flex justify-center md:hidden">
-          <div className="h-[62svh]">
+          <div className="h-[calc(var(--vh-eff)*0.62)]">
             <ProjectClip item={item} variant="mobile" className="h-full" />
           </div>
         </div>

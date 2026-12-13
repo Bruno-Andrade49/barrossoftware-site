@@ -8,10 +8,15 @@ export function AppHeight() {
     const root = document.documentElement;
     let width = window.innerWidth;
     let height = window.innerHeight;
-    const apply = () => root.style.setProperty("--app-h", `${window.innerHeight}px`);
+    const apply = () => {
+      root.style.setProperty("--app-h", `${height}px`);
+      root.toggleAttribute("data-vh760", height <= 760);
+      root.toggleAttribute("data-vh700", height <= 700);
+      root.toggleAttribute("data-vh560", height <= 560);
+    };
     apply();
     const onResize = () => {
-      if (window.innerWidth !== width || Math.abs(window.innerHeight - height) > 150) {
+      if (window.innerWidth !== width) {
         width = window.innerWidth;
         height = window.innerHeight;
         apply();

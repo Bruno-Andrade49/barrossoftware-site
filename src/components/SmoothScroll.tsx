@@ -13,7 +13,7 @@ export function SmoothScroll() {
   useEffect(() => {
     const lenis = lenisRef.current;
     const hash = window.location.hash.slice(1);
-    if (!lenis || !hash) return;
+    if (!hash || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timers = [350, 1000, 2200].map((ms) =>
       setTimeout(() => {
         const el = document.getElementById(decodeURIComponent(hash));
@@ -26,14 +26,18 @@ export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1 });
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const lenis = coarse ? null : new Lenis({ lerp: 0.09, wheelMultiplier: 1 });
     const OFFSET = -80;
     lenisRef.current = lenis;
     setLenis(lenis);
-    lenis.on("scroll", ScrollTrigger.update);
-    const raf = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
+    let raf: ((time: number) => void) | null = null;
+    if (lenis) {
+      lenis.on("scroll", ScrollTrigger.update);
+      raf = (time: number) => lenis.raf(time * 1000);
+      gsap.ticker.add(raf);
+      gsap.ticker.lagSmoothing(0);
+    }
 
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -58,10 +62,10 @@ export function SmoothScroll() {
 
     return () => {
       document.removeEventListener("click", onClick, true);
-      gsap.ticker.remove(raf);
+      if (raf) gsap.ticker.remove(raf);
       lenisRef.current = null;
       setLenis(null);
-      lenis.destroy();
+      lenis?.destroy();
     };
   }, []);
 

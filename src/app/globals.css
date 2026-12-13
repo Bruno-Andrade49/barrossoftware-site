@@ -353,7 +353,7 @@ html[data-boot="run"] { overflow: hidden; }
 
 :root {
   --nav-bottom: 68px;
-  --vh-eff: min(100svh, var(--app-h, 100svh));
+  --vh-eff: var(--app-h, 100svh);
 }
 @media (min-width: 768px) {
   :root { --nav-bottom: 76px; }
@@ -652,14 +652,21 @@ html.theme-fade, html.theme-fade * {
 @media (min-width: 768px) {
   .street { --sw: 320px; --sh: 360px; --cw: 280px; --co: 66px; --rt: 13px; --g: 0.22; }
 }
-@media (max-height: 760px) {
+@media (pointer: fine) and (max-height: 760px) {
   .street { --sw: 220px; --sh: 255px; --cw: 240px; --co: 32px; --ct: 13px; }
 }
-@media (max-height: 700px) and (max-width: 767px) {
+@media (pointer: fine) and (max-height: 700px) and (max-width: 767px) {
   .street { --sw: 168px; --sh: 192px; --cw: 214px; --co: 24px; --ct: 12px; --g: 0.275; --pt: 74px; }
 }
-@media (max-height: 760px) and (min-width: 768px) {
+@media (pointer: fine) and (max-height: 760px) and (min-width: 768px) {
   .street { --co: 44px; --cw: 280px; }
+}
+:where(html[data-vh760]) .street { --sw: 220px; --sh: 255px; --cw: 240px; --co: 32px; --ct: 13px; }
+@media (max-width: 767px) {
+  :where(html[data-vh700]) .street { --sw: 168px; --sh: 192px; --cw: 214px; --co: 24px; --ct: 12px; --g: 0.275; --pt: 74px; }
+}
+@media (min-width: 768px) {
+  :where(html[data-vh760]) .street { --co: 44px; --cw: 280px; }
 }
 @media (max-width: 767px) {
   .street {
@@ -668,15 +675,18 @@ html.theme-fade, html.theme-fade * {
     --tr: 40px;
     --cr: 236px;
     --cw: clamp(214px, calc(100vw - 48px), 280px);
-    --ct: clamp(12px, 1.85svh, 14px);
-    --rt: clamp(12px, 1.75svh, 13px);
+    --ct: clamp(12px, calc(var(--vh-eff) * 0.0185), 14px);
+    --rt: clamp(12px, calc(var(--vh-eff) * 0.0175), 13px);
     --shmin: 56px;
     --sh: clamp(var(--shmin), calc(var(--h) - var(--pt) - 44px - var(--cr) - var(--tr) - var(--bot)), 300px);
     --sw: calc(var(--sh) * 0.8667);
   }
 }
-@media (max-width: 767px) and (max-height: 560px) {
+@media (pointer: fine) and (max-width: 767px) and (max-height: 560px) {
   .street { --shmin: 44px; --pt: 72px; }
+}
+@media (max-width: 767px) {
+  :where(html[data-vh560]) .street { --shmin: 44px; --pt: 72px; }
 }
 @media (pointer: coarse) {
   .street .glass-chip {
@@ -686,7 +696,7 @@ html.theme-fade, html.theme-fade * {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .code-wrap { height: calc(max(100svh, 480px) + 330svh); }
+  .code-wrap { height: calc(max(var(--vh-eff), 480px) + var(--vh-eff) * 3.3); }
   .work-wrap { height: calc(max(var(--vh-eff), 620px) + var(--wd)); }
   .street-wrap { height: calc(var(--h) + var(--dist)); }
 }
