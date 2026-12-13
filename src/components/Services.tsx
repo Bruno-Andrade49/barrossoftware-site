@@ -62,7 +62,7 @@ export function Services() {
             key={s.number}
             data-card
             style={{ "--i": i } as CSSProperties}
-            className="group relative flex flex-col overflow-hidden max-md:sticky max-md:top-[calc(84px+var(--i)*14px)] max-md:min-h-[min(64svh,540px)] max-md:rounded-[28px] max-md:border max-md:border-white/10 max-md:bg-surface max-md:p-6 max-md:shadow-[0_-24px_60px_-24px_rgb(0_0_0/0.8)] md:min-h-[420px] md:border-b md:border-white/10 md:px-6 md:py-10 md:last:border-b-0 xl:border-r xl:border-b-0 xl:last:border-r-0"
+            className="group relative flex flex-col overflow-hidden max-md:sticky max-md:top-[calc(84px+var(--i)*14px)] max-md:min-h-[min(calc(var(--vh-eff)*0.64),540px)] max-md:rounded-[28px] max-md:border max-md:border-white/10 max-md:bg-surface max-md:p-6 max-md:shadow-[0_-24px_60px_-24px_rgb(0_0_0/0.8)] md:min-h-[420px] md:border-b md:border-white/10 md:px-6 md:py-10 md:last:border-b-0 xl:border-r xl:border-b-0 xl:last:border-r-0"
           >
             <span
               aria-hidden="true"

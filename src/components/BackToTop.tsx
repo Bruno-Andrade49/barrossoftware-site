@@ -61,8 +61,7 @@ export function BackToTop() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lenis = getLenis();
     if (reduced) window.scrollTo(0, 0);
-    else if (lenis) scrollToProgrammatic(lenis, 0);
-    else window.scrollTo({ top: 0, behavior: "smooth" });
+    else scrollToProgrammatic(lenis, 0);
     if (window.location.hash) history.replaceState(history.state, "", window.location.pathname + window.location.search);
   };
 
