@@ -16,7 +16,7 @@ const COMMAND = "barros --principios";
 const PRINCIPLES = [
   { title: "Código sob medida", text: "Feito para o seu negócio. O sistema é seu." },
   { title: "Resposta em 1 dia útil", text: "Seu contato não fica esperando na fila." },
-  { title: "Entregas semanais", text: "Toda semana você testa o que foi construído." },
+  { title: "Entregas frequentes", text: "Ao longo do projeto você testa o que foi construído." },
   { title: "Contato direto", text: "Você fala com quem desenha e com quem programa." },
 ];
 

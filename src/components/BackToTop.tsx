@@ -43,7 +43,7 @@ export function BackToTop() {
   }, [pathname]);
 
   useEffect(() => {
-    const stages = document.querySelectorAll("[data-street-stage], [data-work-stage], [data-installer]");
+    const stages = document.querySelectorAll("[data-street-stage], [data-work-stage]");
     if (!stages.length) return;
     const seen = new Set<Element>();
     const io = new IntersectionObserver(

@@ -23,10 +23,6 @@ export function ProjectClip({ item, variant, className = "" }: Props) {
     >
       <div className="absolute inset-x-[clamp(3px,4%,6px)] inset-y-[clamp(3px,1.85%,6px)] isolate transform-gpu overflow-hidden rounded-[12.5%/5.8%] [-webkit-mask-image:-webkit-radial-gradient(white,black)]">
         {clip("absolute inset-0 size-full", "object-cover object-top")}
-        <span
-          aria-hidden="true"
-          className="absolute top-[1.8%] left-1/2 z-10 h-[4%] w-[30%] -translate-x-1/2 rounded-full bg-black"
-        />
       </div>
     </div>
   );

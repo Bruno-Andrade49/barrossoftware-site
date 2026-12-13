@@ -798,3 +798,44 @@ html.theme-fade, html.theme-fade * {
     linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02) 55%, rgb(255 255 255 / 0.04)),
     color-mix(in oklab, var(--c-void) 88%, transparent);
 }
+
+.proc-steps { --line: color-mix(in oklab, var(--c-bone) 12%, transparent); --str: color-mix(in oklab, var(--c-bone) 32%, transparent); position: relative; margin-top: 64px; padding-left: 28px; list-style: none; }
+.proc-rail { position: absolute; left: 5px; top: 6px; bottom: 0; width: 1px; background: var(--line); }
+.proc-rail i { position: absolute; inset: 0; background: var(--c-carmim-light); transform-origin: top; transform: scaleY(var(--p, 0)); box-shadow: 0 0 8px var(--color-carmim); }
+.proc-st { position: relative; padding-bottom: 72px; }
+.proc-st:last-child { padding-bottom: 0; }
+.proc-dot { position: absolute; left: -28px; top: 3px; width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--str); background: var(--c-void); transition: border-color 0.4s, background 0.4s; }
+.proc-st.on .proc-dot { border-color: var(--c-carmim-light); background: var(--color-carmim); box-shadow: 0 0 0 4px rgb(200 16 46 / 0.18); }
+.proc-meta { display: flex; justify-content: space-between; gap: 12px; }
+.proc-n { color: var(--c-ash); }
+.proc-st.on .proc-n { color: var(--c-carmim-light); }
+.proc-fig { position: relative; margin-top: 22px; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 24px 100%, var(--c-void); }
+.proc-fig::after { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 80% at 50% 50%, transparent, var(--c-void) 95%); pointer-events: none; }
+.proc-fig svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
+.proc-cap { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; border-top: 1px solid var(--line); background: var(--c-void); }
+.proc-cap b { color: var(--c-bone); font-weight: 500; }
+.proc-fig text { font-family: var(--font-plex-mono), monospace; font-size: 9px; letter-spacing: 0.06em; fill: var(--c-ash); text-transform: uppercase; }
+.proc-fig .w { fill: var(--c-bone); }
+.proc-fig .r { fill: var(--c-carmim-light); }
+.proc-fig .s { fill: none; stroke: var(--str); stroke-width: 1; }
+.proc-fig .sw { fill: none; stroke: var(--c-bone); stroke-width: 1.2; }
+.proc-fig .sr { fill: none; stroke: var(--c-carmim-light); stroke-width: 1.4; }
+.proc-fig .bar { fill: color-mix(in oklab, var(--c-bone) 16%, transparent); }
+.proc-fig .fill { fill: var(--c-carmim-light); }
+.proc-fig .draw { stroke-dasharray: 100; stroke-dashoffset: calc(100 * (1 - var(--t, 0))); }
+.proc-fig .grow { transform-box: fill-box; transform-origin: left; transform: scaleX(var(--t, 0)); }
+.proc-fig .up { transform-box: fill-box; transform-origin: bottom; transform: scaleY(var(--t, 0)); }
+.proc-fig .fade { opacity: var(--t, 0); }
+@media (min-width: 900px) {
+  .proc-steps { padding-left: 0; margin-top: 96px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .proc-rail { left: 0; right: 0; top: 5px; bottom: auto; width: auto; height: 1px; }
+  .proc-rail i { transform-origin: left; transform: scaleX(var(--p, 0)); }
+  .proc-st { padding: 36px 0 0; }
+  .proc-dot { left: 0; top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proc-fig .draw, .proc-fig .grow, .proc-fig .up, .proc-fig .fade { --t: 1 !important; }
+  .proc-rail i { --p: 1 !important; }
+  .proc-st .proc-dot { border-color: var(--c-carmim-light); background: var(--color-carmim); }
+  .proc-st .proc-n { color: var(--c-carmim-light); }
+}
