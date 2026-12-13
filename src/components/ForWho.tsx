@@ -146,30 +146,54 @@ function Cells({ text }: { text: string }) {
   );
 }
 
-function Dots() {
+const titleCase = (v: string) => v.charAt(0) + v.slice(1).toLowerCase();
+
+function Tabs({ id }: { id: string }) {
+  const base =
+    "relative z-10 flex h-8 items-center justify-center gap-1.5 text-[11px] tracking-[0.12em] uppercase before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-['']";
   return (
-    <div className="card-dots relative mx-auto mt-1 h-2 w-[88px] md:hidden">
-      {(["chat", "panel"] as const).map((v, i) => (
-        <button
-          key={v}
-          type="button"
-          data-dot={v}
-          aria-label={v === "chat" ? "Ver a conversa" : "Ver o sistema"}
-          className={`absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center ${i === 0 ? "left-0" : "right-0"}`}
-        >
-          <span className="dot size-2 rounded-full bg-white/30 transition-colors" />
-        </button>
-      ))}
+    <div
+      role="tablist"
+      aria-label="Ver a conversa ou o sistema"
+      className="card-tabs relative col-start-1 row-start-1 mb-2 grid grid-cols-2 rounded-full border border-white/10 bg-white/[0.04] p-1 md:hidden"
+    >
+      <span aria-hidden="true" className="tab-ind absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-white/10 transition-transform duration-300 ease-out" />
+      <button type="button" role="tab" id={`tab-chat-${id}`} data-tab="chat" aria-selected="true" aria-controls={`chat-${id}`} className={`mono-label ${base}`}>
+        <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" />
+        </svg>
+        WhatsApp
+        <span aria-hidden="true" className="tab-bar pointer-events-none absolute bottom-[2px] left-[22%] h-0.5 w-[56%] origin-left rounded-full bg-carmim" />
+      </button>
+      <button type="button" role="tab" id={`tab-panel-${id}`} data-tab="panel" aria-selected="false" aria-controls={`panel-${id}`} className={`mono-label ${base}`}>
+        <span aria-hidden="true" className="size-1.5 rounded-full bg-carmim" />
+        Sistema
+        <span aria-hidden="true" className="tab-bar pointer-events-none absolute bottom-[2px] left-[22%] h-0.5 w-[56%] origin-left rounded-full bg-carmim" />
+      </button>
     </div>
   );
 }
 
 function Cards({ seg }: { seg: Segment }) {
-  const box = "rounded-2xl border border-white/10 bg-void/70 p-3 pointer-fine:backdrop-blur-md pointer-coarse:bg-void/90 col-start-1 row-start-1";
+  const box =
+    "rounded-[20px] border border-white/10 bg-void/90 p-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_24px_60px_-24px_rgb(200_16_46/0.45)] pointer-fine:backdrop-blur-md col-start-1 row-start-2";
   return (
     <div className="cards absolute bottom-[calc(100%-var(--co))] left-1/2 z-10 grid max-md:static max-md:order-1 max-md:mb-[calc(var(--co)*-1)] max-md:min-h-0 max-md:flex-1 max-md:translate-x-0 max-md:content-end w-[var(--cw)] grid-cols-[minmax(0,1fr)] -translate-x-1/2 md:-translate-x-[calc(50%+146px)] lg:-translate-x-1/2">
-      <div className={`chat-card ${box}`}>
-        <p className="mono-label border-b border-white/10 pb-2 text-ash">WhatsApp · 23:47</p>
+      <Tabs id={seg.id} />
+      <div id={`chat-${seg.id}`} role="tabpanel" aria-labelledby={`tab-chat-${seg.id}`} className={`chat-card ${box}`}>
+        <div className="flex items-center gap-2 border-b border-white/10 pb-2">
+          <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-carmim/15 text-[13px] leading-none font-medium text-carmim-light [font-family:var(--font-display)]">
+            {seg.sign.charAt(0)}
+          </span>
+          <span className="flex min-w-0 flex-col gap-0.5">
+            <span className="truncate text-[13px] leading-none text-bone">{titleCase(seg.sign)}</span>
+            <span className="flex items-center gap-1.5 text-[11px] leading-none text-ash">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-carmim" />
+              online
+            </span>
+          </span>
+          <span className="mono-label ml-auto text-[11px] text-ash">23:47</span>
+        </div>
         <div className="flex flex-col gap-2 pt-3">
           <p
             className="chat-in ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-carmim px-3 py-2 text-[length:var(--ct)] leading-[1.4] text-white"
@@ -190,14 +214,17 @@ function Cards({ seg }: { seg: Segment }) {
               {seg.robot}
             </p>
           </div>
+          <p className="chat-in mono-label -mt-1 text-right text-[11px] leading-none text-ash" style={{ "--d": "1.1s" } as CSSProperties}>
+            23:47 <span aria-hidden="true" className="text-carmim-light">✓✓</span>
+          </p>
         </div>
-        <Dots />
       </div>
       <span aria-hidden="true" className="panel-link absolute top-[58px] left-full hidden w-8 border-t border-dashed border-carmim/40 md:block" />
-      <div className={`panel-card ${box} md:absolute md:bottom-0 md:left-[calc(100%+32px)] md:w-[260px]`}>
+      <div id={`panel-${seg.id}`} role="tabpanel" aria-labelledby={`tab-panel-${seg.id}`} className={`panel-card ${box} md:absolute md:bottom-0 md:left-[calc(100%+32px)] md:w-[260px]`}>
         <p className="mono-label flex items-start gap-2 max-[399px]:tracking-[0.06em] border-b border-white/10 pb-2 text-ash">
           <span className="sys-dot mt-[3px] size-1.5 shrink-0 rounded-full bg-carmim" />
           <span className="text-balance">Sistema · {seg.panel.title}</span>
+          <span className="ml-auto shrink-0 text-[11px] text-carmim-light">AO VIVO</span>
         </p>
         <ul className="flex flex-col gap-1 pt-2 text-[length:var(--rt)] text-bone/80">
           {seg.panel.rows.map((row, i) => (
@@ -209,7 +236,6 @@ function Cards({ seg }: { seg: Segment }) {
             </li>
           ))}
         </ul>
-        <Dots />
       </div>
     </div>
   );
@@ -382,15 +408,22 @@ export function ForWho() {
       startV = pin?.progress ?? 0;
     };
     ScrollTrigger.addEventListener("scrollStart", onStart);
+    const sync = (s: HTMLElement | undefined, view: string, hold: number) => {
+      if (!s) return;
+      s.setAttribute("data-view", view);
+      s.setAttribute("data-tick", s.getAttribute("data-tick") === "1" ? "0" : "1");
+      s.style.setProperty("--hold", `${hold}ms`);
+      s.querySelectorAll<HTMLElement>("[data-tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === view)));
+    };
     const setView = (i: number, view: string, hold: number) => {
       window.clearTimeout(timer);
-      stops[i]?.setAttribute("data-view", view);
+      sync(stops[i], view, hold);
       timer = window.setTimeout(() => setView(i, view === "chat" ? "panel" : "chat", 2500), hold);
     };
     const onDot = (e: Event) => {
-      const b = (e.target as HTMLElement).closest<HTMLElement>("[data-dot]");
+      const b = (e.target as HTMLElement).closest<HTMLElement>("[data-tab]");
       if (!b || current < 0 || current >= LOT) return;
-      const v = b.dataset.dot === "panel" ? "panel" : "chat";
+      const v = b.dataset.tab === "panel" ? "panel" : "chat";
       setView(current, v, 4000);
     };
     t.addEventListener("click", onDot);
@@ -398,7 +431,7 @@ export function ForWho() {
       if (i === current && stops[i]?.getAttribute("data-lit") === "true") return;
       stops.forEach((s, k) => {
         s.setAttribute("data-lit", k === i ? "true" : "false");
-        s.setAttribute("data-view", "chat");
+        sync(s, "chat", 2000);
       });
       current = i;
       window.clearTimeout(timer);
