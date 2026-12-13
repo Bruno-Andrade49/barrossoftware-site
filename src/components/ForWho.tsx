@@ -6,7 +6,8 @@ import { track } from "@vercel/analytics";
 import { segments, whatsappLink, type Segment } from "@/content/site";
 import { Observer } from "gsap/Observer";
 import { gsap, ScrollTrigger } from "@/lib/motion";
-import { getLenis, isProgrammaticScroll } from "@/lib/lenis";
+import { isProgrammaticScroll } from "@/lib/lenis";
+import { useMobile, watchSwipe } from "@/lib/swipe";
 import { refreshWhenQuiet, useIdleEffect } from "@/lib/useIdleEffect";
 import { SectionLabel } from "./SectionLabel";
 
@@ -295,7 +296,7 @@ function Lot({ lit }: { lit: boolean }) {
     <div
       data-stop
       data-lit={lit ? "true" : "false"}
-      className="shop relative flex w-[320px] shrink-0 snap-center flex-col items-center gap-3 max-md:mb-[calc(var(--bot)+var(--tr)+12px)] md:w-[420px]"
+      className="shop relative flex w-[320px] shrink-0 snap-center snap-always flex-col items-center gap-3 max-md:mb-[calc(var(--bot)+var(--tr)+12px)] md:w-[420px]"
     >
       <h3 className="text-heading-sm text-bone">
         Falta o seu<span className="text-carmim">.</span>
@@ -338,10 +339,13 @@ function StreetHeader() {
 }
 
 export function ForWho() {
+  const mobile = useMobile();
   const reduced = useSyncExternalStore(subscribeMotion, reducedNow, () => false);
   const wrap = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  const hint = useRef<HTMLSpanElement>(null);
   const counter = useRef<HTMLSpanElement>(null);
   const label = useRef<HTMLSpanElement>(null);
   const progress = useRef<HTMLDivElement>(null);
@@ -350,7 +354,7 @@ export function ForWho() {
   useLayoutEffect(() => {
     const w = wrap.current;
     const t = track.current;
-    if (!w || !t || reduced) return;
+    if (!w || !t || reduced || mobile) return;
     let lastW = -1;
     let lastH = 0;
     let lastIW = -1;
@@ -383,7 +387,7 @@ export function ForWho() {
       ro.disconnect();
       window.removeEventListener("resize", onResize);
     };
-  }, [reduced]);
+  }, [reduced, mobile]);
 
   useLayoutEffect(() => {
     const root = wrap.current;
@@ -412,8 +416,9 @@ export function ForWho() {
   useIdleEffect(() => {
     const st = wrap.current;
     const t = track.current;
-    if (!st || !t || reduced) return;
-    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const sc = scroller.current;
+    if (!st || !t || !sc) return;
+    if (reduced) return mobile ? watchSwipe(sc, [], hint.current) : undefined;
     const stops = Array.from(t.querySelectorAll<HTMLElement>("[data-stop]"));
     let centers: number[] = [];
     let current = -1;
@@ -494,8 +499,16 @@ export function ForWho() {
         if (label.current) label.current.textContent = segments[i].sign;
       }
     };
+    if (mobile) {
+      setLit(0);
+      const stopWatch = watchSwipe(sc, stops, hint.current, (i) => setLit(i));
+      return () => {
+        stopWatch();
+        window.clearTimeout(timer);
+        t.removeEventListener("click", onDot);
+      };
+    }
     let swipe: Observer | undefined;
-    let stopSettle = () => {};
     const ctx = gsap.context(() => {
       measure();
       setLit(0);
@@ -507,7 +520,7 @@ export function ForWho() {
           start: "top top",
           end: "bottom bottom",
           scrub: 0.7,
-          snap: coarse ? undefined : {
+          snap: {
             snapTo: (v: number) => {
               const points = stopPoints();
               let n = nearest(v);
@@ -555,75 +568,15 @@ export function ForWho() {
         onLeft: () => go(1),
         onRight: () => go(-1),
       });
-      if (coarse) {
-        const trigger = tween.scrollTrigger;
-        let debounce = 0;
-        let settling = false;
-        let down = false;
-        let touched = false;
-        const settle = () => {
-          if (!trigger || down || settling || isProgrammaticScroll() || !touched) return;
-          touched = false;
-          const span = trigger.end - trigger.start;
-          const p = (window.scrollY - trigger.start) / span;
-          if (p <= 0.001 || p >= 0.999) return;
-          const points = stopPoints();
-          const n = nearest(p);
-          const target = trigger.start + points[n] * span;
-          if (Math.abs(target - window.scrollY) < 2) return;
-          settling = true;
-          const done = () => {
-            settling = false;
-          };
-          window.setTimeout(done, 520);
-          const lenis = getLenis();
-          if (lenis) lenis.scrollTo(target, { duration: 0.45, easing: (x) => 1 - Math.pow(1 - x, 3), lock: false });
-          else window.scrollTo({ top: target, behavior: "smooth" });
-        };
-        const queue = () => {
-          window.clearTimeout(debounce);
-          if (!settling) debounce = window.setTimeout(settle, 150);
-        };
-        const onDown = () => {
-          down = true;
-          window.clearTimeout(debounce);
-          if (settling) {
-            settling = false;
-            const lenis = getLenis();
-            if (lenis) lenis.scrollTo(window.scrollY, { immediate: true });
-            else window.scrollTo({ top: window.scrollY, behavior: "instant" });
-          }
-        };
-        const onUp = () => {
-          down = false;
-          touched = true;
-          queue();
-        };
-        const supportsEnd = "onscrollend" in window;
-        if (supportsEnd) window.addEventListener("scrollend", queue);
-        else window.addEventListener("scroll", queue, { passive: true });
-        window.addEventListener("touchstart", onDown, { passive: true });
-        window.addEventListener("touchend", onUp, { passive: true });
-        window.addEventListener("touchcancel", onUp, { passive: true });
-        stopSettle = () => {
-          window.clearTimeout(debounce);
-          window.removeEventListener("scrollend", queue);
-          window.removeEventListener("scroll", queue);
-          window.removeEventListener("touchstart", onDown);
-          window.removeEventListener("touchend", onUp);
-          window.removeEventListener("touchcancel", onUp);
-        };
-      }
     }, st);
     return () => {
-      stopSettle();
       window.clearTimeout(timer);
       swipe?.kill();
       ScrollTrigger.removeEventListener("scrollStart", onStart);
       t.removeEventListener("click", onDot);
       ctx.revert();
     };
-  }, [reduced]);
+  }, [reduced, mobile]);
 
   return (
     <section id="para-quem" data-form="off" aria-label="Uma rua inteira atendendo sozinha" className="py-24 md:py-36">
@@ -633,7 +586,7 @@ export function ForWho() {
 
       <div ref={wrap} className="street street-wrap mt-10" style={{ "--n": LOT } as CSSProperties}>
         <div ref={stage} data-street-stage
-          className={`sticky top-0 h-[var(--h)] overflow-hidden max-md:flex max-md:flex-col max-md:pt-[var(--pt)] ${reduced ? "" : "touch-pan-y"}`}>
+          className={`swipe-stage sticky top-0 h-[var(--h)] overflow-hidden max-md:flex max-md:flex-col max-md:pt-[var(--pt)] ${reduced ? "" : "touch-pan-y"}`}>
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-[calc(var(--bot)+var(--tr)+12px)] z-[5] h-[var(--sh)] bg-[linear-gradient(to_right,var(--color-void),transparent_14%,transparent_86%,var(--color-void))] md:hidden"
@@ -650,10 +603,15 @@ export function ForWho() {
               <span ref={label} className="truncate text-carmim-light">
                 {segments[0].sign}
               </span>
+              <span ref={hint} className="swipe-hint ml-auto shrink-0">
+                Deslize para o lado <span>→</span>
+              </span>
             </div>
           )}
           <div
-            className={`h-full max-md:min-h-0 max-md:flex-1 ${reduced ? "snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : ""}`}
+            ref={scroller}
+            {...(mobile && { tabIndex: 0, role: "region", "aria-label": "Rua de negócios, deslize para o lado" })}
+            className={`swipe-track h-full max-md:min-h-0 max-md:flex-1 ${reduced ? "snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : ""}`}
           >
             <div
               ref={track}
@@ -669,7 +627,7 @@ export function ForWho() {
                   <div
                     data-stop
                     data-lit={i === 0 && !reduced ? "true" : lit}
-                    className="shop relative w-[var(--sw)] shrink-0 snap-center max-md:flex max-md:h-full max-md:flex-col max-md:items-center max-md:pb-[var(--bot)] md:h-[var(--sh)]"
+                    className="shop relative w-[var(--sw)] shrink-0 snap-center snap-always max-md:flex max-md:h-full max-md:flex-col max-md:items-center max-md:pb-[var(--bot)] md:h-[var(--sh)]"
                   >
                     <div className="relative max-md:order-2 max-md:min-h-[var(--shmin)] max-md:w-full max-md:flex-[0_1_var(--sh)] md:contents">
                       <ShopSvg seg={seg} />
@@ -691,6 +649,12 @@ export function ForWho() {
           </div>
         </div>
       </div>
+
+      {reduced && (
+        <span ref={hint} aria-hidden="true" className="swipe-hint mono-label mt-4 text-center text-ash">
+          Deslize para o lado <span>→</span>
+        </span>
+      )}
 
       <ul className="sr-only">
         {segments.map((seg) => (
