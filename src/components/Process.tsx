@@ -172,7 +172,7 @@ export function Process() {
 
           <div className="flex justify-end gap-2 border-t border-white/10 px-4 py-3.5">
             <button type="button" className={pillGhost} disabled={k === 0} onClick={() => go(k - 1)}>
-              <span aria-hidden="true">← </span>Voltar
+              <span aria-hidden="true">←&nbsp;</span>Voltar
             </button>
             {done ? (
               <Link href="/#contato" className={pillPrimary}>
