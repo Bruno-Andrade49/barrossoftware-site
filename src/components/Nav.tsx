@@ -93,7 +93,7 @@ export function Nav() {
         }`}
       >
         <div
-          className={`mx-auto flex h-14 max-w-[1280px] items-center justify-between rounded-full pr-2 pl-5 transition-[background-color,box-shadow] duration-300 md:h-[60px] md:pl-6 ${
+          className={`mx-auto flex h-14 max-w-[1280px] items-center justify-between rounded-full pr-2 pl-5 max-[359px]:pl-4 transition-[background-color,box-shadow] duration-300 md:h-[60px] md:pl-6 ${
             open ? "bg-transparent" : "glass glass-refract"
           }`}
         >
@@ -111,7 +111,7 @@ export function Nav() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 max-[359px]:gap-1.5">
             <ThemeToggle />
             <Link
               href="/#contato"
@@ -127,7 +127,7 @@ export function Nav() {
             <button
               ref={toggleBtn}
               type="button"
-              className="glass-chip mono-label flex h-11 items-center gap-3 rounded-full pr-3.5 pl-4 text-bone lg:hidden"
+              className="glass-chip mono-label flex h-11 items-center gap-3 max-[359px]:gap-2 rounded-full pr-3.5 pl-4 max-[359px]:pr-3 max-[359px]:pl-3 text-bone lg:hidden"
               aria-expanded={open}
               aria-controls="menu-mobile"
               aria-label={open ? "Fechar menu" : "Abrir menu"}

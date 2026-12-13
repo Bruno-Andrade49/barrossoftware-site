@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const SECTIONS: [string, string | null][] = [
   ["inicio", null],
@@ -15,8 +15,19 @@ const SECTIONS: [string, string | null][] = [
   ["rodape", null],
 ];
 
+const SHORT: Record<string, string> = { "Para quem": "Rua", "A empresa": "Sobre" };
+
+function variant(label: string, level: number) {
+  const [num, name] = label.split(" · ");
+  if (level === 0) return label;
+  if (level === 1) return `${num} ${SHORT[name] ?? name}`;
+  return num;
+}
+
 export function MobileDock() {
   const [label, setLabel] = useState<string | null>(null);
+  const [level, setLevel] = useState(0);
+  const labelEl = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const els = SECTIONS.map(([id]) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
@@ -25,7 +36,10 @@ export function MobileDock() {
         for (const e of entries) {
           if (!e.isIntersecting) continue;
           const found = SECTIONS.find(([id]) => id === e.target.id);
-          if (found) setLabel(found[1]);
+          if (found) {
+            setLabel(found[1]);
+            setLevel(0);
+          }
         }
       },
       { rootMargin: "-50% 0px -50% 0px" },
@@ -34,6 +48,12 @@ export function MobileDock() {
     return () => io.disconnect();
   }, []);
 
+  useLayoutEffect(() => {
+    const el = labelEl.current;
+    if (el && level < 2 && el.scrollWidth > el.clientWidth + 1) setLevel(level + 1);
+  }, [label, level]);
+
+  const text = label === null ? "" : variant(label, level);
   const shown = label !== null;
 
   return (
@@ -43,16 +63,16 @@ export function MobileDock() {
       }`}
     >
       <div className="glass glass-refract flex items-center justify-between gap-3 rounded-full py-1.5 pr-1.5 pl-5">
-        <span className="mono-label flex min-w-0 items-center gap-2.5 text-bone">
+        <span className="mono-label flex min-w-0 items-center gap-2.5 text-bone max-[359px]:gap-2">
           <span className="relative flex size-1.5 shrink-0">
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-carmim-light opacity-75" />
             <span className="relative inline-flex size-1.5 rounded-full bg-carmim-light" />
           </span>
-          <span key={label ?? ""} className="dock-label truncate">
-            {label}
+          <span key={label ?? ""} ref={labelEl} className="dock-label truncate">
+            {text}
           </span>
         </span>
-        <Link href="/#contato" className="btn-glow shrink-0 px-4 py-3">
+        <Link href="/#contato" className="btn-glow shrink-0 px-4 py-3 max-[359px]:px-3 max-[359px]:text-[11px] max-[359px]:tracking-[0.04em]">
           Iniciar projeto <span aria-hidden="true">→</span>
         </Link>
       </div>

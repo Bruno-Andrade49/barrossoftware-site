@@ -647,7 +647,7 @@ html.theme-fade, html.theme-fade * {
   .chat-typing { display: none; }
 }
 
-.street { --sw: 260px; --sh: 300px; --cw: 260px; --co: 38px; --ct: 14px; --rt: 12px; --g: 0.25; --pt: 88px; }
+.street { --h: max(100svh, 560px); --shmin: 120px; --sw: 260px; --sh: 300px; --cw: 260px; --co: 38px; --ct: 14px; --rt: 12px; --g: 0.25; --pt: 88px; }
 @media (min-width: 768px) {
   .street { --sw: 320px; --sh: 360px; --cw: 280px; --co: 66px; --rt: 13px; --g: 0.22; }
 }
@@ -662,12 +662,20 @@ html.theme-fade, html.theme-fade * {
 }
 @media (max-width: 767px) {
   .street {
-    --bot: calc(84px + env(safe-area-inset-bottom, 0px));
-    --tr: 76px;
-    --cr: 256px;
-    --sh: clamp(120px, calc(var(--h) - var(--pt) - 44px - var(--cr) - var(--tr) - var(--bot)), 300px);
+    --h: max(100svh, 480px);
+    --bot: calc(78px + env(safe-area-inset-bottom, 0px));
+    --tr: 64px;
+    --cr: 236px;
+    --cw: clamp(214px, calc(100vw - 48px), 280px);
+    --ct: clamp(12px, 1.85svh, 14px);
+    --rt: clamp(12px, 1.75svh, 13px);
+    --shmin: 56px;
+    --sh: clamp(var(--shmin), calc(var(--h) - var(--pt) - 44px - var(--cr) - var(--tr) - var(--bot)), 300px);
     --sw: calc(var(--sh) * 0.8667);
   }
+}
+@media (max-width: 767px) and (max-height: 560px) {
+  .street { --shmin: 44px; --pt: 72px; }
 }
 @media (pointer: coarse) {
   .street .glass-chip {

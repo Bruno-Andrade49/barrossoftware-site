@@ -177,9 +177,9 @@ function Tabs({ id }: { id: string }) {
 function Cards({ seg }: { seg: Segment }) {
   const chat = seg.chat;
   const box =
-    "rounded-[20px] border border-white/10 bg-void/90 p-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_24px_60px_-24px_rgb(200_16_46/0.45)] pointer-fine:backdrop-blur-md col-start-1 row-start-2";
+    "rounded-[20px] border border-white/10 bg-void/90 p-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_24px_60px_-24px_rgb(200_16_46/0.45)] pointer-fine:backdrop-blur-md col-start-1 row-start-2 max-md:self-start";
   return (
-    <div className={`cards absolute bottom-[calc(100%-var(--co))] left-1/2 z-10 grid max-md:static max-md:order-1 max-md:mb-[calc(var(--co)*-1)] max-md:min-h-0 max-md:flex-1 max-md:translate-x-0 max-md:content-end w-[var(--cw)] grid-cols-[minmax(0,1fr)] -translate-x-1/2 ${chat ? "md:-translate-x-[calc(50%+146px)] lg:-translate-x-1/2" : "md:-translate-x-1/2"}`}>
+    <div className={`cards absolute bottom-[calc(100%-var(--co))] left-1/2 z-10 grid max-md:static max-md:order-1 max-md:mb-[calc(var(--co)*-1)] max-md:mt-auto max-md:min-h-0 max-md:shrink-0 max-md:translate-x-0 max-md:content-end w-[var(--cw)] grid-cols-[minmax(0,1fr)] -translate-x-1/2 ${chat ? "md:-translate-x-[calc(50%+146px)] lg:-translate-x-1/2" : "md:-translate-x-1/2"}`}>
       {chat && <Tabs id={seg.id} />}
       {chat && (
       <div id={`chat-${seg.id}`} role="tabpanel" aria-labelledby={`tab-chat-${seg.id}`} className={`chat-card ${box}`}>
@@ -603,7 +603,7 @@ export function ForWho() {
         <StreetHeader />
       </div>
 
-      <div ref={wrap} className="street street-wrap mt-10" style={{ "--h": "max(100svh, 560px)", "--n": LOT } as CSSProperties}>
+      <div ref={wrap} className="street street-wrap mt-10" style={{ "--n": LOT } as CSSProperties}>
         <div ref={stage} data-street-stage
           className={`sticky top-0 h-[var(--h)] overflow-hidden max-md:flex max-md:flex-col max-md:pt-[var(--pt)] ${reduced ? "" : "touch-pan-y"}`}>
           <div
@@ -643,13 +643,13 @@ export function ForWho() {
                     data-lit={i === 0 && !reduced ? "true" : lit}
                     className="shop relative w-[var(--sw)] shrink-0 snap-center max-md:flex max-md:h-full max-md:flex-col max-md:items-center max-md:pb-[var(--bot)] md:h-[var(--sh)]"
                   >
-                    <div className="relative max-md:order-2 max-md:h-[var(--sh)] max-md:w-full max-md:shrink-0 md:contents">
+                    <div className="relative max-md:order-2 max-md:min-h-[var(--shmin)] max-md:w-full max-md:flex-[0_1_var(--sh)] md:contents">
                       <ShopSvg seg={seg} />
                     </div>
                     <Cards seg={seg} />
-                    <ul className="shop-tags absolute top-full left-1/2 mt-7 flex w-[340px] -translate-x-1/2 flex-wrap justify-center gap-2 max-md:static max-md:w-[min(340px,calc(100vw-32px))] max-md:order-3 max-md:mt-3 max-md:h-[var(--tr)] max-md:shrink-0 max-md:translate-x-0 max-md:content-start">
+                    <ul className="shop-tags absolute top-full left-1/2 mt-7 flex w-[340px] -translate-x-1/2 flex-wrap justify-center gap-2 max-md:gap-1.5 max-md:static max-md:w-[min(340px,calc(100vw-32px))] max-md:order-3 max-md:mt-3 max-md:h-[var(--tr)] max-md:shrink-0 max-md:translate-x-0 max-md:content-start">
                       {seg.tags.map((tag) => (
-                        <li key={tag} className="mono-label glass-chip rounded-full px-3 py-1.5 text-bone/70">
+                        <li key={tag} className="mono-label glass-chip rounded-full px-3 py-1.5 text-bone/70 max-[359px]:px-2 max-[359px]:py-1 max-[359px]:tracking-[0.02em]">
                           {tag}
                         </li>
                       ))}
