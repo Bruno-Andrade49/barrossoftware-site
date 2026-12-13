@@ -131,7 +131,7 @@ export function Work({ cases }: { cases: Case[] }) {
         className="pointer-events-none absolute inset-x-0 -bottom-[30svh] -z-[1] h-[30svh] bg-gradient-to-t from-transparent to-void"
       />
       <div ref={wrap} className="work-wrap" style={{ "--n": cases.length } as CSSProperties}>
-        <div ref={stage} data-work-stage className="sticky top-0 h-[100svh] min-h-[620px] overflow-hidden bg-void">
+        <div ref={stage} data-work-stage className="sticky top-0 h-[var(--vh-eff)] min-h-[620px] overflow-hidden bg-void">
           <div
             ref={track}
             className="flex h-full items-center overflow-x-auto [scrollbar-width:none] motion-safe:overflow-visible [&::-webkit-scrollbar]:hidden"
