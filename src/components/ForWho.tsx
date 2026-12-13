@@ -359,7 +359,7 @@ export function ForWho() {
     let lastH = 0;
     let lastIW = -1;
     const apply = (width: number, height: number) => {
-      if (width === lastW && window.innerWidth === lastIW && Math.abs(height - lastH) < 150) return;
+      if (Math.abs(width - lastW) < 40 && Math.abs(window.innerWidth - lastIW) < 40 && Math.abs(height - lastH) < 150) return;
       lastW = width;
       lastH = height;
       lastIW = window.innerWidth;
@@ -378,7 +378,7 @@ export function ForWho() {
     });
     ro.observe(t);
     const onResize = () => {
-      if (window.innerWidth === lastIW) return;
+      if (Math.abs(window.innerWidth - lastIW) < 40) return;
       apply(t.offsetWidth, t.offsetHeight);
       refreshWhenQuiet();
     };

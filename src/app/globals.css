@@ -867,3 +867,7 @@ html.theme-fade, html.theme-fade * {
   pointer-events: none;
   background: linear-gradient(180deg, transparent, var(--c-void) 160px, var(--c-void) calc(100% - 160px), transparent);
 }
+
+@media (pointer: coarse) {
+  html { scroll-behavior: auto; }
+}
