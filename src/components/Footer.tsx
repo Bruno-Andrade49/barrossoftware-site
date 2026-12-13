@@ -16,55 +16,52 @@ export function Footer() {
           {street && <span>{street}</span>}
           <span>{city}</span>
           {business.phone && (
-            <a href={`tel:${business.phone.replace(/[^\d+]/g, "")}`} className="transition-colors hover:text-bone">
+            <a href={`tel:${business.phone.replace(/[^\d+]/g, "")}`} className="inline-flex min-h-11 items-center transition-colors hover:text-bone">
               {business.phone}
             </a>
           )}
         </address>
 
-        <nav aria-label="Rodapé" className="mono-label flex flex-col gap-3">
-          <span className="text-carmim-light">Navegar</span>
+        <nav aria-label="Rodapé" className="mono-label flex flex-col">
+          <span className="mb-1 text-carmim-light">Navegar</span>
           {nav.map((item) => (
-            <Link key={item.href} href={item.href} className="text-ash transition-colors hover:text-bone">
+            <Link key={item.href} href={item.href} className="inline-flex min-h-11 items-center text-ash transition-colors hover:text-bone">
               {item.label}
             </Link>
           ))}
-          <Link href="/exemplos" className="text-ash transition-colors hover:text-bone">
-            Exemplos
-          </Link>
         </nav>
 
-        <nav aria-label="Ferramentas grátis" className="mono-label flex flex-col gap-3">
-          <span className="text-carmim-light">Ferramentas grátis</span>
-          <Link href="/calculadora" className="text-ash transition-colors hover:text-bone">
+        <nav aria-label="Ferramentas grátis" className="mono-label flex flex-col">
+          <span className="mb-1 text-carmim-light">Ferramentas grátis</span>
+          <Link href="/calculadora" className="inline-flex min-h-11 items-center text-ash transition-colors hover:text-bone">
             Calculadora do WhatsApp
           </Link>
-          <Link href="/diagnostico" className="text-ash transition-colors hover:text-bone">
+          <Link href="/diagnostico" className="inline-flex min-h-11 items-center text-ash transition-colors hover:text-bone">
             Diagnóstico do site
           </Link>
         </nav>
 
-        <div className="mono-label flex flex-col gap-3">
-          <span className="text-carmim-light">Redes</span>
+        <div className="mono-label flex flex-col">
+          <span className="mb-1 text-carmim-light">Redes</span>
           {site.social.map((s) => (
             <a
               key={s.label}
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-ash transition-colors hover:text-bone"
+              className="inline-flex min-h-11 items-center text-ash transition-colors hover:text-bone"
             >
               {s.label} ↗
             </a>
           ))}
         </div>
 
-        <div className="mono-label col-span-2 flex flex-col gap-3 md:col-span-1 md:items-end">
-          <span className="text-carmim-light">Contato</span>
-          <a href={`mailto:${site.contact.email}`} className="text-ash transition-colors hover:text-bone">
+        <div className="mono-label col-span-2 flex flex-col md:col-span-1 md:items-end">
+          <span className="mb-1 text-carmim-light">Contato</span>
+          <a href={`mailto:${site.contact.email}`} className="inline-flex min-h-11 items-center text-ash transition-colors hover:text-bone">
             {site.contact.email}
           </a>
-          <a href="#conteudo" className="mt-4 text-bone transition-colors hover:text-carmim-light">
+          <a href="#conteudo" className="mt-4 inline-flex min-h-11 items-center text-bone transition-colors hover:text-carmim-light">
             Voltar ao topo ↑
           </a>
         </div>
@@ -76,15 +73,15 @@ export function Footer() {
           {business.legalName && <> · {business.legalName}</>}
           {business.cnpj && <> · CNPJ {business.cnpj}</>}
         </span>
-        <div className="flex flex-wrap justify-between gap-x-6 gap-y-3">
-          <span className="flex flex-wrap gap-x-6 gap-y-3">
-            <Link href="/privacidade" className="transition-colors hover:text-bone">
+        <div className="flex flex-wrap items-center justify-between gap-x-6">
+          <span className="flex flex-wrap gap-x-6">
+            <Link href="/privacidade" className="inline-flex min-h-11 items-center transition-colors hover:text-bone">
               Política de privacidade
             </Link>
-            <Link href="/termos" className="transition-colors hover:text-bone">
+            <Link href="/termos" className="inline-flex min-h-11 items-center transition-colors hover:text-bone">
               Termos de uso
             </Link>
-            <Link href="/exclusao-de-dados" className="transition-colors hover:text-bone">
+            <Link href="/exclusao-de-dados" className="inline-flex min-h-11 items-center transition-colors hover:text-bone">
               Exclusão de dados
             </Link>
           </span>

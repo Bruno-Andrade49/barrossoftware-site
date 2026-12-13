@@ -127,7 +127,7 @@ export function Nav() {
             <button
               ref={toggleBtn}
               type="button"
-              className="glass-chip mono-label flex h-10 items-center gap-3 rounded-full pr-3.5 pl-4 text-bone lg:hidden"
+              className="glass-chip mono-label flex h-11 items-center gap-3 rounded-full pr-3.5 pl-4 text-bone lg:hidden"
               aria-expanded={open}
               aria-controls="menu-mobile"
               aria-label={open ? "Fechar menu" : "Abrir menu"}
@@ -196,17 +196,17 @@ export function Nav() {
             >
               Chamar no WhatsApp <span aria-hidden="true">→</span>
             </a>
-            <div className="mono-label flex items-center justify-between gap-3 border-t border-white/10 pt-5 text-ash">
-              <a href={`mailto:${site.contact.email}`} tabIndex={open ? 0 : -1} className="truncate text-bone">
+            <div className="mono-label flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-white/10 pt-5 text-ash">
+              <a href={`mailto:${site.contact.email}`} tabIndex={open ? 0 : -1} className="inline-flex min-h-11 items-center text-bone [overflow-wrap:anywhere]">
                 {site.contact.email}
               </a>
               <span className="shrink-0">
                 Roliúde <LocalClock />
               </span>
             </div>
-            <div className="mono-label flex gap-5 text-ash">
+            <div className="mono-label flex flex-wrap gap-x-5 text-ash">
               {site.social.map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1}>
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} className="inline-flex min-h-11 items-center">
                   {s.label} ↗
                 </a>
               ))}

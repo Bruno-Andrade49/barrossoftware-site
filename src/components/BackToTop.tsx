@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { getLenis } from "@/lib/lenis";
+import { getLenis, scrollToProgrammatic } from "@/lib/lenis";
 import { scrollProgress } from "@/lib/scroll-progress";
 
 const CIRCUMFERENCE = 2 * Math.PI * 22.5;
@@ -61,7 +61,7 @@ export function BackToTop() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lenis = getLenis();
     if (reduced) window.scrollTo(0, 0);
-    else if (lenis) lenis.scrollTo(0);
+    else if (lenis) scrollToProgrammatic(lenis, 0);
     else window.scrollTo({ top: 0, behavior: "smooth" });
     if (window.location.hash) history.replaceState(history.state, "", window.location.pathname + window.location.search);
   };
@@ -71,7 +71,7 @@ export function BackToTop() {
   return (
     <div
       aria-hidden={!shown}
-      className={`fixed right-4 bottom-[calc(78px+env(safe-area-inset-bottom))] z-40 transition-[opacity,translate] duration-200 md:right-6 md:bottom-6 ${
+      className={`fixed in-data-[menu=open]:hidden right-4 bottom-[calc(78px+env(safe-area-inset-bottom))] z-40 transition-[opacity,translate] duration-200 md:right-6 md:bottom-6 ${
         shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
       }`}
     >

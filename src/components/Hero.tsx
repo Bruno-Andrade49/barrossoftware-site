@@ -289,7 +289,7 @@ export function Hero() {
               </Link>
               <Link
                 href="/#trabalhos"
-                className="mono-label shrink-0 text-ash underline decoration-white/20 underline-offset-[6px] md:hidden"
+                className="mono-label inline-flex min-h-11 shrink-0 items-center text-ash underline decoration-white/20 underline-offset-[6px] md:hidden"
               >
                 Ver trabalhos
               </Link>

@@ -296,7 +296,7 @@ export function PosDemo() {
               onKeyDown={(e) => onTabKey(e, i)}
               onClick={() => setTab(t.id)}
               className={`mono-label min-h-11 rounded-full border px-3 py-3 transition-colors ${
-                tab === t.id ? "border-carmim bg-carmim text-bone" : "border-white/15 text-ash"
+                tab === t.id ? "border-carmim bg-carmim text-white" : "border-white/15 text-ash"
               }`}
             >
               {t.label}
@@ -406,7 +406,7 @@ export function PosDemo() {
                     <label
                       key={p}
                       className={`${chip} flex min-h-11 flex-1 cursor-pointer items-center justify-center text-center transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-carmim-light ${
-                        s.pay === p ? "border-carmim bg-carmim text-bone" : "border-white/15 text-ash"
+                        s.pay === p ? "border-carmim bg-carmim text-white" : "border-white/15 text-ash"
                       }`}
                     >
                       <input

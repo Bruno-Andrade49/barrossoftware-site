@@ -208,7 +208,7 @@
     padding: 14px 22px;
     border-radius: 9999px;
     background: var(--color-carmim);
-    color: var(--color-bone);
+    color: #fff;
     font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 500;
@@ -222,6 +222,7 @@
   }
   .btn-glow:hover {
     background: #d8143a;
+    color: #fff;
     box-shadow:
       0 0 0 1px rgb(255 120 135 / 0.7) inset,
       0 0 32px rgb(200 16 46 / 0.8),
@@ -352,6 +353,7 @@ html[data-boot="run"] { overflow: hidden; }
 
 html {
   scrollbar-gutter: stable;
+  overflow-x: clip;
 }
 ::-webkit-scrollbar {
   width: 10px;
