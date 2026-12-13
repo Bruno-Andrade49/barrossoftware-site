@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
-type Props = { src: string; poster: string; label: string; className?: string; style?: CSSProperties };
+type Props = { src: string; poster: string; label: string; className?: string; style?: CSSProperties; fit?: string };
 
-export function VideoClip({ src, poster, label, className = "", style }: Props) {
+export function VideoClip({ src, poster, label, className = "", style, fit = "object-cover" }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [near, setNear] = useState(false);
@@ -59,7 +59,7 @@ export function VideoClip({ src, poster, label, className = "", style }: Props) 
         playsInline
         preload={near ? "auto" : "none"}
         onPlaying={() => setPlaying(true)}
-        className="absolute inset-0 size-full object-cover"
+        className={`absolute inset-0 size-full ${fit}`}
       />
       {/* eslint-disable-next-line @next/next/no-img-element -- capa leve, some quando o vídeo começa */}
       <img
@@ -68,7 +68,7 @@ export function VideoClip({ src, poster, label, className = "", style }: Props) 
         aria-hidden="true"
         loading="lazy"
         decoding="async"
-        className={`pointer-events-none absolute inset-0 size-full object-cover transition-opacity duration-500 ${playing ? "opacity-0" : "opacity-100"}`}
+        className={`pointer-events-none absolute inset-0 size-full ${fit} transition-opacity duration-500 ${playing ? "opacity-0" : "opacity-100"}`}
       />
     </div>
   );
