@@ -43,7 +43,7 @@ export function BackToTop() {
   }, [pathname]);
 
   useEffect(() => {
-    const stages = document.querySelectorAll("[data-street-stage], [data-work-stage], [data-installer]");
+    const stages = document.querySelectorAll("[data-street-stage], [data-work-stage], [data-steps]");
     if (!stages.length) return;
     const seen = new Set<Element>();
     const io = new IntersectionObserver(
@@ -51,7 +51,7 @@ export function BackToTop() {
         entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
         setStreetInView(seen.size > 0);
       },
-      { threshold: 0.3 },
+      { threshold: 0, rootMargin: "-25% 0px -25% 0px" },
     );
     stages.forEach((el) => io.observe(el));
     return () => io.disconnect();

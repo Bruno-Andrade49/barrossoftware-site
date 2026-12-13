@@ -135,59 +135,32 @@ export const process = [
   {
     number: "01",
     title: "Descoberta",
-    short: "Descoberta",
+    meta: "Antes de começar",
     text: "Entendemos o problema, quem usa e o que precisa dar certo. Sai daqui um escopo claro, com prazo e preço.",
-    log: [
-      ["lendo", "o seu problema"],
-      ["mapeando", "quem vai usar"],
-    ],
-    got: ["escopo do projeto", "prazo fechado", "preço fechado"],
+    got: "Escopo com prazo e preço",
   },
   {
     number: "02",
     title: "Design",
-    short: "Design",
+    meta: "Antes do código",
     text: "Protótipo navegável antes de qualquer linha de código. Você aprova as telas, nós ajustamos.",
-    log: [
-      ["desenhando", "as telas"],
-      ["enviando", "protótipo para você"],
-    ],
-    got: ["protótipo navegável", "aprovado por você"],
+    got: "Protótipo para aprovar",
   },
   {
     number: "03",
     title: "Desenvolvimento",
-    short: "Código",
-    text: "Entregas semanais que você testa de verdade, num link próprio, enquanto o projeto avança.",
-    log: [
-      ["compilando", "versão da semana"],
-      ["publicando", "no seu link de teste"],
-    ],
-    got: ["link de teste", "versão nova toda semana"],
+    meta: "Durante o projeto",
+    text: "O projeto avança em entregas frequentes. Cada uma fica num link só seu, para você testar de verdade.",
+    got: "Versões para testar",
   },
   {
     number: "04",
     title: "Entrega e suporte",
-    short: "Entrega",
+    meta: "E depois",
     text: "Publicação, treinamento da equipe e acompanhamento depois do lançamento.",
-    log: [
-      ["publicando", "em produção"],
-      ["treinando", "a sua equipe"],
-    ],
-    got: ["projeto no ar", "equipe treinada", "suporte ativo"],
+    got: "Projeto no ar e suporte",
   },
 ] as const;
-
-export const processInstaller = {
-  windowName: "instalar /",
-  windowFile: "seu_projeto",
-  version: "v1.0",
-  doneKicker: "Instalação concluída",
-  doneTitle: ["Seu projeto", "está no ar"],
-  doneText: "Quatro etapas, nenhuma surpresa. E o suporte continua depois do lançamento.",
-  donePrompt: "C:\\> qual o seu problema?",
-  status: "prazo e preço fechados",
-} as const;
 
 export const faq = [
   {
@@ -196,7 +169,7 @@ export const faq = [
   },
   {
     q: "Quanto tempo leva para ficar pronto?",
-    a: "O prazo de cada projeto é definido no escopo. Toda semana você recebe uma entrega para testar num link próprio, então acompanha o andamento do começo ao fim.",
+    a: "O prazo de cada projeto é definido no escopo. Ao longo do projeto você recebe entregas frequentes para testar num link próprio, então acompanha o andamento do começo ao fim.",
   },
   {
     q: "O código e o sistema ficam comigo?",
