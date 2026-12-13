@@ -456,9 +456,15 @@ export function ParticleStage() {
       );
     };
 
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    let laidOut = false;
     const layout = () => {
-      W = el.clientWidth || window.innerWidth;
-      H = el.clientHeight || window.innerHeight;
+      const nw = el.clientWidth || window.innerWidth;
+      const nh = el.clientHeight || window.innerHeight;
+      if (coarse && laidOut && nw === W && Math.abs(nh - H) <= 150) return;
+      laidOut = true;
+      W = nw;
+      H = nh;
       renderer.setSize(W, H, false);
       renderer.domElement.style.width = "100%";
       renderer.domElement.style.height = "100%";
@@ -479,8 +485,9 @@ export function ParticleStage() {
 
     let activeIdx = -1;
     const pickActive = () => {
-      const c = H * 0.6;
-      const margin = H * 0.05;
+      const VH = window.innerHeight;
+      const c = VH * 0.6;
+      const margin = VH * 0.05;
       let candidate = -1;
       for (let k = 0; k < secs.length; k++) {
         const s = secs[k];
@@ -498,13 +505,13 @@ export function ParticleStage() {
           const r = s.anchor.getBoundingClientRect();
           const cy = r.top + r.height / 2;
           const visible =
-            s.form === FORM_ID.path ? r.top < H * 0.75 && r.bottom > H * 0.25 : cy < H * 0.82 && cy > H * 0.12;
+            s.form === FORM_ID.path ? r.top < VH * 0.75 && r.bottom > VH * 0.25 : cy < VH * 0.82 && cy > VH * 0.12;
           if (!visible) candidate = activeIdx;
         }
       }
-      const remaining = document.documentElement.scrollHeight - (window.scrollY + H);
+      const remaining = document.documentElement.scrollHeight - (window.scrollY + VH);
       const last = secs.length - 1;
-      if (last >= 0 && (remaining < H * 0.3 || (activeIdx === last && remaining < H * 0.5))) candidate = last;
+      if (last >= 0 && (remaining < VH * 0.3 || (activeIdx === last && remaining < VH * 0.5))) candidate = last;
       return candidate < 0 ? activeIdx : candidate;
     };
 
@@ -567,7 +574,7 @@ export function ParticleStage() {
       mouseOn += ((pointerIn ? 1 : 0) - mouseOn) * 0.08;
       agitation += (Math.min(mouseVel.length() / 4, 1) * mouseOn - agitation) * 0.06;
 
-      const sv = Math.abs(window.scrollY - lastScroll) / Math.max(dt, 1 / 120) / H;
+      const sv = Math.abs(window.scrollY - lastScroll) / Math.max(dt, 1 / 120) / window.innerHeight;
       lastScroll = window.scrollY;
       scrollVel += (Math.min(sv, 2) - scrollVel) * 0.1;
 
@@ -689,7 +696,7 @@ export function ParticleStage() {
   }, []);
 
   return (
-    <div ref={host} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
+    <div ref={host} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 pointer-coarse:bottom-auto pointer-coarse:h-lvh">
       <div className="absolute inset-0 z-[1] bg-[radial-gradient(130%_100%_at_50%_45%,transparent_55%,var(--color-void)_100%)] opacity-70" />
     </div>
   );
