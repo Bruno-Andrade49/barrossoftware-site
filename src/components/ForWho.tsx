@@ -177,7 +177,7 @@ function Tabs({ id }: { id: string }) {
 function Cards({ seg }: { seg: Segment }) {
   const chat = seg.chat;
   const box =
-    "rounded-[20px] border border-white/10 bg-void/90 p-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_24px_60px_-24px_rgb(200_16_46/0.45)] pointer-fine:backdrop-blur-md col-start-1 row-start-2 max-md:self-start";
+    "rounded-[20px] border border-white/10 bg-void/90 p-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_24px_60px_-24px_rgb(200_16_46/0.45)] max-md:bg-void pointer-fine:backdrop-blur-md col-start-1 row-start-2 max-md:self-start";
   return (
     <div className={`cards absolute bottom-[calc(100%-var(--co))] left-1/2 z-10 grid max-md:static max-md:order-1 max-md:mb-[calc(var(--co)*-1)] max-md:mt-auto max-md:min-h-0 max-md:shrink-0 max-md:translate-x-0 max-md:content-end w-[var(--cw)] grid-cols-[minmax(0,1fr)] -translate-x-1/2 ${chat ? "md:-translate-x-[calc(50%+146px)] lg:-translate-x-1/2" : "md:-translate-x-1/2"}`}>
       {chat && <Tabs id={seg.id} />}
@@ -385,6 +385,30 @@ export function ForWho() {
     };
   }, [reduced]);
 
+  useLayoutEffect(() => {
+    const root = wrap.current;
+    if (!root) return;
+    const lists = Array.from(root.querySelectorAll<HTMLElement>(".shop-tags"));
+    const phone = window.matchMedia("(max-width: 767px)");
+    const check = () => {
+      lists.forEach((l) => {
+        l.dataset.overflow = String(phone.matches && l.scrollWidth > l.clientWidth + 1);
+      });
+    };
+    check();
+    const ro = new ResizeObserver(check);
+    lists.forEach((l) => {
+      ro.observe(l);
+      Array.from(l.children).forEach((c) => ro.observe(c));
+    });
+    document.fonts?.ready.then(check);
+    window.addEventListener("resize", check, { passive: true });
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", check);
+    };
+  }, []);
+
   useIdleEffect(() => {
     const st = wrap.current;
     const t = track.current;
@@ -522,6 +546,7 @@ export function ForWho() {
       swipe = Observer.create({
         target: stage.current,
         type: "touch",
+        ignore: ".shop-tags",
         tolerance: 30,
         lockAxis: true,
         onPress: () => {
@@ -647,9 +672,9 @@ export function ForWho() {
                       <ShopSvg seg={seg} />
                     </div>
                     <Cards seg={seg} />
-                    <ul className="shop-tags absolute top-full left-1/2 mt-7 flex w-[340px] -translate-x-1/2 flex-wrap justify-center gap-2 max-md:gap-1.5 max-md:static max-md:w-[min(340px,calc(100vw-32px))] max-md:order-3 max-md:mt-3 max-md:h-[var(--tr)] max-md:shrink-0 max-md:translate-x-0 max-md:content-start">
+                    <ul className="shop-tags absolute top-full left-1/2 mt-7 flex w-[340px] -translate-x-1/2 flex-wrap justify-center gap-2 max-md:gap-1.5 max-md:static max-md:w-[min(340px,calc(100vw-32px))] max-md:order-3 max-md:mt-3 max-md:h-[var(--tr)] max-md:shrink-0 max-md:translate-x-0 max-md:flex-nowrap max-md:justify-start max-md:content-start max-md:items-start max-md:overflow-x-auto max-md:snap-x max-md:snap-proximity max-md:touch-pan-x max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden">
                       {seg.tags.map((tag) => (
-                        <li key={tag} className="mono-label glass-chip rounded-full px-3 py-1.5 text-bone/70 max-[359px]:px-2 max-[359px]:py-1 max-[359px]:tracking-[0.02em]">
+                        <li key={tag} className="mono-label glass-chip max-md:shrink-0 max-md:snap-center max-md:first:ml-auto max-md:last:mr-auto max-md:whitespace-nowrap rounded-full px-3 py-1.5 text-bone/70 max-[359px]:px-2 max-[359px]:py-1 max-[359px]:tracking-[0.02em]">
                           {tag}
                         </li>
                       ))}

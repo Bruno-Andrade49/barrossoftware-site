@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { BackToTop } from "@/components/BackToTop";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { AppHeight } from "@/components/AppHeight";
 import { Cursor } from "@/components/Cursor";
 import { LiquidGlass } from "@/components/LiquidGlass";
 import { SiteOnly } from "@/components/SiteOnly";
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteOnly>
           <Boot />
           <SmoothScroll />
+          <AppHeight />
           <ScrollProgress />
           <Cursor />
           <Nav />
