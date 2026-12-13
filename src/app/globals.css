@@ -839,3 +839,12 @@ html.theme-fade, html.theme-fade * {
   .proc-st .proc-dot { border-color: var(--c-carmim-light); background: var(--color-carmim); }
   .proc-st .proc-n { color: var(--c-carmim-light); }
 }
+
+.process-veil::before {
+  content: "";
+  position: absolute;
+  inset: -160px 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, var(--c-void) 160px, var(--c-void) calc(100% - 160px), transparent);
+}

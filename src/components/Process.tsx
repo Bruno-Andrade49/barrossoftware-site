@@ -57,7 +57,7 @@ export function Process() {
   }, []);
 
   return (
-    <section ref={root} id="processo" data-form="off" className="relative px-4 py-28 md:px-12 md:py-40" aria-labelledby="processo-titulo">
+    <section ref={root} id="processo" data-form="off" className="process-veil relative px-4 py-28 md:px-12 md:py-40" aria-labelledby="processo-titulo">
       <div className="grid gap-6 min-[900px]:grid-cols-[7fr_5fr] min-[900px]:items-end min-[900px]:gap-16">
         <div>
           <SectionLabel n="05" label="Processo" desc="Quatro etapas, com entregas para você testar no caminho." rule={false} />
