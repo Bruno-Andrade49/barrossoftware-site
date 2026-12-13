@@ -792,3 +792,9 @@ html.theme-fade, html.theme-fade * {
   .panel-link, .card-tabs { display: none; }
   .row-hot, .sys-dot { animation: none !important; }
 }
+
+.installer-win {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02) 55%, rgb(255 255 255 / 0.04)),
+    color-mix(in oklab, var(--c-void) 88%, transparent);
+}

@@ -10,7 +10,7 @@ const BLOCKS = 20;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 const pill =
-  "mono-label inline-flex h-11 min-h-11 items-center justify-center rounded-full border px-5 font-medium select-none transition-colors disabled:opacity-35";
+  "mono-label inline-flex h-11 min-h-11 items-center justify-center rounded-full border px-3.5 whitespace-nowrap min-[360px]:px-5 font-medium select-none transition-colors disabled:opacity-35";
 const pillGhost = `${pill} border-white/15 bg-white/5 text-bone hover:bg-white/10`;
 const pillPrimary = `${pill} border-transparent bg-carmim text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12),0_10px_30px_-10px_rgb(200_16_46/0.9)] hover:bg-carmim-light`;
 
@@ -71,7 +71,7 @@ export function Process() {
           </p>
         </div>
 
-        <div data-installer className="glass overflow-hidden rounded-[20px]">
+        <div data-installer className="glass installer-win overflow-hidden rounded-[20px]">
           <div className="mono-label flex items-center gap-2 border-b border-white/10 px-4 py-3.5" aria-hidden="true">
             <span className="size-2.5 rounded-full bg-carmim/80" />
             <span className="size-2.5 rounded-full bg-white/20" />
@@ -179,11 +179,11 @@ export function Process() {
 
           <div className="flex justify-end gap-2 border-t border-white/10 px-4 py-3.5">
             <button type="button" className={pillGhost} disabled={k === 0} onClick={() => go(k - 1)}>
-              <span aria-hidden="true">←&nbsp;</span>Voltar
+              <span aria-hidden="true" className="hidden min-[360px]:inline">←&nbsp;</span>Voltar
             </button>
             {done ? (
               <Link href="/#contato" className={pillPrimary}>
-                Iniciar projeto <span aria-hidden="true">&nbsp;→</span>
+                Iniciar projeto <span aria-hidden="true" className="hidden min-[360px]:inline">&nbsp;→</span>
               </Link>
             ) : (
               <button type="button" className={pillPrimary} onClick={() => go(k + 1)}>
