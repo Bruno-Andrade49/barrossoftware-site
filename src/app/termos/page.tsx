@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Termos de uso",
   description: "Condições de uso do site e dos serviços de atendimento da BarrosSoftware.",
   alternates: { canonical: "/termos" },
+  openGraph: { url: "/termos", siteName: "BarrosSoftware", locale: "pt_BR", type: "website" },
 };
 
 const updated = "7 de dezembro de 2026";

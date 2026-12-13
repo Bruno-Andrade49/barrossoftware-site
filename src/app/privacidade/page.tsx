@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Política de privacidade",
   description: "Como a BarrosSoftware trata os dados do site e dos sistemas de atendimento que desenvolve, em conformidade com a LGPD.",
   alternates: { canonical: "/privacidade" },
+  openGraph: { url: "/privacidade", siteName: "BarrosSoftware", locale: "pt_BR", type: "website" },
 };
 
 const updated = "7 de dezembro de 2026";

@@ -95,7 +95,7 @@ export const cases: Case[] = [
     stack: ["Next.js", "React", "Supabase", "Tailwind", "TypeScript"],
     results: ["Pedidos organizados no WhatsApp", "Painel próprio de produtos"],
     ...media("malu"),
-    url: "https://malu-cookies-psi.vercel.app",
+    url: "https://www.malucookies.com.br",
     gallery: shots("malu-cookies", [
       "Página inicial com o cardápio logo abaixo",
       "Página do produto, com quantidade e preço",
