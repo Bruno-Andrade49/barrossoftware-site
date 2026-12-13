@@ -163,14 +163,14 @@ export function Work({ cases }: { cases: Case[] }) {
                 aria-label={c.name}
                 className="flex h-full w-screen shrink-0 flex-col justify-center px-6 pt-[212px] pb-16 max-md:pb-[calc(100px+env(safe-area-inset-bottom))] md:w-[94vw] md:flex-row md:items-center md:px-12 md:pt-24 md:pb-20"
               >
-                <div className="flex w-full flex-col gap-6 md:grid md:grid-cols-12 md:items-center md:gap-12">
+                <div className="flex w-full flex-col gap-4 md:grid md:grid-cols-12 md:items-center md:gap-12">
                   <div className="relative md:col-span-8">
                     <div data-screen className="hidden origin-left md:block">
                       <ProjectClip item={c} variant="desktop" className="w-full rounded-2xl ring-1 ring-white/10" />
                     </div>
                     <div
                       data-phone
-                      className="mx-auto h-[max(100px,min(calc(var(--vh-eff)*0.34),320px,calc(var(--vh-eff)*1.18-604px)))] w-fit drop-shadow-[0_30px_50px_rgb(0_0_0/0.7)] md:absolute md:-right-6 md:-bottom-12 md:mx-0 md:h-[80%]"
+                      className="mx-auto h-[clamp(150px,calc(var(--vh-eff)-470px),320px)] w-fit drop-shadow-[0_30px_50px_rgb(0_0_0/0.7)] md:absolute md:-right-6 md:-bottom-12 md:mx-0 md:h-[80%]"
                     >
                       <ProjectClip item={c} variant="mobile" className="h-full" />
                     </div>
@@ -183,7 +183,7 @@ export function Work({ cases }: { cases: Case[] }) {
                     <h3 className="mt-3 text-[24px] md:text-[clamp(32px,3.4vw,58px)] leading-[0.95] font-medium tracking-[-0.04em] md:mt-4">
                       {c.name}
                     </h3>
-                    <p className="mt-3 line-clamp-2 max-w-[400px] text-[15px] leading-[1.55] font-light text-mist md:mt-6 md:line-clamp-none md:text-[16px] md:leading-[1.6]">
+                    <p className="mt-3 line-clamp-2 max-w-[400px] [html[data-vh640]_&]:max-md:hidden text-[15px] leading-[1.55] font-light text-mist md:mt-6 md:line-clamp-none md:text-[16px] md:leading-[1.6]">
                       {c.description}
                     </p>
                     <ul className="mt-6 hidden flex-wrap gap-2 md:flex" aria-label="Tecnologias">
