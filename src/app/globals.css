@@ -709,6 +709,10 @@ html.theme-fade, html.theme-fade * {
   background: rgb(200 16 46 / 0.08);
   color: var(--color-carmim-light);
 }
+.shop[data-lit="true"] .panel-card[data-solo] { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0s; }
+@media (max-width: 767px) {
+  .shop[data-lit="true"] .panel-card[data-solo] .row-hot { animation: row-pulse 1.1s ease-in-out 0.35s 2; }
+}
 .panel-link { opacity: 0; transition: opacity 0.35s; }
 @keyframes sys-dot {
   0%, 100% { opacity: 0.35; transform: scale(0.8); }

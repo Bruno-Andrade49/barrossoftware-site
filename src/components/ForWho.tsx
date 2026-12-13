@@ -175,11 +175,13 @@ function Tabs({ id }: { id: string }) {
 }
 
 function Cards({ seg }: { seg: Segment }) {
+  const chat = seg.chat;
   const box =
     "rounded-[20px] border border-white/10 bg-void/90 p-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_24px_60px_-24px_rgb(200_16_46/0.45)] pointer-fine:backdrop-blur-md col-start-1 row-start-2";
   return (
-    <div className="cards absolute bottom-[calc(100%-var(--co))] left-1/2 z-10 grid max-md:static max-md:order-1 max-md:mb-[calc(var(--co)*-1)] max-md:min-h-0 max-md:flex-1 max-md:translate-x-0 max-md:content-end w-[var(--cw)] grid-cols-[minmax(0,1fr)] -translate-x-1/2 md:-translate-x-[calc(50%+146px)] lg:-translate-x-1/2">
-      <Tabs id={seg.id} />
+    <div className={`cards absolute bottom-[calc(100%-var(--co))] left-1/2 z-10 grid max-md:static max-md:order-1 max-md:mb-[calc(var(--co)*-1)] max-md:min-h-0 max-md:flex-1 max-md:translate-x-0 max-md:content-end w-[var(--cw)] grid-cols-[minmax(0,1fr)] -translate-x-1/2 ${chat ? "md:-translate-x-[calc(50%+146px)] lg:-translate-x-1/2" : "md:-translate-x-1/2"}`}>
+      {chat && <Tabs id={seg.id} />}
+      {chat && (
       <div id={`chat-${seg.id}`} role="tabpanel" aria-labelledby={`tab-chat-${seg.id}`} className={`chat-card ${box}`}>
         <div className="flex items-center gap-2 border-b border-white/10 pb-2">
           <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-carmim/15 text-[13px] leading-none font-medium text-carmim-light [font-family:var(--font-display)]">
@@ -199,7 +201,7 @@ function Cards({ seg }: { seg: Segment }) {
             className="chat-in ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-carmim px-3 py-2 text-[length:var(--ct)] leading-[1.4] text-white"
             style={{ "--d": "0.1s" } as CSSProperties}
           >
-            {seg.client}
+            {chat.client}
           </p>
           <div className="grid">
             <p className="chat-typing glass-chip col-start-1 row-start-1 mr-auto flex h-9 items-center gap-1 rounded-2xl rounded-bl-sm px-4 [&>i]:size-1.5 [&>i]:rounded-full [&>i]:bg-bone">
@@ -211,7 +213,7 @@ function Cards({ seg }: { seg: Segment }) {
               className="chat-in glass-chip col-start-1 row-start-1 mr-auto max-w-[85%] rounded-2xl rounded-bl-sm px-3 py-2 text-[length:var(--ct)] leading-[1.4] text-bone"
               style={{ "--d": "1.1s" } as CSSProperties}
             >
-              {seg.robot}
+              {chat.robot}
             </p>
           </div>
           <p className="chat-in mono-label -mt-1 text-right text-[11px] leading-none text-ash" style={{ "--d": "1.1s" } as CSSProperties}>
@@ -219,8 +221,15 @@ function Cards({ seg }: { seg: Segment }) {
           </p>
         </div>
       </div>
-      <span aria-hidden="true" className="panel-link absolute top-[58px] left-full hidden w-8 border-t border-dashed border-carmim/40 md:block" />
-      <div id={`panel-${seg.id}`} role="tabpanel" aria-labelledby={`tab-panel-${seg.id}`} className={`panel-card ${box} md:absolute md:bottom-0 md:left-[calc(100%+32px)] md:w-[260px]`}>
+      )}
+      {chat && <span aria-hidden="true" className="panel-link absolute top-[58px] left-full hidden w-8 border-t border-dashed border-carmim/40 md:block" />}
+      <div
+        id={`panel-${seg.id}`}
+        role="tabpanel"
+        aria-labelledby={chat ? `tab-panel-${seg.id}` : undefined}
+        data-solo={chat ? undefined : "true"}
+        className={`panel-card ${box} ${chat ? "md:absolute md:bottom-0 md:left-[calc(100%+32px)] md:w-[260px]" : ""}`}
+      >
         <p className="mono-label flex items-start gap-2 max-[399px]:tracking-[0.06em] border-b border-white/10 pb-2 text-ash">
           <span className="sys-dot mt-[3px] size-1.5 shrink-0 rounded-full bg-carmim" />
           <span className="text-balance">Sistema · {seg.panel.title}</span>
@@ -454,7 +463,7 @@ export function ForWho() {
       });
       current = i;
       window.clearTimeout(timer);
-      if (i < LOT) timer = window.setTimeout(() => setView(i, "panel", 2500), 2000);
+      if (i < LOT && segments[i].chat) timer = window.setTimeout(() => setView(i, "panel", 2500), 2000);
       if (progress.current) progress.current.style.opacity = i < LOT ? "1" : "0";
       if (i < LOT) {
         if (counter.current) counter.current.textContent = pad(i + 1);
@@ -658,7 +667,7 @@ export function ForWho() {
       <ul className="sr-only">
         {segments.map((seg) => (
           <li key={seg.id}>
-            {seg.sign}. {seg.tags.join(", ")}. Cliente: {seg.client} Robô: {seg.robot} Sistema, {seg.panel.title}: {seg.panel.rows.join("; ").replace(/[{}]/g, "")}
+            {seg.sign}. {seg.tags.join(", ")}. {seg.chat ? `Cliente: ${seg.chat.client} Robô: ${seg.chat.robot} ` : ""}Sistema, {seg.panel.title}: {seg.panel.rows.join("; ").replace(/[{}]/g, "")}
           </li>
         ))}
       </ul>
