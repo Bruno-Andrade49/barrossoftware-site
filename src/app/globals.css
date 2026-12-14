@@ -736,7 +736,7 @@ html.theme-fade, html.theme-fade * {
 @media (pointer: coarse), (max-width: 767px) {
   .street-wrap { height: var(--h); }
   .work-wrap { height: max(var(--vh-eff), 620px); }
-  .swipe-stage { position: static; touch-action: auto; }
+  .swipe-stage { position: relative; top: auto; touch-action: auto; }
   .swipe-track {
     overflow-x: auto;
     overflow-y: hidden;
